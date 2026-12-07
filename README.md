@@ -1,4 +1,4 @@
-# Smart-Contract Test Generation and Repair
+# When Language Models Revise Smart-Contract Tests: Recovery, Regressions, and Cost
 
 Recorded analysis data and manuscript for an exploratory comparison of bounded JSON/EVM test-generation procedures for Solidity contracts.
 
@@ -38,3 +38,5 @@ This snapshot contains no Git history. Project labels, account links and the not
 ## Licence
 
 Original project code and authored repository material are released under the [MIT License](LICENSE). Third-party Springer template files retain their original licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Model weights and upstream contracts are not distributed or relicensed here.
+
+Anonymous review repository: https://anonymous.4open.science/r/test-generation-repair-BD4E/
