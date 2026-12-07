@@ -1,0 +1,429 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{21}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Madaan et~al.}{2023}]{WASL_R0018}
+\begin{bchapter}
+\bauthor{\bsnm{Madaan}, \binits{A.}},
+\bauthor{\bsnm{Tandon}, \binits{N.}},
+\bauthor{\bsnm{Gupta}, \binits{P.}},
+\bauthor{\bsnm{Hallinan}, \binits{S.}},
+\bauthor{\bsnm{Gao}, \binits{L.}},
+\bauthor{\bsnm{Wiegreffe}, \binits{S.}},
+\bauthor{\bsnm{Alon}, \binits{U.}},
+\bauthor{\bsnm{Dziri}, \binits{N.}},
+\bauthor{\bsnm{Prabhumoye}, \binits{S.}},
+\bauthor{\bsnm{Yang}, \binits{Y.}},
+\bauthor{\bsnm{Gupta}, \binits{S.}},
+\bauthor{\bsnm{Majumder}, \binits{B.P.}},
+\bauthor{\bsnm{Hermann}, \binits{K.}},
+\bauthor{\bsnm{Welleck}, \binits{S.}},
+\bauthor{\bsnm{Yazdanbakhsh}, \binits{A.}},
+\bauthor{\bsnm{Clark}, \binits{P.}}:
+\bctitle{Self-refine: Iterative refinement with self-feedback}.
+In: \bbtitle{Advances in Neural Information Processing Systems 36},
+pp. \bfpage{46534}--\blpage{46594}.
+\bpublisher{Neural Information Processing Systems Foundation, Inc. (NeurIPS)},
+  \blocation{???}
+(\byear{2023}).
+\doiurl{10.52202/075280-2019}
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2023}]{WASL_R1164}
+\begin{botherref}
+\oauthor{\bsnm{Chen}, \binits{X.}},
+\oauthor{\bsnm{Lin}, \binits{M.}},
+\oauthor{\bsnm{Sch{\"a}rli}, \binits{N.}},
+\oauthor{\bsnm{Zhou}, \binits{D.}}:
+Teaching Large Language Models to Self-Debug.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2023).
+\doiurl{10.48550/arxiv.2304.05128}
+\end{botherref}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Shinn et~al.}{2023}]{WASL_R0020}
+\begin{bchapter}
+\bauthor{\bsnm{Shinn}, \binits{N.}},
+\bauthor{\bsnm{Cassano}, \binits{F.}},
+\bauthor{\bsnm{Gopinath}, \binits{A.}},
+\bauthor{\bsnm{Narasimhan}, \binits{K.}},
+\bauthor{\bsnm{Yao}, \binits{S.}}:
+\bctitle{Reflexion: language agents with verbal reinforcement learning}.
+In: \bbtitle{Advances in Neural Information Processing Systems 36},
+pp. \bfpage{8634}--\blpage{8652}.
+\bpublisher{Neural Information Processing Systems Foundation, Inc. (NeurIPS)},
+  \blocation{???}
+(\byear{2023}).
+\doiurl{10.52202/075280-0377}
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Olausson et~al.}{2023}]{WASL_R1448}
+\begin{botherref}
+\oauthor{\bsnm{Olausson}, \binits{T.X.}},
+\oauthor{\bsnm{Inala}, \binits{J.P.}},
+\oauthor{\bsnm{Wang}, \binits{C.}},
+\oauthor{\bsnm{Gao}, \binits{J.}},
+\oauthor{\bsnm{Solar-Lezama}, \binits{A.}}:
+Is Self-Repair a Silver Bullet for Code Generation?
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2023).
+\doiurl{10.48550/arxiv.2306.09896}
+\end{botherref}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Gou et~al.}{2023}]{WASL_R2030}
+\begin{botherref}
+\oauthor{\bsnm{Gou}, \binits{Z.}},
+\oauthor{\bsnm{Shao}, \binits{Z.}},
+\oauthor{\bsnm{Gong}, \binits{Y.}},
+\oauthor{\bsnm{Shen}, \binits{Y.}},
+\oauthor{\bsnm{Yang}, \binits{Y.}},
+\oauthor{\bsnm{Duan}, \binits{N.}},
+\oauthor{\bsnm{Chen}, \binits{W.}}:
+CRITIC: Large Language Models Can Self-Correct with Tool-Interactive
+  Critiquing.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2023).
+\doiurl{10.48550/arxiv.2305.11738}
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Xu et~al.}{2024}]{WASL_R1162}
+\begin{bchapter}
+\bauthor{\bsnm{Xu}, \binits{W.}},
+\bauthor{\bsnm{Zhu}, \binits{G.}},
+\bauthor{\bsnm{Zhao}, \binits{X.}},
+\bauthor{\bsnm{Pan}, \binits{L.}},
+\bauthor{\bsnm{Li}, \binits{L.}},
+\bauthor{\bsnm{Wang}, \binits{W.}}:
+\bctitle{Pride and prejudice: Llm amplifies self-bias in self-refinement}.
+In: \bbtitle{Proceedings of the 62nd Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers)},
+pp. \bfpage{15474}--\blpage{15492}.
+\bpublisher{Association for Computational Linguistics}, \blocation{???}
+(\byear{2024}).
+\doiurl{10.18653/v1/2024.acl-long.826}
+\end{bchapter}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2025}]{WASL_R0158}
+\begin{bchapter}
+\bauthor{\bsnm{Chen}, \binits{X.}},
+\bauthor{\bsnm{Tao}, \binits{Z.}},
+\bauthor{\bsnm{Zhang}, \binits{K.}},
+\bauthor{\bsnm{Zhou}, \binits{C.}},
+\bauthor{\bsnm{Zhang}, \binits{X.}},
+\bauthor{\bsnm{Gu}, \binits{W.}},
+\bauthor{\bsnm{He}, \binits{Y.}},
+\bauthor{\bsnm{Zhang}, \binits{M.}},
+\bauthor{\bsnm{Cai}, \binits{X.}},
+\bauthor{\bsnm{Zhao}, \binits{H.}},
+\bauthor{\bsnm{Jin}, \binits{Z.}}:
+\bctitle{Revisit self-debugging with self-generated tests for code generation}.
+In: \bbtitle{Proceedings of the 63rd Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers)},
+pp. \bfpage{18003}--\blpage{18023}.
+\bpublisher{Association for Computational Linguistics}, \blocation{???}
+(\byear{2025}).
+\doiurl{10.18653/v1/2025.acl-long.881}
+\end{bchapter}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Sch{\"a}fer et~al.}{2024}]{WASL_R0106}
+\begin{barticle}
+\bauthor{\bsnm{Sch{\"a}fer}, \binits{M.}},
+\bauthor{\bsnm{Nadi}, \binits{S.}},
+\bauthor{\bsnm{Eghbali}, \binits{A.}},
+\bauthor{\bsnm{Tip}, \binits{F.}}:
+\batitle{An empirical evaluation of using large language models for automated
+  unit test generation}.
+\bjtitle{IEEE Transactions on Software Engineering}
+\bvolume{50}(\bissue{1}),
+\bfpage{85}--\blpage{105}
+(\byear{2024})
+\doiurl{10.1109/tse.2023.3334955}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2024}]{WASL_R0446}
+\begin{bchapter}
+\bauthor{\bsnm{Chen}, \binits{Y.}},
+\bauthor{\bsnm{Hu}, \binits{Z.}},
+\bauthor{\bsnm{Zhi}, \binits{C.}},
+\bauthor{\bsnm{Han}, \binits{J.}},
+\bauthor{\bsnm{Deng}, \binits{S.}},
+\bauthor{\bsnm{Yin}, \binits{J.}}:
+\bctitle{Chatunitest: A framework for llm-based test generation}.
+In: \bbtitle{Companion Proceedings of the 32nd ACM International Conference on
+  the Foundations of Software Engineering},
+pp. \bfpage{572}--\blpage{576}.
+\bpublisher{ACM}, \blocation{???}
+(\byear{2024}).
+\doiurl{10.1145/3663529.3663801}
+\end{bchapter}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Konstantinou et~al.}{2025}]{WASL_R2495}
+\begin{botherref}
+\oauthor{\bsnm{Konstantinou}, \binits{M.}},
+\oauthor{\bsnm{Degiovanni}, \binits{R.}},
+\oauthor{\bsnm{Zhang}, \binits{J.M.}},
+\oauthor{\bsnm{Harman}, \binits{M.}},
+\oauthor{\bsnm{Papadakis}, \binits{M.}}:
+YATE: The Role of Test Repair in LLM-Based Unit Test Generation.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2025).
+\doiurl{10.48550/arXiv.2507.18316}
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Xie et~al.}{2026}]{WASL_R0366}
+\begin{barticle}
+\bauthor{\bsnm{Xie}, \binits{S.}},
+\bauthor{\bsnm{Yang}, \binits{X.}},
+\bauthor{\bsnm{Pan}, \binits{Y.}},
+\bauthor{\bsnm{Deng}, \binits{G.}},
+\bauthor{\bsnm{Jin}, \binits{C.}},
+\bauthor{\bsnm{Huang}, \binits{K.-J.}}:
+\batitle{Autotestai: Bridging solidity source code and structured test
+  specifications for ai-assisted smart contract validation}.
+\bjtitle{IEEE Access}
+\bvolume{14},
+\bfpage{101304}--\blpage{101315}
+(\byear{2026})
+\doiurl{10.1109/access.2026.3709821}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Barboni et~al.}{2025}]{WASL_R0861}
+\begin{bchapter}
+\bauthor{\bsnm{Barboni}, \binits{M.}},
+\bauthor{\bsnm{Lampa}, \binits{F.}},
+\bauthor{\bsnm{Morichetta}, \binits{A.}},
+\bauthor{\bsnm{Polini}, \binits{A.}},
+\bauthor{\bsnm{Zulkoski}, \binits{E.}}:
+\bctitle{Alchemist: Llm-driven test generation using solidity mutants and the
+  scientific method}.
+In: \bbtitle{2025 IEEE International Conference on Blockchain and
+  Cryptocurrency (ICBC)},
+pp. \bfpage{1}--\blpage{5}.
+\bpublisher{IEEE}, \blocation{???}
+(\byear{2025}).
+\doiurl{10.1109/icbc64466.2025.11114643}
+\end{bchapter}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Kim}{2026}]{WASL_R0047}
+\begin{barticle}
+\bauthor{\bsnm{Kim}, \binits{J.}}:
+\batitle{Understanding regression in code self-refinement: A study of
+  refinement protocols without execution feedback}.
+\bjtitle{AI}
+\bvolume{7}(\bissue{10}),
+\bfpage{416}
+(\byear{2026})
+\doiurl{10.3390/ai7100416}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Li et~al.}{2026}]{WASL_R1187}
+\begin{bchapter}
+\bauthor{\bsnm{Li}, \binits{K.}},
+\bauthor{\bsnm{Yu}, \binits{H.}},
+\bauthor{\bsnm{Yuan}, \binits{Y.}}:
+\bctitle{Escaping the self-repair trap: Improving test oracle generation via
+  dual-context awareness}.
+In: \bbtitle{Proceedings of the 41st IEEE/ACM International Conference on
+  Automated Software Engineering},
+pp. \bfpage{1144}--\blpage{1156}.
+\bpublisher{ACM}, \blocation{???}
+(\byear{2026}).
+\doiurl{10.1145/3832783.3834421}
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Hammar et~al.}{2026}]{WASL_R1434}
+\begin{botherref}
+\oauthor{\bsnm{Hammar}, \binits{K.}},
+\oauthor{\bsnm{Alpcan}, \binits{T.}},
+\oauthor{\bsnm{Lupu}, \binits{E.C.C.}}:
+Optimal Stopping of Self-Refining Foundation Models.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2026).
+\doiurl{10.48550/arxiv.2608.10729}
+\end{botherref}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Wu et~al.}{2026}]{WASL_R2543}
+\begin{botherref}
+\oauthor{\bsnm{Wu}, \binits{Y.}},
+\oauthor{\bsnm{Shen}, \binits{S.}},
+\oauthor{\bsnm{Yang}, \binits{R.}},
+\oauthor{\bsnm{Peng}, \binits{H.}},
+\oauthor{\bsnm{Hu}, \binits{B.}}:
+Verify, Repair, Repeat, or Stop? Robust Stopping for Noisy Verify-Repair Loops
+  in LLM Agents.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2026).
+\doiurl{10.48550/arXiv.2607.17641}
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Bartoletti et~al.}{2025}]{WASL_R2630}
+\begin{botherref}
+\oauthor{\bsnm{Bartoletti}, \binits{M.}},
+\oauthor{\bsnm{Lipparini}, \binits{E.}},
+\oauthor{\bsnm{Pompianu}, \binits{L.}}:
+LLMs as verification oracles for Solidity.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2025).
+\doiurl{10.48550/arXiv.2509.19153}
+\end{botherref}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Peng et~al.}{2025}]{WASL_R0434}
+\begin{bchapter}
+\bauthor{\bsnm{Peng}, \binits{Z.}},
+\bauthor{\bsnm{Yin}, \binits{X.}},
+\bauthor{\bsnm{Qian}, \binits{R.}},
+\bauthor{\bsnm{Lin}, \binits{P.}},
+\bauthor{\bsnm{Liu}, \binits{Y.}},
+\bauthor{\bsnm{Zhang}, \binits{H.}},
+\bauthor{\bsnm{Ying}, \binits{C.}},
+\bauthor{\bsnm{Luo}, \binits{Y.}}:
+\bctitle{Soleval: Benchmarking large language models for repository-level
+  solidity smart contract generation}.
+In: \bbtitle{Proceedings of the 2025 Conference on Empirical Methods in Natural
+  Language Processing},
+pp. \bfpage{4388}--\blpage{4411}.
+\bpublisher{Association for Computational Linguistics}, \blocation{???}
+(\byear{2025}).
+\doiurl{10.18653/v1/2025.emnlp-main.218}
+\end{bchapter}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Yuan et~al.}{2023}]{WASL_R2506}
+\begin{botherref}
+\oauthor{\bsnm{Yuan}, \binits{Z.}},
+\oauthor{\bsnm{Lou}, \binits{Y.}},
+\oauthor{\bsnm{Liu}, \binits{M.}},
+\oauthor{\bsnm{Ding}, \binits{S.}},
+\oauthor{\bsnm{Wang}, \binits{K.}},
+\oauthor{\bsnm{Chen}, \binits{Y.}},
+\oauthor{\bsnm{Peng}, \binits{X.}}:
+No More Manual Tests? Evaluating and Improving ChatGPT for Unit Test
+  Generation.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2023).
+\doiurl{10.48550/arXiv.2305.04207}
+\end{botherref}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Huang et~al.}{2023}]{WASL_R2098}
+\begin{botherref}
+\oauthor{\bsnm{Huang}, \binits{J.}},
+\oauthor{\bsnm{Chen}, \binits{X.}},
+\oauthor{\bsnm{Mishra}, \binits{S.}},
+\oauthor{\bsnm{Zheng}, \binits{H.S.}},
+\oauthor{\bsnm{Yu}, \binits{A.W.}},
+\oauthor{\bsnm{Song}, \binits{X.}},
+\oauthor{\bsnm{Zhou}, \binits{D.}}:
+Large Language Models Cannot Self-Correct Reasoning Yet.
+arXiv preprint.
+Preprint; year refers to the first arXiv deposit
+(2023).
+\doiurl{10.48550/arxiv.2310.01798}
+\end{botherref}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Olsthoorn et~al.}{2022}]{WASL_R1145}
+\begin{bchapter}
+\bauthor{\bsnm{Olsthoorn}, \binits{M.}},
+\bauthor{\bsnm{Stallenberg}, \binits{D.}},
+\bauthor{\bsnm{Deursen}, \binits{A.}},
+\bauthor{\bsnm{Panichella}, \binits{A.}}:
+\bctitle{Syntest-solidity: Automated test case generation and fuzzing for smart
+  contracts}.
+In: \bbtitle{Proceedings of the ACM/IEEE 44th International Conference on
+  Software Engineering: Companion Proceedings},
+pp. \bfpage{202}--\blpage{206}.
+\bpublisher{ACM}, \blocation{???}
+(\byear{2022}).
+\doiurl{10.1145/3510454.3516869}
+\end{bchapter}
+\endbibitem
+
+\end{thebibliography}

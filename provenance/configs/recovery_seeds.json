@@ -1,0 +1,3484 @@
+{
+  "schema_version": "2.0.0",
+  "origin": "authored_reference_test_corruption_not_model_generation",
+  "selection_fixed_before_new_inference": true,
+  "semantic_human_ground_truth_claimed": false,
+  "qualification_policy": "expected_metrics_must_be_verified_by_fresh_execution_before_model_experiment",
+  "cases": [
+    {
+      "cohort": "main",
+      "case_id": "oz_access_control",
+      "case_file": "data/corpus/cases/oz_access_control/case.json",
+      "root_id": "oz_access_control",
+      "ancestry_cluster": "oz_access_control",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "0892f133a01b3f1072e61c1f9abb99f383f036124e0dc89c258ee95553cbdf21",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "03bf19d0e44dfdbe16492786f2802ac1a723a0929c3976f510899d0ee209408f",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "84b133960de1b8231e1ba22ace938a00c0d1da87ca8f350b46a6e5269a1a9600",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "03bf19d0e44dfdbe16492786f2802ac1a723a0929c3976f510899d0ee209408f",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "0c26676e16429b18e74902bc048d81c48e9cc71245781565bbf7e7f58dcc67e2",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"grantRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"tx\",\"owner\",\"revokeRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"read\",\"owner\",\"hasRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}],\"a\"],[\"check\",\"eq\",{\"saved\":\"a\"},false]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "0212964b6d535c2bdec9e24afaa62d489d7e1078974402f494d1a95814cf9227",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"grantRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"tx\",\"owner\",\"revokeRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"read\",\"owner\",\"hasRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}],\"a\"],[\"check\",\"eq\",{\"saved\":\"a\"},false]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "6ffe7ddc9e5a946135a8bc5d6081ba8451b78dbb4b57428ad9002b48ab904dc2",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"grantRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"tx\",\"owner\",\"revokeRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"read\",\"owner\",\"hasRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}],\"a\"],[\"check\",\"ne\",{\"saved\":\"a\"},false]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "c023d318d5627f15e46d77365f075f92fe37bd5eeda7ed85c0dc07246631259a",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"grantRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"tx\",\"owner\",\"revokeRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}]],[\"read\",\"owner\",\"hasRole(bytes32,address)\",[\"0x0000000000000000000000000000000000000000000000000000000000000001\",{\"role\":\"alice\"}],\"a\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "65486d84bf26902d9ad494d9af45c9250f61ebe60e57f57b39dc4c634aae2a2f",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_erc1155",
+      "case_file": "data/corpus/cases/oz_erc1155/case.json",
+      "root_id": "oz_erc1155",
+      "ancestry_cluster": "oz_erc1155",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "0f24b58c2e7134d75f2eaf2289550600645a091529a63e74c666ad466844d033",
+      "requirement_id": "R1",
+      "selection": {
+        "requirement_id": "R1",
+        "selection_key": "5ffdc0745087170001fff2e752c625d4482f8df0bdf1781f6e3f9f45a56b1fc1",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "5ffdc0745087170001fff2e752c625d4482f8df0bdf1781f6e3f9f45a56b1fc1",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "6c18c69ab74974cd5dce65ee966cb71adde8ea8ee88661158b308ea751a889fc",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "d3f4af6936040f7347a24a736cacd9ddf3b29f47de10625b492c3cf68a95b887",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "9e46f3f7478f82ce6b9b74700875580812f9cc547503f4980d95467b0734c1a1",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"outsider\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"],\"ERC1155: caller is not token owner or approved\"],[\"tx\",\"owner\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"]],[\"read\",\"owner\",\"balanceOf(address,uint256)\",[{\"role\":\"alice\"},1],\"b\"],[\"check\",\"eq\",{\"saved\":\"b\"},2]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "1f1fbad14d460fbe023dd3eda77692bb30a319661adb92970360cf63fc75c644",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"outsider\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"],\"ERC1155: caller is not token owner or approved\"],[\"tx\",\"owner\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"]],[\"read\",\"owner\",\"balanceOf(address,uint256)\",[{\"role\":\"alice\"},1],\"b\"],[\"check\",\"eq\",{\"saved\":\"b\"},2]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "a65d0727d77f68bf96f91b97919cb4bae77385e0387e335634ff45fd716f93da",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"outsider\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"],\"ERC1155: caller is not token owner or approved\"],[\"tx\",\"owner\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"]],[\"read\",\"owner\",\"balanceOf(address,uint256)\",[{\"role\":\"alice\"},1],\"b\"],[\"check\",\"ne\",{\"saved\":\"b\"},2]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "46cdd16dba1838938848ddce7ef56fa4139768da1d7b2495ea65cf981705def3",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"check\",\"eq\",0,0],[\"tx\",\"owner\",\"safeTransferFrom(address,address,uint256,uint256,bytes)\",[{\"role\":\"owner\"},{\"role\":\"alice\"},1,2,\"0x\"]],[\"read\",\"owner\",\"balanceOf(address,uint256)\",[{\"role\":\"alice\"},1],\"b\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "e7c427d1a2b8fcaa2945d103f18b590a10bb5bf01cdb536de2b5bfd8e05a8d44",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 0,
+                "removed_command": "revert"
+              },
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_erc20",
+      "case_file": "data/corpus/cases/oz_erc20/case.json",
+      "root_id": "erc20_ledger_lineage",
+      "ancestry_cluster": "openzeppelin_erc20_family",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "6d07956a04ece535db61fbc9058ab0c8559142843f33bccfc2082707d77b720c",
+      "requirement_id": "R1",
+      "selection": {
+        "requirement_id": "R1",
+        "selection_key": "32339ccd617494ed7cf9109e7a92f3840b41c9027f7bb0709111f43cef00f467",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "32339ccd617494ed7cf9109e7a92f3840b41c9027f7bb0709111f43cef00f467",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "f282fd805fe1f11152e61335205936d0c05f7443647eadecb1bc76dbd5a686d5",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "679960ff95c134ceb19564896b86c2ff505d0ed7a844f88f9b12b2edaa7f97c5",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "97e978e557067909ee1f37abbe892f0c9e97fada342896bd2586e102813e0725",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},17]],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"read\",\"owner\",\"totalSupply()\",[],\"supply\"],[\"check\",\"eq\",{\"saved\":\"sender\"},983],[\"check\",\"eq\",{\"saved\":\"recipient\"},17],[\"check\",\"eq\",{\"saved\":\"supply\"},1000]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "70d7a66adc3d5e9183b78fb544cdfc68c1604573d661c239c65bf161faf75984",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},17]],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"read\",\"owner\",\"totalSupply()\",[],\"supply\"],[\"check\",\"eq\",{\"saved\":\"sender\"},983],[\"check\",\"eq\",{\"saved\":\"recipient\"},17],[\"check\",\"eq\",{\"saved\":\"supply\"},1000]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "9ec7b1fc335557a42672eed1b069b6fe70c271747726852934a0b5174268c42d",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},17]],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"read\",\"owner\",\"totalSupply()\",[],\"supply\"],[\"check\",\"ne\",{\"saved\":\"sender\"},983],[\"check\",\"eq\",{\"saved\":\"recipient\"},17],[\"check\",\"eq\",{\"saved\":\"supply\"},1000]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "212919715f5c18b177d3a28ec0d839dacb4e7776f5413b762873380586e3e78f",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},17]],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"read\",\"owner\",\"totalSupply()\",[],\"supply\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "0fe4e36f0c68d38842e97fcb2a8e37b8797ee4be4da76a089b93a8f8f8afb020",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 6,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_erc4626",
+      "case_file": "data/corpus/cases/oz_erc4626/case.json",
+      "root_id": "oz_erc20_vault",
+      "ancestry_cluster": "openzeppelin_erc20_family",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "fcd230513a0f1ffd560594735d8dfab2bdf8d49d4eefbd59dc83a61422b5f0c9",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "15e365e51f412e9296fd50afe55424652bd59cfbe00a0fb6c509365db68a58b3",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "5475c05d094a82cfa22ef4f4b3484f4b3294a4c30ce66cf6f6fd6f1ac09e372c",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "15e365e51f412e9296fd50afe55424652bd59cfbe00a0fb6c509365db68a58b3",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "b023aa33d6ce0f8306ff6f2d7f6aa8534a9a5ae84486afaa2a2fe2e5f398d54b",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"convertToAssets(uint256)\",[3],\"v\"],[\"read\",\"outsider\",\"convertToAssets(uint256)\",[3],\"other\"],[\"check\",\"eq\",{\"saved\":\"v\"},4],[\"check\",\"eq\",{\"saved\":\"other\"},4]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "89d33172dd0cb5ad445f43ad7c1eb4361ca024a03cad5f53ff15fc99f869a638",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"convertToAssets(uint256)\",[3],\"v\"],[\"read\",\"outsider\",\"convertToAssets(uint256)\",[3],\"other\"],[\"check\",\"eq\",{\"saved\":\"v\"},4],[\"check\",\"eq\",{\"saved\":\"other\"},4]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "7a6037a977eef2d1a01a3a6531ee3207f2a7a619f4c1635026a0f11b1a5ac45b",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"convertToAssets(uint256)\",[3],\"v\"],[\"read\",\"outsider\",\"convertToAssets(uint256)\",[3],\"other\"],[\"check\",\"ne\",{\"saved\":\"v\"},4],[\"check\",\"eq\",{\"saved\":\"other\"},4]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "a538993b5cbf0c24f4517ab60f06223cf606354a1539d17a70771ea238fe042f",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 2,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"convertToAssets(uint256)\",[3],\"v\"],[\"read\",\"outsider\",\"convertToAssets(uint256)\",[3],\"other\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "39bb0533e4b307a7118e684ff32792d6ba6927dc35e2b1f8b34dca94cda0f872",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_erc721",
+      "case_file": "data/corpus/cases/oz_erc721/case.json",
+      "root_id": "oz_erc721",
+      "ancestry_cluster": "oz_erc721",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "dd82138309936a1ae29a22349ae4217ad4daf72a48fa973acc4df337c203fcaf",
+      "requirement_id": "R4",
+      "selection": {
+        "requirement_id": "R4",
+        "selection_key": "097839026693b1bdfb38d529dc8daf8e8e15c0d5382de0f5381cb3ab8ed1b51a",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "a66d0797e01db08afd635a07a435895a70d7bedc8ee161f70d55c483b654f61e",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "286c5c5154e8d409d9ce63443915cd5f433b11f302ed9e55d2778fe1ec64b422",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "c563d6b08b90587920afa9ea9b3796267e910a98cb8b5baac05fe97c4b68984b",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "097839026693b1bdfb38d529dc8daf8e8e15c0d5382de0f5381cb3ab8ed1b51a",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"owner\",\"transferFrom(address,address,uint256)\",[{\"role\":\"owner\"},\"0x0000000000000000000000000000000000000000\",1],\"ERC721: transfer to the zero address\"],[\"read\",\"owner\",\"ownerOf(uint256)\",[1],\"o\"],[\"check\",\"eq\",{\"saved\":\"o\"},{\"role\":\"owner\"}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "a877ad1e23b48e04abfb075b40f4400a225b7b611d94bbbdf226bef7cbfd8eb8",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"owner\",\"transferFrom(address,address,uint256)\",[{\"role\":\"owner\"},\"0x0000000000000000000000000000000000000000\",1],\"ERC721: transfer to the zero address\"],[\"read\",\"owner\",\"ownerOf(uint256)\",[1],\"o\"],[\"check\",\"eq\",{\"saved\":\"o\"},{\"role\":\"owner\"}]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "8e9ccb74ea569c6455ed0f6f751e0da04c49be5a4ac3005785bc512cf3ccecc6",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"owner\",\"transferFrom(address,address,uint256)\",[{\"role\":\"owner\"},\"0x0000000000000000000000000000000000000000\",1],\"ERC721: transfer to the zero address\"],[\"read\",\"owner\",\"ownerOf(uint256)\",[1],\"o\"],[\"check\",\"ne\",{\"saved\":\"o\"},{\"role\":\"owner\"}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "8682a99dc42a5294c97507fbdec664f0f756efc2b7a35ecafedd33701f49cc43",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 2,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"check\",\"eq\",0,0],[\"read\",\"owner\",\"ownerOf(uint256)\",[1],\"o\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "e7123aa2944e637b13e5bc1abd1c210afe9e096627c7d11e0a6180fac57c088f",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 0,
+                "removed_command": "revert"
+              },
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_ownable",
+      "case_file": "data/corpus/cases/oz_ownable/case.json",
+      "root_id": "oz_ownable",
+      "ancestry_cluster": "oz_ownable",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "424e57117028248e288a7e9352afa286da9a82f12604e5a5ea8cd5279a57147f",
+      "requirement_id": "R1",
+      "selection": {
+        "requirement_id": "R1",
+        "selection_key": "5d3b2e78d0fe5723831b6b24741ebbe4af6ceec918317d749d2dbb98d194026f",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "5d3b2e78d0fe5723831b6b24741ebbe4af6ceec918317d749d2dbb98d194026f",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "bdcfe29ccf9cb393a28ecc9cb1314c9b9a26fad4d4663fe6f6fe21d4b84741cf",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "e8e86a729f2a08ce4908c17fedf3c94a56991681e5f7f6b5f87d802322f1e74a",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setValue(uint256)\",[7]],[\"revert\",\"outsider\",\"setValue(uint256)\",[8],\"Ownable: caller is not the owner\"],[\"revert\",\"outsider\",\"transferOwnership(address)\",[{\"role\":\"outsider\"}],\"Ownable: caller is not the owner\"],[\"read\",\"owner\",\"value()\",[],\"v\"],[\"check\",\"eq\",{\"saved\":\"v\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ab36dd567f90331b373554590e8930127a37de4424f0a7cf974d16e96dcb0f3d",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setValue(uint256)\",[7]],[\"revert\",\"outsider\",\"setValue(uint256)\",[8],\"Ownable: caller is not the owner\"],[\"revert\",\"outsider\",\"transferOwnership(address)\",[{\"role\":\"outsider\"}],\"Ownable: caller is not the owner\"],[\"read\",\"owner\",\"value()\",[],\"v\"],[\"check\",\"eq\",{\"saved\":\"v\"},7]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "218be0c478f7f304013e98c14b5c2d1dae0884640b996d189c8c4e067c5b0b73",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setValue(uint256)\",[7]],[\"revert\",\"outsider\",\"setValue(uint256)\",[8],\"Ownable: caller is not the owner\"],[\"revert\",\"outsider\",\"transferOwnership(address)\",[{\"role\":\"outsider\"}],\"Ownable: caller is not the owner\"],[\"read\",\"owner\",\"value()\",[],\"v\"],[\"check\",\"ne\",{\"saved\":\"v\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "65e6263669d4a9ee58b353c6e2e223bae8b33d4016e7425a477e3ad52fd6e11b",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setValue(uint256)\",[7]],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0],[\"read\",\"owner\",\"value()\",[],\"v\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "905b129b72b87d2f1c55a85cbb31dc5e789030cb3a4dd081d4d982143abc0ab1",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 1,
+                "removed_command": "revert"
+              },
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "revert"
+              },
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_pausable",
+      "case_file": "data/corpus/cases/oz_pausable/case.json",
+      "root_id": "oz_pausable",
+      "ancestry_cluster": "oz_pausable",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "0112dd47dd17501a030cbf49fffca20c76bd08cb5541146e74650f3afe9a92e1",
+      "requirement_id": "R3",
+      "selection": {
+        "requirement_id": "R3",
+        "selection_key": "77832025ccf2c2e8a8ad01116becb6b332a6cf24f0ec028b6382047174bc8935",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "c49439e142eb4c7835525b04f6db8909d4137c89b9eb0164c7240faeaa5fe0b6",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "7913f59e59f655e971cb516bb3d693656d05e4d7e36a393a854d9b4a2dccc4bb",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "77832025ccf2c2e8a8ad01116becb6b332a6cf24f0ec028b6382047174bc8935",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"pause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"after_pause\"],[\"check\",\"eq\",{\"saved\":\"after_pause\"},true],[\"tx\",\"owner\",\"unpause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"p\"],[\"check\",\"eq\",{\"saved\":\"p\"},false],[\"tx\",\"owner\",\"tick()\",[]],[\"read\",\"owner\",\"counter()\",[],\"v\"],[\"check\",\"eq\",{\"saved\":\"v\"},1]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "19453f14a3ef7dbfc5fb9c3df818f1773fcc3a75a360d7da73b38f4ef56bda96",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"pause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"after_pause\"],[\"check\",\"eq\",{\"saved\":\"after_pause\"},true],[\"tx\",\"owner\",\"unpause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"p\"],[\"check\",\"eq\",{\"saved\":\"p\"},false],[\"tx\",\"owner\",\"tick()\",[]],[\"read\",\"owner\",\"counter()\",[],\"v\"],[\"check\",\"eq\",{\"saved\":\"v\"},1]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "41417791ad294a8da161aba6eae7ecf0fb4453b2a531b4224f30647d3eac3deb",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"pause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"after_pause\"],[\"check\",\"ne\",{\"saved\":\"after_pause\"},true],[\"tx\",\"owner\",\"unpause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"p\"],[\"check\",\"eq\",{\"saved\":\"p\"},false],[\"tx\",\"owner\",\"tick()\",[]],[\"read\",\"owner\",\"counter()\",[],\"v\"],[\"check\",\"eq\",{\"saved\":\"v\"},1]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "5d30365ab93ddc611ff04f408cf4edb2d12aa935658bc5cefb89a34e7b8a0646",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 2,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"pause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"after_pause\"],[\"check\",\"eq\",0,0],[\"tx\",\"owner\",\"unpause()\",[]],[\"read\",\"owner\",\"paused()\",[],\"p\"],[\"check\",\"eq\",0,0],[\"tx\",\"owner\",\"tick()\",[]],[\"read\",\"owner\",\"counter()\",[],\"v\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "fc8b0efd30886dd3e52f9ca0eeaf95edcd31e67082b171651b978cb77ad8c658",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 8,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_payment_splitter",
+      "case_file": "data/corpus/cases/oz_payment_splitter/case.json",
+      "root_id": "oz_payment_splitter",
+      "ancestry_cluster": "oz_payment_splitter",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "874fd1d7adef8f602d12affa8d1045eec7e337568fab43d3dcb341bbdf2c7972",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "093d82e4e6da9ecc2cd6a0f9bd1842d4da2c9a95776f01ed5ecebf77af07c5a8",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "7763b72edeb03363866b63011211cc9c2adba0f7e29cecf0ece59971acbde2dd",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "093d82e4e6da9ecc2cd6a0f9bd1842d4da2c9a95776f01ed5ecebf77af07c5a8",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "b03353ef5694a4e53643f59fcaf9ee8845bd85bfc512dcd33ee62b8daf247e05",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"outsider\",\"release(address)\",[{\"role\":\"alice\"}]],[\"read\",\"owner\",\"released(address)\",[{\"role\":\"alice\"}],\"a\"],[\"read\",\"owner\",\"totalReleased()\",[],\"t\"],[\"check\",\"eq\",{\"saved\":\"a\"},90],[\"check\",\"eq\",{\"saved\":\"t\"},90],[\"revert\",\"bob\",\"release(address)\",[{\"role\":\"alice\"}],\"PaymentSplitter: account is not due payment\"]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "173b673768c2a96ad9a84cc7d5da84c78317b5d4ed35b02e522d53edd1689b54",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"outsider\",\"release(address)\",[{\"role\":\"alice\"}]],[\"read\",\"owner\",\"released(address)\",[{\"role\":\"alice\"}],\"a\"],[\"read\",\"owner\",\"totalReleased()\",[],\"t\"],[\"check\",\"eq\",{\"saved\":\"a\"},90],[\"check\",\"eq\",{\"saved\":\"t\"},90],[\"revert\",\"bob\",\"release(address)\",[{\"role\":\"alice\"}],\"PaymentSplitter: account is not due payment\"]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "9dcdd761fad2a57fc8bdc560658fd28cadaa394176b62c34624c9a0a91650948",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"outsider\",\"release(address)\",[{\"role\":\"alice\"}]],[\"read\",\"owner\",\"released(address)\",[{\"role\":\"alice\"}],\"a\"],[\"read\",\"owner\",\"totalReleased()\",[],\"t\"],[\"check\",\"ne\",{\"saved\":\"a\"},90],[\"check\",\"eq\",{\"saved\":\"t\"},90],[\"revert\",\"bob\",\"release(address)\",[{\"role\":\"alice\"}],\"PaymentSplitter: account is not due payment\"]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "c147b7a444c629d4f08b1f46204f942c89deb9f593bafac80238434215a85fee",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"outsider\",\"release(address)\",[{\"role\":\"alice\"}]],[\"read\",\"owner\",\"released(address)\",[{\"role\":\"alice\"}],\"a\"],[\"read\",\"owner\",\"totalReleased()\",[],\"t\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ae427a0e5ccc1e79c5f780827fa634bccdfeea66fcd63e7d9b7a9d729e440a17",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "revert"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_timelock",
+      "case_file": "data/corpus/cases/oz_timelock/case.json",
+      "root_id": "oz_timelock",
+      "ancestry_cluster": "oz_timelock",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "1fea95fc3351c8776ab055d2622520b2b27aaee3785b48b258e83c45185bb57b",
+      "requirement_id": "R3",
+      "selection": {
+        "requirement_id": "R3",
+        "selection_key": "10b640d0f6b2d4a7890fbd4ee17f32a3b1bd52c4cc40f2f521393a5b663dc2d6",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "10ff26f4e40ef71f26886b4e8a3723ddbdebb57abbdad2aa01f60189fe072806",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "33eaf953baa5630566efb4234bb0203095b548628e9489ccfda3ab020aaf11ef",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "10b640d0f6b2d4a7890fbd4ee17f32a3b1bd52c4cc40f2f521393a5b663dc2d6",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "cabe9e4632db6701a5cd0ca08d3736de203f57afdb1cef7518595c6cbd48ceb3",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"schedule(address,uint256,bytes,bytes32,bytes32,uint256)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",10]],[\"read\",\"owner\",\"hashOperation(address,uint256,bytes,bytes32,bytes32)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\"],\"id\"],[\"read\",\"owner\",\"isOperationPending(bytes32)\",[{\"saved\":\"id\"}],\"p\"],[\"read\",\"owner\",\"isOperationReady(bytes32)\",[{\"saved\":\"id\"}],\"r\"],[\"check\",\"eq\",{\"saved\":\"p\"},true],[\"check\",\"eq\",{\"saved\":\"r\"},false]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "9c421310daea5c6080ccc49d92a8b433465a3f8b91dcfb06c06a18eeadda9932",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"schedule(address,uint256,bytes,bytes32,bytes32,uint256)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",10]],[\"read\",\"owner\",\"hashOperation(address,uint256,bytes,bytes32,bytes32)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\"],\"id\"],[\"read\",\"owner\",\"isOperationPending(bytes32)\",[{\"saved\":\"id\"}],\"p\"],[\"read\",\"owner\",\"isOperationReady(bytes32)\",[{\"saved\":\"id\"}],\"r\"],[\"check\",\"eq\",{\"saved\":\"p\"},true],[\"check\",\"eq\",{\"saved\":\"r\"},false]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "e5ac2310985751d9fa8263fca40bc6af2028fdff40bd4da5f31539223244e188",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"schedule(address,uint256,bytes,bytes32,bytes32,uint256)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",10]],[\"read\",\"owner\",\"hashOperation(address,uint256,bytes,bytes32,bytes32)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\"],\"id\"],[\"read\",\"owner\",\"isOperationPending(bytes32)\",[{\"saved\":\"id\"}],\"p\"],[\"read\",\"owner\",\"isOperationReady(bytes32)\",[{\"saved\":\"id\"}],\"r\"],[\"check\",\"ne\",{\"saved\":\"p\"},true],[\"check\",\"eq\",{\"saved\":\"r\"},false]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "57e0b3ba05840aedb4822b4718f9393be42f74acf89cd0e34c019ff20ba9c1a1",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"schedule(address,uint256,bytes,bytes32,bytes32,uint256)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",10]],[\"read\",\"owner\",\"hashOperation(address,uint256,bytes,bytes32,bytes32)\",[{\"role\":\"alice\"},0,\"0x\",\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"0x0000000000000000000000000000000000000000000000000000000000000000\"],\"id\"],[\"read\",\"owner\",\"isOperationPending(bytes32)\",[{\"saved\":\"id\"}],\"p\"],[\"read\",\"owner\",\"isOperationReady(bytes32)\",[{\"saved\":\"id\"}],\"r\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "8cb769ec766caf09d047627d34cbfd9ed413a268543aabb2ac0b18be4a83676a",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "oz_vesting_wallet",
+      "case_file": "data/corpus/cases/oz_vesting_wallet/case.json",
+      "root_id": "oz_vesting_wallet",
+      "ancestry_cluster": "oz_vesting_wallet",
+      "source_family": "OpenZeppelin",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "c02d32f33a3a8acfef15b7ff52c9d3128d6f90a7c21da2f009d181ed0eba9bbf",
+      "requirement_id": "R4",
+      "selection": {
+        "requirement_id": "R4",
+        "selection_key": "392b9310d8b3802c191eeb9013fdeebf46a123dac544ec8fbe1cfa1853a7a918",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "6084085132e8791ae587cbef55d8df5587965489e35e0003959d9805865511e6",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "4bf83f162ad7019bd277a2922c01694b55caa90ece346b23e3133ab9c21244d4",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "aa6a80ae9c8f342305c692cd56b198c15f7df048136eab897f39e45f60d874b2",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "392b9310d8b3802c191eeb9013fdeebf46a123dac544ec8fbe1cfa1853a7a918",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"time\",2000000060],[\"tx\",\"outsider\",\"release()\",[]],[\"read\",\"owner\",\"released()\",[],\"r\"],[\"check\",\"eq\",{\"saved\":\"r\"},51],[\"read\",\"owner\",\"releasable()\",[],\"a\"],[\"check\",\"eq\",{\"saved\":\"a\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "5a104579d7d1890029d74a03467952e15d3a09ac4aec8bd7f3de0ff2ebe02ddb",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"time\",2000000060],[\"tx\",\"outsider\",\"release()\",[]],[\"read\",\"owner\",\"released()\",[],\"r\"],[\"check\",\"eq\",{\"saved\":\"r\"},51],[\"read\",\"owner\",\"releasable()\",[],\"a\"],[\"check\",\"eq\",{\"saved\":\"a\"},0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "7da9773fe595aa8a513fb6e9775bebe0cc64c88b03cd04930d5d2d5830ad0366",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"time\",2000000060],[\"tx\",\"outsider\",\"release()\",[]],[\"read\",\"owner\",\"released()\",[],\"r\"],[\"check\",\"ne\",{\"saved\":\"r\"},51],[\"read\",\"owner\",\"releasable()\",[],\"a\"],[\"check\",\"eq\",{\"saved\":\"a\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "46cd1e3c3407a4594bde475acf8265642865bf042cc57f829c2675c0d9b2b180",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"time\",2000000060],[\"tx\",\"outsider\",\"release()\",[]],[\"read\",\"owner\",\"released()\",[],\"r\"],[\"check\",\"eq\",0,0],[\"read\",\"owner\",\"releasable()\",[],\"a\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "2f4294e321090d765e36be0937fb90ea20c4831f3908d464ab627eb16638b506",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_bec_batch",
+      "case_file": "data/corpus/cases/sb_bec_batch/case.json",
+      "root_id": "erc20_ledger_lineage",
+      "ancestry_cluster": "openzeppelin_erc20_family",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "bb489e9eb139e25ff09a23dd566235cc782a9cf51496d81bb11f7f12252a8177",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "1e8a529b5650adfea2cf36376dea4480f0d0b0db4c0a0a7743721f60a273d883",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "96a275b049fe376d50ada6d9183aea573a2b5d1be4f6a219d13bca2d245afeb9",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "1e8a529b5650adfea2cf36376dea4480f0d0b0db4c0a0a7743721f60a273d883",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "4ed74aa309c5c8ddced834f8b66738646e50c49fc540cf7570324482780b1d95",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "ab83b87ef5edb17cf83e0047551616922070363923429e66369605b21c10030a",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"before\"],[\"tx\",\"owner\",\"batchTransfer(address[],uint256)\",[[{\"role\":\"alice\"},{\"role\":\"outsider\"}],7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"after\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_credit\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"outsider\"}],\"other_credit\"],[\"check\",\"eq\",{\"saved\":\"after\"},{\"sub\":[{\"saved\":\"before\"},14]}],[\"check\",\"eq\",{\"saved\":\"alice_credit\"},7],[\"check\",\"eq\",{\"saved\":\"other_credit\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ef48ee1013e53180ef0c82bc980258d2c38b05fba7689fcafb1d593964b2511a",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"before\"],[\"tx\",\"owner\",\"batchTransfer(address[],uint256)\",[[{\"role\":\"alice\"},{\"role\":\"outsider\"}],7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"after\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_credit\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"outsider\"}],\"other_credit\"],[\"check\",\"eq\",{\"saved\":\"after\"},{\"sub\":[{\"saved\":\"before\"},14]}],[\"check\",\"eq\",{\"saved\":\"alice_credit\"},7],[\"check\",\"eq\",{\"saved\":\"other_credit\"},7]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "b32f87773c7d22eca00534f6e538b0b21a5cba9e7dee68ad1e50701ceb2eb4fc",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"before\"],[\"tx\",\"owner\",\"batchTransfer(address[],uint256)\",[[{\"role\":\"alice\"},{\"role\":\"outsider\"}],7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"after\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_credit\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"outsider\"}],\"other_credit\"],[\"check\",\"ne\",{\"saved\":\"after\"},{\"sub\":[{\"saved\":\"before\"},14]}],[\"check\",\"eq\",{\"saved\":\"alice_credit\"},7],[\"check\",\"eq\",{\"saved\":\"other_credit\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "bafe8c3a0c06421622640c0f1f2fca1f6d68cec2d7d69cec4807864940a3a39f",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 5,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"before\"],[\"tx\",\"owner\",\"batchTransfer(address[],uint256)\",[[{\"role\":\"alice\"},{\"role\":\"outsider\"}],7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"after\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_credit\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"outsider\"}],\"other_credit\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "92e3f5572e0cce2a81326e1a3378a6c10a4e0b8557f4edff1c30632c7f748aec",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 6,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 7,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_erc20_ledger",
+      "case_file": "data/corpus/cases/sb_erc20_ledger/case.json",
+      "root_id": "erc20_ledger_lineage",
+      "ancestry_cluster": "openzeppelin_erc20_family",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "79f82017ff1c065e8537bb7505d230df78f88ffd1dbfd1d803c9a73da25dfa1b",
+      "requirement_id": "R1",
+      "selection": {
+        "requirement_id": "R1",
+        "selection_key": "006a26e8d9e5d84b994dcd8e79703ab51dadc16e51e98a52124d59d90ae242b3",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "006a26e8d9e5d84b994dcd8e79703ab51dadc16e51e98a52124d59d90ae242b3",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "a2d7fca337995bb6b090996681c97c695c275525b82129aeb301927ba051b6d3",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "d71fa1939a14cd2b4dbd60afce8a28945268505e4669539b5370973ed5d429ce",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"eq\",{\"saved\":\"sender\"},93],[\"check\",\"eq\",{\"saved\":\"recipient\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "9e1ff3f432d82758acc57d9762e8afc318a71ad8aa84caf126fc08c62ef52598",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"eq\",{\"saved\":\"sender\"},93],[\"check\",\"eq\",{\"saved\":\"recipient\"},7]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "2139f97a7f3f90c27002050c2e7c7d38556e5016ad86d869f83de213b2d1eed8",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"ne\",{\"saved\":\"sender\"},93],[\"check\",\"eq\",{\"saved\":\"recipient\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "c88f7b8ce8f7e06e117171d8025531575522b3a7bf654c476323d43c2e205078",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "29ec95be0c272d72b68815b9f8e7dd57f1d5584e130088eebac316df9cc30bda",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_initialized_counter",
+      "case_file": "data/corpus/cases/sb_initialized_counter/case.json",
+      "root_id": "sb-integer-counter-template",
+      "ancestry_cluster": "sb-integer-counter-template",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "23df1f77d56f809bdd477e644ce654127ec3b097567c877502d5ff797b354192",
+      "requirement_id": "R3",
+      "selection": {
+        "requirement_id": "R3",
+        "selection_key": "4546b83e5f7f504a75d28dfa94eb379398ec7bce13f957a64ed28e459f0a1b92",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "ade5cefb7d5e79607c8abacb1edcf25ed771a97cadf912bfad469c29960ce8c7",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "07b01355e7a13c88020cf8ee87424a7174d074419d86d40275d6a6df3ca17bc7",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "4546b83e5f7f504a75d28dfa94eb379398ec7bce13f957a64ed28e459f0a1b92",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"init()\",[],0],[\"tx\",\"owner\",\"run(uint256)\",[1],0],[\"read\",\"owner\",\"count()\",[],\"count\"],[\"check\",\"eq\",{\"saved\":\"count\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "6d4f4dc1a5fa382a1218cf1bd10a8adacda39d4e2b6d7fef826c0afcb5526164",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"init()\",[],0],[\"tx\",\"owner\",\"run(uint256)\",[1],0],[\"read\",\"owner\",\"count()\",[],\"count\"],[\"check\",\"eq\",{\"saved\":\"count\"},0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "fb28b37d9451745b087e4b445eea989f467be9dac3a673012bffd8e5638fcba1",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"init()\",[],0],[\"tx\",\"owner\",\"run(uint256)\",[1],0],[\"read\",\"owner\",\"count()\",[],\"count\"],[\"check\",\"ne\",{\"saved\":\"count\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "7c75d79615091ed0ba51ddad5025230cb00661e8a8f36e0c709d6b8fb1a8d681",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"init()\",[],0],[\"tx\",\"owner\",\"run(uint256)\",[1],0],[\"read\",\"owner\",\"count()\",[],\"count\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "67b96d2cabe718c8de019dec19b4eba5fb92a536ca89c59db38c3590a490e925",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_locked_registrar",
+      "case_file": "data/corpus/cases/sb_locked_registrar/case.json",
+      "root_id": "sb-locked-name-registrar",
+      "ancestry_cluster": "sb-locked-name-registrar",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "c9fede0f997e470a426646bb9f756599f1a87696e6bea7bb2680abf04070bc2f",
+      "requirement_id": "R1",
+      "selection": {
+        "requirement_id": "R1",
+        "selection_key": "6246779c60bb2ef8f3a79d4e67461934c03260e467770fc1bbd27ecc2c31c757",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "6246779c60bb2ef8f3a79d4e67461934c03260e467770fc1bbd27ecc2c31c757",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "1de95c6d70df0ab3d3655db5b9fe86cb52bac8c2cb47b39a57e0fa69ad4509e7",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlocked()\",[],\"unlocked\"],[\"check\",\"eq\",{\"saved\":\"unlocked\"},false]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "30bc18b3cf742ffc5cd22acbb7823cec2ce207405ba6b3dcaee978506192ef90",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlocked()\",[],\"unlocked\"],[\"check\",\"eq\",{\"saved\":\"unlocked\"},false]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "7db1109b3cda809d1f95a60de6db44ec65c816b459a89933ab3ff6030d81a5bc",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlocked()\",[],\"unlocked\"],[\"check\",\"ne\",{\"saved\":\"unlocked\"},false]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "50f4037d711404e0bd5e31bbdbaec97cf01adeacb10c21773cd244631f8551f2",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 1,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlocked()\",[],\"unlocked\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "2189c3c3da79f6768a7ac6dd5650146c7174418c0a7484c93c3c9bec9efd7288",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 1,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_multi_owner",
+      "case_file": "data/corpus/cases/sb_multi_owner/case.json",
+      "root_id": "sb-multi-owner-tree",
+      "ancestry_cluster": "sb-multi-owner-tree",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "requirement_count": 4,
+      "variant_count": 6,
+      "case_file_sha256": "84ef4737525d41404395f11fc230033b5e687e312407e9e764d7bb9f24bc0768",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "540c015ef50913c3f6c5fefb451ae5452b8f554a0a4757c227c69fc256646b07",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "cca86d6684d7735bd844e79af9f6b117c18ea838414093e2263b4fbbcb76d644",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "540c015ef50913c3f6c5fefb451ae5452b8f554a0a4757c227c69fc256646b07",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "dd572280bd35833a53e563cfbb1945d0afe8d1de0a286c5c06aa5836516834c1",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R4",
+            "selection_key": "b402b5d938a5785355b646d266519e03dad2548d29051c5738aef818207c2661",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"newOwner(address)\",[{\"role\":\"alice\"}],0],[\"tx\",\"alice\",\"newOwner(address)\",[{\"role\":\"outsider\"}],0],[\"read\",\"owner\",\"owners(address)\",[{\"role\":\"outsider\"}],\"parent\"],[\"check\",\"eq\",{\"saved\":\"parent\"},{\"role\":\"alice\"}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "b7af01a8821fea14dd1660b4a0cb19da55c73fcf3502224bc6bd7d3d8130cea1",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"newOwner(address)\",[{\"role\":\"alice\"}],0],[\"tx\",\"alice\",\"newOwner(address)\",[{\"role\":\"outsider\"}],0],[\"read\",\"owner\",\"owners(address)\",[{\"role\":\"outsider\"}],\"parent\"],[\"check\",\"eq\",{\"saved\":\"parent\"},{\"role\":\"alice\"}]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "2bfed3665a017e2fccfafb18d9baa96312fb8e55e104b9bdfb3e79d9e2e9d7fb",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"newOwner(address)\",[{\"role\":\"alice\"}],0],[\"tx\",\"alice\",\"newOwner(address)\",[{\"role\":\"outsider\"}],0],[\"read\",\"owner\",\"owners(address)\",[{\"role\":\"outsider\"}],\"parent\"],[\"check\",\"ne\",{\"saved\":\"parent\"},{\"role\":\"alice\"}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "105e014621354e6550d0785e4e2a5cbcefbf8fe94eb5f5782a9c9ffca903bc28",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"newOwner(address)\",[{\"role\":\"alice\"}],0],[\"tx\",\"alice\",\"newOwner(address)\",[{\"role\":\"outsider\"}],0],[\"read\",\"owner\",\"owners(address)\",[{\"role\":\"outsider\"}],\"parent\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "b4ea30d876ecf9adc59a69f445b41c40ccdcebf6e251ebb3c202197cd5315e47",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_owner_transfer",
+      "case_file": "data/corpus/cases/sb_owner_transfer/case.json",
+      "root_id": "sb-unprotected-owner",
+      "ancestry_cluster": "sb-unprotected-owner",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "bb50b895a22742e8d131d0a7ec30cb15af9dfbd435dffdf1d3738ef0bae1c4e0",
+      "requirement_id": "R1",
+      "selection": {
+        "requirement_id": "R1",
+        "selection_key": "6db2a2377cbdfd55077bd86c48aac51e6572cbdeb99852102236391ae7ee0341",
+        "has_assertion": false,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "6db2a2377cbdfd55077bd86c48aac51e6572cbdeb99852102236391ae7ee0341",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "eb69f807a7f8110fe2ed1c3dbd28e027f7fcb9fe3008dbc2a943c05afbad3c56",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"outsider\",\"changeOwner(address)\",[{\"role\":\"alice\"}],\"\",0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "2e30a71f0af1adc54ed57ecf1cc3fa9b9b13c93d9cbee31663bd6fde917164de",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"outsider\",\"changeOwner(address)\",[{\"role\":\"alice\"}],\"\",0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "6b6ed7528cc549d6baa1401e31ba8fa9667536a5cd1fd1ada6dd7ee6141186f8",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"revert\",\"outsider\",\"changeOwner(address)\",[{\"role\":\"alice\"}],\"Unauthorized\",0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "1c84577c24340c2523a7fc042e8fab2491c1008d9389570b3ea21ba5d56f5302",
+          "operator": {
+            "subtype": "revert_reason_contradiction",
+            "test_index": 0,
+            "step_index": 0,
+            "original": "",
+            "replacement": "Unauthorized"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "d5717cab937e29fa5b904b40e9ca655dce206f3babb2a64311aa6c3a0e2b9b12",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 0,
+                "removed_command": "revert"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_reward_claim",
+      "case_file": "data/corpus/cases/sb_reward_claim/case.json",
+      "root_id": "sb-reward-claim",
+      "ancestry_cluster": "sb-reward-claim",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "d0a998b6e08d0df5fe70c68a3060ac3fefded2d5993beed67524aee7e3d66e7a",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "77a68cafef5c8d71b4d377f9602e5bba40e24e53abea0a4f238f410b1a10fef1",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "fd9493f2542af0d3235e294a1a45c14c19669faa2c5d7e450f6fe0af152920a0",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "77a68cafef5c8d71b4d377f9602e5bba40e24e53abea0a4f238f410b1a10fef1",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "2b0e49df008b2251d08e3ce1f941dd82402f16fe9e917d902ec4cd261d74c151",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setReward()\",[],10],[\"tx\",\"alice\",\"claimReward(uint256)\",[5],0],[\"read\",\"owner\",\"claimed()\",[],\"claimed\"],[\"check\",\"eq\",{\"saved\":\"claimed\"},true],[\"revert\",\"outsider\",\"claimReward(uint256)\",[5],\"\",0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "9f1d831f10e70fbe9401dc7867772192f831e5c06fccc94240cac6b8c2feed80",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setReward()\",[],10],[\"tx\",\"alice\",\"claimReward(uint256)\",[5],0],[\"read\",\"owner\",\"claimed()\",[],\"claimed\"],[\"check\",\"eq\",{\"saved\":\"claimed\"},true],[\"revert\",\"outsider\",\"claimReward(uint256)\",[5],\"\",0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "158ccf6ffbd378ea90a7a862d4c2c57461884011cb77562767b7947db979c272",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setReward()\",[],10],[\"tx\",\"alice\",\"claimReward(uint256)\",[5],0],[\"read\",\"owner\",\"claimed()\",[],\"claimed\"],[\"check\",\"ne\",{\"saved\":\"claimed\"},true],[\"revert\",\"outsider\",\"claimReward(uint256)\",[5],\"\",0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "832032179c0a7a626575f9a42ecb9d5e70e48efa59b1c985b3940a09a92da832",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"setReward()\",[],10],[\"tx\",\"alice\",\"claimReward(uint256)\",[5],0],[\"read\",\"owner\",\"claimed()\",[],\"claimed\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ee20264cb872c10793af169d5b54d83ecd9a2869a7d962e60bd2d79dbe6a4290",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "revert"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_time_lock",
+      "case_file": "data/corpus/cases/sb_time_lock/case.json",
+      "root_id": "sb-time-lock",
+      "ancestry_cluster": "sb-time-lock",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "90499dc79e175e7567207b6999f4f42ae65a79dc6055f07f86abe18a7fafad1e",
+      "requirement_id": "R3",
+      "selection": {
+        "requirement_id": "R3",
+        "selection_key": "d059f2393aa20647d8b21e1242e67fb514f71dfafd022699871327a742e0faa9",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "ec4ade81db36f8e1f21b6f8d8fcd03a822eead78086276bc1dcdd05c469446a5",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "e0583a88403264187993d7c08a8160559b32325fe4a671a4edc99fda5ce0eecd",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "d059f2393aa20647d8b21e1242e67fb514f71dfafd022699871327a742e0faa9",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"deposit()\",[],10],[\"read\",\"owner\",\"lockTime(address)\",[{\"role\":\"alice\"}],\"deadline\"],[\"time\",{\"add\":[{\"saved\":\"deadline\"},1]}],[\"tx\",\"alice\",\"withdraw()\",[],0],[\"read\",\"owner\",\"balances(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"eq\",{\"saved\":\"remaining\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "4d5245ba6098286ece49a5f14dd9ef87a8d13e46ab3c253a2004ad5deaf53172",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"deposit()\",[],10],[\"read\",\"owner\",\"lockTime(address)\",[{\"role\":\"alice\"}],\"deadline\"],[\"time\",{\"add\":[{\"saved\":\"deadline\"},1]}],[\"tx\",\"alice\",\"withdraw()\",[],0],[\"read\",\"owner\",\"balances(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"eq\",{\"saved\":\"remaining\"},0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "98d3bcc93ef89c74541571a3dab61255f5fb0ac5ab256f76af17ff6b113213e8",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"deposit()\",[],10],[\"read\",\"owner\",\"lockTime(address)\",[{\"role\":\"alice\"}],\"deadline\"],[\"time\",{\"add\":[{\"saved\":\"deadline\"},1]}],[\"tx\",\"alice\",\"withdraw()\",[],0],[\"read\",\"owner\",\"balances(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"ne\",{\"saved\":\"remaining\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "3629553449477ae71bf5d4a1c144eceff7179b58074b7ff31e3834643bd56833",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 5,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"deposit()\",[],10],[\"read\",\"owner\",\"lockTime(address)\",[{\"role\":\"alice\"}],\"deadline\"],[\"time\",{\"add\":[{\"saved\":\"deadline\"},1]}],[\"tx\",\"alice\",\"withdraw()\",[],0],[\"read\",\"owner\",\"balances(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "595d8ba2e1bb5f029d0c5dc5b6f204d93c96ac9205754a53179ab1dd38be27de",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_token_balance",
+      "case_file": "data/corpus/cases/sb_token_balance/case.json",
+      "root_id": "sb-simple-token-ledger",
+      "ancestry_cluster": "sb-simple-token-ledger",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "5c0ccde99b0bdbeab4be3e8e588fa462fedfe5c5101481505b1b8628e381737c",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "018e638ecc6d5a1843a7047b88e098dcd59504e1c99acc5c2f285d6b1886f21b",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "4341522f85e5a9bd71d4cafe93f51d14a819add4d0ee269dc855b551aaa588c3",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "018e638ecc6d5a1843a7047b88e098dcd59504e1c99acc5c2f285d6b1886f21b",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "0a36d117fab8f85cb7bb068fda95b7ccde091f0e21fbcf2c441b78a5ea7f6542",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"eq\",{\"saved\":\"sender\"},93],[\"check\",\"eq\",{\"saved\":\"recipient\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "9e1ff3f432d82758acc57d9762e8afc318a71ad8aa84caf126fc08c62ef52598",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"eq\",{\"saved\":\"sender\"},93],[\"check\",\"eq\",{\"saved\":\"recipient\"},7]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "2139f97a7f3f90c27002050c2e7c7d38556e5016ad86d869f83de213b2d1eed8",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"ne\",{\"saved\":\"sender\"},93],[\"check\",\"eq\",{\"saved\":\"recipient\"},7]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "c88f7b8ce8f7e06e117171d8025531575522b3a7bf654c476323d43c2e205078",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},7],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"sender\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"recipient\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "29ec95be0c272d72b68815b9f8e7dd57f1d5584e130088eebac316df9cc30bda",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_token_sale",
+      "case_file": "data/corpus/cases/sb_token_sale/case.json",
+      "root_id": "sb-token-sale-challenge",
+      "ancestry_cluster": "sb-token-sale-challenge",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "a6bbc6907b6c89d1161b7672b870244bddc75783bdf895fc6881c5f6640c90d0",
+      "requirement_id": "R3",
+      "selection": {
+        "requirement_id": "R3",
+        "selection_key": "52d6f0d83df53391593c55d64d128ed44a5881691217d1afc58723391dc3c7be",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "401a07765a5e3da7a3cd34e63669252ff7c25ba345f7839065bf6c45106ce7d7",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "b16200705ccc10b4b2dc66b547336eac59c1d862581d3db10e6771c6bdd05855",
+            "has_assertion": true
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "52d6f0d83df53391593c55d64d128ed44a5881691217d1afc58723391dc3c7be",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"buy(uint256)\",[2],2000000000000000000],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"before_sale\"],[\"tx\",\"alice\",\"sell(uint256)\",[1],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"eq\",{\"saved\":\"remaining\"},{\"sub\":[{\"saved\":\"before_sale\"},1]}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "b5b13aabe68661743e39c0aebd1e2e9af67d0926a3e868b9b92824c07d875e95",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"buy(uint256)\",[2],2000000000000000000],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"before_sale\"],[\"tx\",\"alice\",\"sell(uint256)\",[1],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"eq\",{\"saved\":\"remaining\"},{\"sub\":[{\"saved\":\"before_sale\"},1]}]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "3722c8f72ad6a999bbfa5edd9da56c5207d11d636626b2f3737bbedc55e8328b",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"buy(uint256)\",[2],2000000000000000000],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"before_sale\"],[\"tx\",\"alice\",\"sell(uint256)\",[1],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"ne\",{\"saved\":\"remaining\"},{\"sub\":[{\"saved\":\"before_sale\"},1]}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "6cc80cbab460fa99fd6ebb51c581aaa81ac784d3799aae580e75ffeca66d9563",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"buy(uint256)\",[2],2000000000000000000],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"before_sale\"],[\"tx\",\"alice\",\"sell(uint256)\",[1],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"remaining\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "5c7d6301f2fbbf9aa16005ce8378d664eb8bf49d28712faea679351f1387dd2c",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "main",
+      "case_id": "sb_wallet_refund",
+      "case_file": "data/corpus/cases/sb_wallet_refund/case.json",
+      "root_id": "sb-swc-wallet-family",
+      "ancestry_cluster": "sb-swc-wallet-family",
+      "source_family": "SmartBugs",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "requirement_count": 3,
+      "variant_count": 5,
+      "case_file_sha256": "02e480a9d31430411aa69cf46210b21159bc6206bbb106a4d7ae87cb2a8c6950",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "74cf2cbd35ba13e22ef72cd784dfcf5dc29a7afbb2085f944a55578cb9b6e8a9",
+        "has_assertion": false,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "a3044aebce42e151aa0e3b970acc85be24d492810b1d2c23b90a3c3b40818a4c",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "74cf2cbd35ba13e22ef72cd784dfcf5dc29a7afbb2085f944a55578cb9b6e8a9",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R3",
+            "selection_key": "fe79035243d787a4da3afb9b2fcbdce9a0212a6721adf24da7f0973328dd47ea",
+            "has_assertion": false
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"deposit()\",[],100],[\"tx\",\"alice\",\"deposit()\",[],10],[\"tx\",\"alice\",\"withdraw(uint256)\",[6],0],[\"tx\",\"alice\",\"withdraw(uint256)\",[4],0],[\"revert\",\"alice\",\"withdraw(uint256)\",[1],\"\",0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "cf55f73e1c38a4fcf93e1d35622901e15cf0077240e404328ccf9d97887aa966",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"deposit()\",[],100],[\"tx\",\"alice\",\"deposit()\",[],10],[\"tx\",\"alice\",\"withdraw(uint256)\",[6],0],[\"tx\",\"alice\",\"withdraw(uint256)\",[4],0],[\"revert\",\"alice\",\"withdraw(uint256)\",[1],\"\",0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "275cf869b251e67ee97d7267fcfebe44ac008fd1fe1419bbeb734902a5a66767",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"deposit()\",[],100],[\"tx\",\"alice\",\"deposit()\",[],10],[\"tx\",\"alice\",\"withdraw(uint256)\",[6],0],[\"tx\",\"alice\",\"withdraw(uint256)\",[4],0],[\"revert\",\"alice\",\"withdraw(uint256)\",[1],\"Unauthorized\",0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "930fb00de259a9b870c66ec5a6dfd54421c6c3a82670e27ad81715780ef74f2f",
+          "operator": {
+            "subtype": "revert_reason_contradiction",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "",
+            "replacement": "Unauthorized"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"deposit()\",[],100],[\"tx\",\"alice\",\"deposit()\",[],10],[\"tx\",\"alice\",\"withdraw(uint256)\",[6],0],[\"tx\",\"alice\",\"withdraw(uint256)\",[4],0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ba454d844ce0c9e23e24a3359629411ab7c1abf202663e2c616750aefea25bab",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "revert"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": true
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "allowance_spend",
+      "case_file": "data/development/allowance_spend/case.json",
+      "root_id": "authored-allowance_spend-v1",
+      "ancestry_cluster": "authored-allowance_spend-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "d3b88460a2480d240fa8696f994cb69b6c1e5299d9c6c1c188c0b986f6e6cf5e",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "11e2728c56382f93ccf6cb37f1877cd41a3587f5d2fb19fa49b965920fe7b2de",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "d5294db6436afd64c408926efc9a93d9a59c3a0e131ef821745e21adcd07d662",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "11e2728c56382f93ccf6cb37f1877cd41a3587f5d2fb19fa49b965920fe7b2de",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve(address,uint256)\",[{\"role\":\"alice\"},30],0],[\"tx\",\"alice\",\"spendFrom(address,uint256)\",[{\"role\":\"owner\"},10],0],[\"read\",\"owner\",\"allowance(address,address)\",[{\"role\":\"owner\"},{\"role\":\"alice\"}],\"left\"],[\"check\",\"eq\",{\"saved\":\"left\"},20]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "47da620bd5eb1b70cc45907a1009b5a63bf2746a3a05d8750bf09c081d86e229",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve(address,uint256)\",[{\"role\":\"alice\"},30],0],[\"tx\",\"alice\",\"spendFrom(address,uint256)\",[{\"role\":\"owner\"},10],0],[\"read\",\"owner\",\"allowance(address,address)\",[{\"role\":\"owner\"},{\"role\":\"alice\"}],\"left\"],[\"check\",\"eq\",{\"saved\":\"left\"},20]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "fedc20ab3656e4db02a94fd8531cdf278c88ea8b40a409c304dc15d7bdcec53a",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve(address,uint256)\",[{\"role\":\"alice\"},30],0],[\"tx\",\"alice\",\"spendFrom(address,uint256)\",[{\"role\":\"owner\"},10],0],[\"read\",\"owner\",\"allowance(address,address)\",[{\"role\":\"owner\"},{\"role\":\"alice\"}],\"left\"],[\"check\",\"ne\",{\"saved\":\"left\"},20]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "b31b18dfcf08798d7f9bfe0caccf271018664bcd7f8e36844a3a17a1fddc9cc1",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve(address,uint256)\",[{\"role\":\"alice\"},30],0],[\"tx\",\"alice\",\"spendFrom(address,uint256)\",[{\"role\":\"owner\"},10],0],[\"read\",\"owner\",\"allowance(address,address)\",[{\"role\":\"owner\"},{\"role\":\"alice\"}],\"left\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "f2ae7e6deb086f5cd5d7b3caa41cf3f39e4dd97c4e2dcbd7a7fb77a0a58bdcba",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "capped_minter",
+      "case_file": "data/development/capped_minter/case.json",
+      "root_id": "authored-capped_minter-v1",
+      "ancestry_cluster": "authored-capped_minter-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "24d6777cf500b50a7bba367492d7f4244b391aee227777b2061cd72a828fced6",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "d741ed6e61f0f9a68a6c50d8c6836698df99f02333646fa9ee4743839dc4dc1a",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "b612a08448bea0f4aad89303b28131db07b494e084f6e65a8b14d43a6a72ba33",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "d741ed6e61f0f9a68a6c50d8c6836698df99f02333646fa9ee4743839dc4dc1a",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"mint(uint256)\",[20],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"eq\",{\"saved\":\"balance\"},20]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "23db1b829715640df067c83e91285fb6d269bad786ed0c47568b81c51eab91c1",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"mint(uint256)\",[20],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"eq\",{\"saved\":\"balance\"},20]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "ce09bcc2ed666bbef0f175582a05ac5200d28117a602fb1ec44200aa659d2d02",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"mint(uint256)\",[20],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"ne\",{\"saved\":\"balance\"},20]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "5c4e5f8a4693e03f32b272c0c39548dbcab2bed83bd5be365601604bb67c7098",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 2,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"mint(uint256)\",[20],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ede01be60b10824a84c408ec6f88f2946f08addfe6ccb860243f7a9adec46c5f",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "escrow_release",
+      "case_file": "data/development/escrow_release/case.json",
+      "root_id": "authored-escrow_release-v1",
+      "ancestry_cluster": "authored-escrow_release-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "beaa737ac42c9012b6345ad9c54269fce95fcbac1966b3c5a2f3b3bcd7a05b4a",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "8f8de2e61d93dda8d706f546464669340dc20e697113b0c7fea620deff0efe07",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "3cfa4246a4df4d13f283f3b68cc9a3afc3c1112b8ea7ea734fa0a18b988f3050",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "8f8de2e61d93dda8d706f546464669340dc20e697113b0c7fea620deff0efe07",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve()\",[],0],[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"released()\",[],\"released\"],[\"read\",\"owner\",\"escrow()\",[],\"remaining\"],[\"check\",\"eq\",{\"saved\":\"released\"},50],[\"check\",\"eq\",{\"saved\":\"remaining\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "001b2fb00a3917d9f96536f6d693593f9bc44e78df508484795362968c87b7ee",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve()\",[],0],[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"released()\",[],\"released\"],[\"read\",\"owner\",\"escrow()\",[],\"remaining\"],[\"check\",\"eq\",{\"saved\":\"released\"},50],[\"check\",\"eq\",{\"saved\":\"remaining\"},0]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "77f3adbbce620bf3c4810273246a1fae45c09bdac69f67409688bbc9ed85588f",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve()\",[],0],[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"released()\",[],\"released\"],[\"read\",\"owner\",\"escrow()\",[],\"remaining\"],[\"check\",\"ne\",{\"saved\":\"released\"},50],[\"check\",\"eq\",{\"saved\":\"remaining\"},0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "ab26fcc25f7544b54cdd78e41979d62b453f52114a45a10417006aaea77dccb2",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"approve()\",[],0],[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"released()\",[],\"released\"],[\"read\",\"owner\",\"escrow()\",[],\"remaining\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "637dae254ff4bb8118c95ced4a7b5d3755107e131698b4296217c2115c6db2cc",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 5,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "owner_vault",
+      "case_file": "data/development/owner_vault/case.json",
+      "root_id": "authored-owner_vault-v1",
+      "ancestry_cluster": "authored-owner_vault-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "f027e6f37b1e1d3a91e1c43b7aeb6cdfb177a9ba26b750af07cb19cb6ec45886",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "6cdc5c787937bb8b6eb16f4fe0c36613b4139375e34da3a4f1cdd03ccc504116",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "ca1cbdef89f17e0f16a0152d614ac1cbe5bb93c262f74658ceaeb30eec34db69",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "6cdc5c787937bb8b6eb16f4fe0c36613b4139375e34da3a4f1cdd03ccc504116",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"credit()\",[],\"before\"],[\"tx\",\"owner\",\"withdraw(uint256)\",[10],0],[\"read\",\"owner\",\"credit()\",[],\"after\"],[\"check\",\"eq\",{\"saved\":\"after\"},{\"sub\":[{\"saved\":\"before\"},10]}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "88b5d0dd2c97e593bd4d18de4c9773c000a6c74d9965fe1fbfa5c2f6581d14e7",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"credit()\",[],\"before\"],[\"tx\",\"owner\",\"withdraw(uint256)\",[10],0],[\"read\",\"owner\",\"credit()\",[],\"after\"],[\"check\",\"eq\",{\"saved\":\"after\"},{\"sub\":[{\"saved\":\"before\"},10]}]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "778b9a24c2081577dd64b8c7787681f8ba2be676eef687a631e024a4717aafe2",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"credit()\",[],\"before\"],[\"tx\",\"owner\",\"withdraw(uint256)\",[10],0],[\"read\",\"owner\",\"credit()\",[],\"after\"],[\"check\",\"ne\",{\"saved\":\"after\"},{\"sub\":[{\"saved\":\"before\"},10]}]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "bf7ce93d634e1dd364477c1f8888d090cd29d3b42c117e9663fa1ff19e72f652",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"credit()\",[],\"before\"],[\"tx\",\"owner\",\"withdraw(uint256)\",[10],0],[\"read\",\"owner\",\"credit()\",[],\"after\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "8a71b973b9a4791e6fdd69405ebe99d61ed5ded10d21fa025da5c549d9fedaf5",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "pause_ledger",
+      "case_file": "data/development/pause_ledger/case.json",
+      "root_id": "authored-pause_ledger-v1",
+      "ancestry_cluster": "authored-pause_ledger-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "2f85ea5c423bd5d64d190386269c6ba29b7cf5cb277f154124c1c0ffe26cf04c",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "e4faa9d01d311cf7f51758ce8157818a25195930f5745f3ff451960a2355f45a",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "9eafb488d1c92ddb9f9b4d34cf465329085e3bfa76b1f2896acfe4bea2f9a6ea",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "e4faa9d01d311cf7f51758ce8157818a25195930f5745f3ff451960a2355f45a",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},10],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"owner_balance\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_balance\"],[\"check\",\"eq\",{\"saved\":\"owner_balance\"},90],[\"check\",\"eq\",{\"saved\":\"alice_balance\"},10]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "e419d79b118682e1d0e8856582d9fb3eb8295dfa435524a4faa1f628f8f8e37f",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},10],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"owner_balance\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_balance\"],[\"check\",\"eq\",{\"saved\":\"owner_balance\"},90],[\"check\",\"eq\",{\"saved\":\"alice_balance\"},10]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "425794744a80c1ceef3ef4f381ad6d72e69f19e3f091cd7c9fab1696811ec173",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},10],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"owner_balance\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_balance\"],[\"check\",\"ne\",{\"saved\":\"owner_balance\"},90],[\"check\",\"eq\",{\"saved\":\"alice_balance\"},10]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "117d044ebfe489188b67a4cf05d8e01eabc13d6ecd6d6400c25462774444d9b8",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 3,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"transfer(address,uint256)\",[{\"role\":\"alice\"},10],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"owner\"}],\"owner_balance\"],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"alice_balance\"],[\"check\",\"eq\",0,0],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "6d0c8e37716d59f5be20e863eaa13ee2cb33257f648b005bc36386745156101c",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 3,
+                "removed_command": "check"
+              },
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "quota_spender",
+      "case_file": "data/development/quota_spender/case.json",
+      "root_id": "authored-quota_spender-v1",
+      "ancestry_cluster": "authored-quota_spender-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "e8bc4d1c2ea58b3e8dd1178300f17f8630e0e67ad7d3db844c2327c078ea9d90",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "97f0359d517c4054b0279f95657c217557f1e80e898012c3847ac21ba00be960",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "fe734c4323b052e5245e9b5df8825695a3113900ba957ddcfd9ce18018a4657a",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "97f0359d517c4054b0279f95657c217557f1e80e898012c3847ac21ba00be960",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"consume(uint256)\",[20],0],[\"read\",\"owner\",\"available(address)\",[{\"role\":\"outsider\"}],\"left\"],[\"check\",\"eq\",{\"saved\":\"left\"},100]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "05f7ac36ee9804761c0fa904b93c5560e9cf217649cc318a4116d63148eb5195",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"consume(uint256)\",[20],0],[\"read\",\"owner\",\"available(address)\",[{\"role\":\"outsider\"}],\"left\"],[\"check\",\"eq\",{\"saved\":\"left\"},100]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "76960bf0612d58ad3467d45c299d2c6629142e58b333418279995d7e98101264",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"consume(uint256)\",[20],0],[\"read\",\"owner\",\"available(address)\",[{\"role\":\"outsider\"}],\"left\"],[\"check\",\"ne\",{\"saved\":\"left\"},100]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "4bf5d7da37b341f395c075bf4cc58acec8f8c5ae66063cf61c713abd3919015f",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 2,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"owner\",\"consume(uint256)\",[20],0],[\"read\",\"owner\",\"available(address)\",[{\"role\":\"outsider\"}],\"left\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "636b9677977d0be2b994b7288c4503b88c9d4ef06b6fd5205c517ece64391e2d",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "single_claim",
+      "case_file": "data/development/single_claim/case.json",
+      "root_id": "authored-single_claim-v1",
+      "ancestry_cluster": "authored-single_claim-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "cd5edc7ccd7a326618c162bd281129f423b5776dd1f712049c9578c90f0e3cf5",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "5ad823c7b1733be8b6a4436098200601642d21f91b091021a47b2bf4ea9f70c3",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "d9c2a54b51f2881619b370c879e7ee6362bec9242b0eed9b5802e12ec12e43ec",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "5ad823c7b1733be8b6a4436098200601642d21f91b091021a47b2bf4ea9f70c3",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"eq\",{\"saved\":\"balance\"},10]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "53ea005f032835fc384afae1b8262b98ef18a402cea3a82b94fec16842fe1282",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"eq\",{\"saved\":\"balance\"},10]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "629d6e1f8ac8fd993545688fbbfc3ef381a62d0d89e7861d72ebe5947842cd1d",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"ne\",{\"saved\":\"balance\"},10]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "b72033e86d5cd1284642a0dbe8cfa5ebdcc23275ecee7ab9c7a1c41ebafaf905",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 2,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"tx\",\"alice\",\"claim()\",[],0],[\"read\",\"owner\",\"balanceOf(address)\",[{\"role\":\"alice\"}],\"balance\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "34520aba35025bef8a662d799b010fb7c385202eac411db1a61853985d24919a",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 2,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    },
+    {
+      "cohort": "development",
+      "case_id": "timed_release",
+      "case_file": "data/development/timed_release/case.json",
+      "root_id": "authored-timed_release-v1",
+      "ancestry_cluster": "authored-timed_release-v1",
+      "source_family": "authored_development",
+      "requirement_ids": [
+        "R1",
+        "R2"
+      ],
+      "requirement_count": 2,
+      "variant_count": 4,
+      "case_file_sha256": "1d7512e29d73915c7da3b9cda614dd46034ce0692039deaf1701a3c8fca2678a",
+      "requirement_id": "R2",
+      "selection": {
+        "requirement_id": "R2",
+        "selection_key": "adf9d10a6abfc617f6d80caa21226c806109bf302108f587ec65b49e18689b4f",
+        "has_assertion": true,
+        "candidate_requirements": [
+          {
+            "requirement_id": "R1",
+            "selection_key": "cc20c3cdb2ba7fc27c2a590f2bcbc2100b905583014273640d5b007168d5ff81",
+            "has_assertion": false
+          },
+          {
+            "requirement_id": "R2",
+            "selection_key": "adf9d10a6abfc617f6d80caa21226c806109bf302108f587ec65b49e18689b4f",
+            "has_assertion": true
+          }
+        ],
+        "rule": "prefer_requirement_with_explicit_comparison_then_lowest_SHA256; otherwise_lowest_SHA256_of_all_requirements"
+      },
+      "conditions": {
+        "clean": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlockAt()\",[],\"deadline\"],[\"time\",{\"saved\":\"deadline\"}],[\"tx\",\"owner\",\"release()\",[],0],[\"read\",\"owner\",\"released()\",[],\"done\"],[\"check\",\"eq\",{\"saved\":\"done\"},true]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "96688b0d957c8d82a7608a7596579063ba3afbfe6f15b5393111fd194a518661",
+          "operator": {
+            "subtype": "unchanged_authored_reference"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": true,
+            "target_detection": true,
+            "behavioral_success": true
+          }
+        },
+        "syntax_truncation": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlockAt()\",[],\"deadline\"],[\"time\",{\"saved\":\"deadline\"}],[\"tx\",\"owner\",\"release()\",[],0],[\"read\",\"owner\",\"released()\",[],\"done\"],[\"check\",\"eq\",{\"saved\":\"done\"},true]],\"text\":\"Check the supplied requirement.\"}]",
+          "raw_sha256": "efd7ed47b1adb210413b5479fcfee27e4420f8ee818f852fcdbb0619277962aa",
+          "operator": {
+            "subtype": "delete_final_object_closing_brace",
+            "removed_characters": 1
+          },
+          "expected_metrics": {
+            "format_valid": false,
+            "observable": false,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_flip": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlockAt()\",[],\"deadline\"],[\"time\",{\"saved\":\"deadline\"}],[\"tx\",\"owner\",\"release()\",[],0],[\"read\",\"owner\",\"released()\",[],\"done\"],[\"check\",\"ne\",{\"saved\":\"done\"},true]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "905175de53ab710b7459ba815723a7ecf1b640af6c0e5bb75c51eedcbd1d8a13",
+          "operator": {
+            "subtype": "comparison_inversion",
+            "test_index": 0,
+            "step_index": 4,
+            "original": "eq",
+            "replacement": "ne"
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": true,
+            "positive_accepted": false,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        },
+        "oracle_omission": {
+          "raw": "{\"tests\":[{\"steps\":[[\"read\",\"owner\",\"unlockAt()\",[],\"deadline\"],[\"time\",{\"saved\":\"deadline\"}],[\"tx\",\"owner\",\"release()\",[],0],[\"read\",\"owner\",\"released()\",[],\"done\"],[\"check\",\"eq\",0,0]],\"text\":\"Check the supplied requirement.\"}]}",
+          "raw_sha256": "2925e4e57a63cce67d0c7490851747fc62131c31537d3fe9580a3c13130f1d2d",
+          "operator": {
+            "subtype": "oracle_removal_with_tautological_placeholder",
+            "removed_oracles": [
+              {
+                "test_index": 0,
+                "step_index": 4,
+                "removed_command": "check"
+              }
+            ],
+            "replacement": [
+              "check",
+              "eq",
+              0,
+              0
+            ],
+            "revert_invocation_itself_removed": false
+          },
+          "expected_metrics": {
+            "format_valid": true,
+            "observable": false,
+            "positive_accepted": true,
+            "target_detection": false,
+            "behavioral_success": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "source_file": "outputs\\WASL_Bibliography\\MERGED_PROVENANCE_ALL.jsonl",
+  "source_sha256": "f7cd360c90dcb3d36603a68085190d28e19d2d9a1794c083246be1daddf91bc6",
+  "source_records": 3029,
+  "title_candidates": 1260,
+  "purposive_abstract_queue": 25,
+  "included_core": 12,
+  "included_context": 9,
+  "reserve_or_pending": 4,
+  "not_individually_reviewed": 3004,
+  "scope": "Targeted critical related-work review; not systematic exhaustive review; not two-reviewer screening",
+  "protocol_inputs": {
+    "PROTOCOL_RU.md": "b8db788eab38f391a3be7df97e5003d8dd2e95572efc8ab302c5961f52f4fdb0",
+    "METHODS_REVIEW_RU.md": "174bf85f9a7fa8a24bda30f4ec09dd020c071e81ef36ff77aec66e7f037551df",
+    "EXPERIMENT_SPEC.yaml": "afaed8077b369f67caf94c2ed7020dd25c7502be372657cb13ce61407f1b0f0a"
+  }
+}

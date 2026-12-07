@@ -1,0 +1,19 @@
+{
+  "natural_seeds": [
+    17,
+    29,
+    43,
+    71,
+    101
+  ],
+  "recovery_seeds": [
+    17,
+    29,
+    43
+  ],
+  "transfer_seeds": [
+    17,
+    29,
+    43
+  ]
+}

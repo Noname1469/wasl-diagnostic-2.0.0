@@ -1,0 +1,319 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx,amsmath,amssymb,booktabs,array,tabularx,pdflscape}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{url}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[WASL Diagnostic 2.0.0]{WASL Diagnostic 2.0.0: Generation, Recovery, and Regression in Smart-Contract Test Artifacts}
+\abstract{Iterative generation of smart-contract tests combines artifact construction, feedback, revision, and candidate selection. An executable test may nevertheless fail to distinguish a requirement violation, while further revision may damage an initially successful test. WASL Diagnostic 2.0.0 examines these outcomes in an exploratory comparison of six generation procedures across three language models. Generated artifacts are bounded JSON/EVM test commands for Solidity contracts, rather than Solidity test source. A corpus of 21 contract tasks, 68 requirements, and 18 ancestry clusters supports 6120 natural-generation observations; a separate track contains 3024 initial--selected pairs under authored clean and damaged starts. Public execution feedback is separated from hidden behavioral evaluation. Independent resampling obtains the highest observed natural-track cluster mean for each model, ranging from 6.3\% to 23.0\%, whereas recovery rankings vary across models and damage conditions. Among 2268 initially unsuccessful tests, 482 recover; among 756 initially successful tests, 121 regress. All observed clean-start regressions occur under the adapted Self-Refine procedure, while preservation by the other procedures depends on their stopping or selection rules. Token accounting distinguishes attributed procedure costs from unique physical consumption. These findings support evaluating generation, recovery, preservation, and resource use separately. Author-defined contrasts, historical corpus use, and incomplete independent semantic adjudication limit conclusions to the recorded diagnostic setting.}
+\keywords{large language models, smart-contract testing, iterative refinement, recovery, regression, stopping policies}
+\maketitle
+\section{Introduction}
+Smart-contract test generation requires more than producing syntactically valid instructions. A test must establish the intended preconditions, exercise relevant contract behavior, and use an observation to distinguish satisfaction from violation of a requirement. Passing a publicly available contract instance provides only partial evidence: a test with an ineffective assertion may pass that instance and also accept a faulty implementation. This distinction motivates evaluating the relationship between generated artifacts, available feedback, and the criterion used to select a final test.
+
+Iterative procedures offer several ways to revise a candidate. Self-Refine uses intrinsic feedback, Self-Debugging incorporates explanation and execution feedback, and Reflexion retains verbal lessons across attempts~\cite{WASL_R0018,WASL_R1164,WASL_R0020}. Their use introduces decisions beyond the content of an individual prompt: which observations are available, whether a successful candidate is revised, how many attempts are permitted, and which candidate is retained. Additional calls may recover an unsuccessful artifact, leave it unchanged, or introduce a regression. Independent generation provides a relevant comparator because additional computation can also be spent on new candidates without a critique--revision cycle~\cite{WASL_R1448}.
+
+WASL Diagnostic 2.0.0 studies these issues through an external exploratory comparison. Its purpose is to characterise outcomes of adapted procedures under a common bounded testing interface, rather than to establish the superiority of a new generation algorithm. Natural generation is compared with recovery from fixed authored perturbations. Hidden behavioral contrasts evaluate the frozen candidates, while procedure-visible execution is restricted to a public contract anchor. A separate read-only observer is part of the diagnostic design; its judgments do not control generation or selection.
+
+Three questions organise the analysis presented here. \textbf{RQ1:} How does natural-generation behavioral success vary across direct, staged, independently resampled, and feedback-based procedures? \textbf{RQ2:} Which damaged starts are recovered, and how often is an initially successful test degraded under the declared stopping and selection rules? \textbf{RQ3:} How do these outcomes relate to procedure-level token use? These questions select the generation, recovery, and cost analyses from the broader recorded diagnostic protocol; they do not imply that observer semantic accuracy or causal propagation across all intermediate stages has been established.
+
+This paper contributes a comparison under a shared executable interface, a paired analysis of recovery and clean-start preservation, and an interpretation that makes stopping policies and resource accounting explicit. Numerical results are tied to the preserved experiment rather than a new model run performed during manuscript preparation. Related work is selected by methodological relevance to these comparisons. The resulting evidence concerns bounded test behavior on the studied corpus, not deployment-wide reliability or complete semantic correctness.
+
+\section{Related Work}
+\subsection{Literature selection}
+WASL Diagnostic 2.0.0 is positioned through a targeted critical review of test generation, iterative refinement of large language model (LLM) outputs, and feedback reliability. Selection was based on each study's methodological role: original sources for adapted baselines, empirical studies of closely related failure mechanisms, and analyses of limitations in the evaluation criteria. Mentioning ``LLM'', ``Solidity'', or ``smart contract'' alone was insufficient for inclusion.
+
+Five questions guided the comparison: how generation, critique, and revision are organised; how feedback reliability affects revision; whether test executability is distinguished from the detection of requirement violations; how recovery and regressions are measured; and how stopping, candidate selection, and computational cost affect the final outcome. Studies outside Solidity were retained when they addressed a mechanism examined by WASL. Findings from Python code generation, reasoning tasks, and agent environments were interpreted within their original settings rather than assumed to transfer directly to smart-contract testing.
+
+Search results were drawn from a preserved collection combining Scopus exports and open sources, comprising 3029 records after automated DOI and title deduplication. Literature was considered up to 7 December 2026. Automated title-based triage was followed by purposive selection of 25 records for abstract review and selected checks against primary sources. Of these, 21 were used in the comparison matrix and four were retained for further consideration. The remaining 3004 records were not individually screened and are not counted as excluded studies. These counts describe the selection process; they do not establish completeness. The search string, selection flow, and decision trail are summarised in Appendix~\ref{app:literature}.
+
+Positive, negative, and mixed findings were retained. Citation counts, automated relevance scores, and agreement with anticipated WASL findings were not inclusion criteria. Extraction covered the object of study, feedback mechanism, evaluation setting, scope of findings, and relationship to WASL. Checks of primary abstracts were distinguished from reading selected full-text sections. Missing information in an abstract was not treated as evidence that an experiment had not been performed. Related publications were not counted as independent empirical support without checking their data provenance.
+
+Coverage is limited by the search procedure. Scopus extraction used the main query, open-source retrieval imposed response limits, and the complete collection did not undergo individual eligibility screening. Selection criteria were documented during analysis rather than preregistered. An AI assistant supported the review, without independent duplicate coding. Accordingly, this section provides a targeted qualitative comparison, not an exhaustive systematic review, an estimate of effect prevalence, or a meta-analysis.
+
+\subsection{Iterative refinement and feedback sources}
+Self-Refine uses the same model to generate, critique, and revise an output without additional training. Self-Debugging combines program explanation with execution results to identify and correct errors. Reflexion stores verbal reflections on feedback in episodic memory for subsequent attempts. These approaches differ in ways relevant to comparison: intrinsic critique, execution feedback, and information retained across attempts should be treated as distinct mechanisms~\cite{WASL_R0018,WASL_R1164,WASL_R0020}.
+
+Fluent explanations do not establish the reliability of a critique. CRITIC uses external tools to check and revise outputs. \emph{Pride and Prejudice} examines preferences for a model's own outputs and amplification of this bias during refinement. \emph{Revisit Self-Debugging with Self-Generated Tests} identifies biased feedback arising from model-generated tests. Together, these studies motivate explicit separation of the feedback source from the criterion used to evaluate a revision~\cite{WASL_R2030,WASL_R1162,WASL_R0158}.
+
+WASL adapts these mechanisms to test artifacts. Its experiments do not replicate the original benchmark results of Self-Refine, Self-Debugging, or Reflexion. A read-only observer is also distinguished from feedback that directly controls candidate revision or continuation of the procedure.
+
+\subsection{Test generation and smart-contract validation}
+Generation, execution, and repair already form part of automated testing workflows. TestPilot generates JavaScript unit tests from implementations and usage examples, then re-prompts the model after execution failures. ChatUniTest combines context selection with a generation--validation--repair process. YATE, available as a preprint, reports improvements in coverage and mutant detection using static rules and re-prompting at comparable LLM call counts. Such findings provide counterevidence to a general claim that iterative test repair is ineffective~\cite{WASL_R0106,WASL_R0446,WASL_R2495}.
+
+For Solidity, AutoTestAI studies conversion of source code into structured test specifications using preprocessing and output purification. Alchemist uses mutation-testing outcomes to refine generated tests. Neither structured test representations nor iterative generation with external feedback is therefore specific to WASL~\cite{WASL_R0366,WASL_R0861}.
+
+WASL addresses a different evaluation objective. Generated tests use a bounded, executable JSON/EVM domain-specific language (DSL), while hidden contract variants assess discrimination between requirement satisfaction and violation. Unlike mutation feedback in Alchemist, hidden-contrast results are not returned to a WASL procedure for candidate revision. Relative to AutoTestAI, the focus shifts from producing structured specifications and assessing their convertibility to diagnosing failures and recovery of executable test artifacts. These differences describe experimental scope, not comparative superiority over either tool.
+
+\subsection{Regressions and test-oracle preservation}
+Kim's study is a close methodological comparator: it examines refinement protocols without execution feedback, starting from the same initial code. Additional Critique and Planning stages increased repairs but also produced more regressions. Decision filtering and repeated independent generation were evaluated as well. Measuring deterioration from correct to incorrect outputs, sharing initial candidates, and comparing against resampling therefore have direct precedents~\cite{WASL_R0047}.
+
+DCAware addresses a related problem in regression-oracle completion. Optimising execution success can favour assertions that are easier to satisfy but less effective at revealing faults. Its proposed approach uses static and dynamic context and is evaluated through execution and mutation testing. This distinction limits the interpretation of a higher pass rate as evidence of improved oracle quality~\cite{WASL_R1187}.
+
+WASL examines the requirement--specification--invariant--test pipeline and recovery from predefined damage to test artifacts, including changes to and omission of oracle checks. Compared with Kim's setting, the object under revision is a test rather than a program implementation. Compared with DCAware, the emphasis is on adapted generation and recovery procedures under separated public feedback and hidden evaluation. Interventions on the final test artifact do not, by themselves, establish causal error propagation across every intermediate stage.
+
+\subsection{Stopping, candidate selection, and cost}
+Repair effectiveness depends on the alternative strategy and resource budget used for comparison. Olausson et al. report that cost-adjusted gains from self-repair can be modest, heterogeneous, or absent, and that feedback quality affects the outcome. These findings motivate independent resampling as a control and explicit accounting of resources consumed~\cite{WASL_R1448}.
+
+Stopping rules are part of the evaluated procedure. \emph{Optimal Stopping of Self-Refining Foundation Models} formulates continuation in terms of expected improvement relative to cost. VRR-Stop, reported as a preprint, separates verifier errors from repair and damage, and studies stopping with noisy feedback. Final performance cannot therefore be attributed solely to the revision operation~\cite{WASL_R1434,WASL_R2543}.
+
+For WASL, absence of regression from a correct start must be interpreted in light of whether a procedure can continue revising after public success. Equal upper limits on model calls likewise do not imply equal realised cost. The study assesses implemented stopping and selection rules without claiming that they are optimal.
+
+\subsection{Positioning of WASL Diagnostic 2.0.0}
+WASL Diagnostic 2.0.0 is an external exploratory diagnostic comparison of adapted test-generation and repair procedures. Its focus combines intermediate representations, discrimination of hidden contract variants, recovery from specified damage, and regressions under explicit feedback and termination policies. Prior work already documents deterioration during refinement; WASL examines this issue for a bounded test DSL and contract-specific requirements.
+
+Semantic interpretation remains limited. \emph{LLMs as verification oracles for Solidity} studies model judgments of contract-specific properties while noting the absence of soundness guarantees~\cite{WASL_R2630}. Similarly, structural consistency and context sensitivity of WASL observer responses do not establish semantic truth. Independent human semantic adjudication has not been completed.
+
+SolEval contexts provide an additional setting for examining observer behaviour, but this component does not reproduce repository-level Solidity generation. Without an execution endpoint, its outcomes are not directly comparable with the functional, gas, or vulnerability metrics of the original benchmark~\cite{WASL_R0434}.
+
+WASL's scope is thus defined by its diagnostic questions and experimental controls. It does not establish universal ineffectiveness of refinement, semantic reliability of LLM critics, or priority in identifying regressions. Tables~\ref{tab:rw} and~\ref{tab:rwcont} summarise the selected studies and the limits of each comparison.
+
+\clearpage
+
+\begin{sidewaystable}[p]
+\centering
+\fontsize{8}{9.5}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{Related work: methodological scope and relationship to WASL.}\label{tab:rw}
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}YYY@{}}
+\toprule Study & Object and approach & Scope limitation & Relationship to WASL \\ \midrule
+Self-Refine~\cite{WASL_R0018} & Intrinsic feedback and revision using one model. & Gains depend on task and feedback quality. & Adapts the loop to test artifacts; measures recovery and regression. \\ \addlinespace[3pt]
+Reflexion~\cite{WASL_R0020} & Verbal lessons retained across feedback-driven attempts. & Environment rewards vary; test-oracle validity is distinct. & Uses public execution and bounded memory; hidden evaluation is separate. \\ \addlinespace[3pt]
+Self-Debugging~\cite{WASL_R1164} & Code explanation and execution-assisted revision. & Original tasks and stopping rules differ. & Uses a JSON/EVM test DSL and public-pass stopping. \\ \addlinespace[3pt]
+Kim~\cite{WASL_R0047} & Shared-start code refinement; repairs and regressions. & No execution feedback; program generation setting. & Studies tests, authored damage, and policy-dependent preservation. \\ \addlinespace[3pt]
+DCAware~\cite{WASL_R1187} & Context-grounded regression-oracle completion. & Execution success is not fault-revealing effectiveness. & Separates public repair feedback from hidden contract contrasts. \\ \addlinespace[3pt]
+Olausson et al.~\cite{WASL_R1448} & Cost-adjusted self-repair versus resampling. & Effects vary across models and problem subsets. & Uses resampling controls with explicit attributed token costs. \\ \addlinespace[3pt]
+AutoTestAI~\cite{WASL_R0366} & Structured CSV test specifications from Solidity. & Conversion and coverage do not establish complete correctness. & Diagnoses executable test recovery and regressions. \\ \addlinespace[3pt]
+Alchemist~\cite{WASL_R0861} & Solidity test generation guided by mutation feedback. & Mutants guide generation within its evaluation setting. & Hidden contrast results never guide WASL candidate revision. \\ \addlinespace[3pt]
+Revisit Self-Debugging~\cite{WASL_R0158} & Bias in model-generated testing feedback. & Generated tests can mislead code repair. & Uses fixed authored contrasts; observer is read-only. \\ \addlinespace[3pt]
+Solidity verification oracles~\cite{WASL_R2630} & LLM judgments of contract-specific properties. & Judgment accuracy is distinct from soundness. & Measures bounded test behavior; critic accuracy remains unestablished. \\ \addlinespace[3pt]
+YATE~\cite{WASL_R2495} & Static rules and re-prompting repair unit tests. & Coverage and mutation gains are setting-dependent. & Compares natural generation with controlled damage recovery. \\ \addlinespace[3pt]
+\bottomrule\end{tabularx}
+\par\smallskip\raggedright\footnotesize Limits describe applicability, not necessarily defects. Source checks combine primary abstracts, selected full-text sections, and author project descriptions. No cross-study performance ranking is implied.
+\end{sidewaystable}
+
+\clearpage
+\clearpage
+
+\begin{sidewaystable}[p]
+\centering
+\fontsize{8}{9.5}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{Related work (continued).}\label{tab:rwcont}
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}YYY@{}}
+\toprule Study & Object and approach & Scope limitation & Relationship to WASL \\ \midrule
+VRR-Stop~\cite{WASL_R2543} & Stopping with noisy verification and repair. & Relies on verifier/repair assumptions and calibration. & Evaluates declared fixed policies without claiming optimality. \\ \addlinespace[3pt]
+TestPilot~\cite{WASL_R0106} & JavaScript tests generated and repaired after execution. & API coverage differs from requirement discrimination. & Assesses declared positives and violating contract contrasts. \\ \addlinespace[3pt]
+ChatUniTest~\cite{WASL_R0446} & Context selection and generation--validation--repair. & Java test generation; outcomes depend on context and validation. & Compares adaptation, selection, and stopping in a bounded DSL. \\ \addlinespace[3pt]
+ChatTester~\cite{WASL_R2506} & ChatGPT unit-test generation and iterative improvement. & Observed effectiveness is task- and prompt-dependent. & Reports recovery and degradation separately from final success. \\ \addlinespace[3pt]
+Pride and Prejudice~\cite{WASL_R1162} & Self-preference during intrinsic refinement. & Studied tasks do not establish Solidity-specific effects. & Keeps intrinsic feedback distinct from execution evidence. \\ \addlinespace[3pt]
+CRITIC~\cite{WASL_R2030} & Tool-assisted critique and output correction. & Tool feedback is not universally reliable. & Restricts available execution feedback and audits final behavior. \\ \addlinespace[3pt]
+Intrinsic self-correction~\cite{WASL_R2098} & Reasoning revision without external feedback. & Negative results are not universal impossibility. & Contrasts intrinsic and execution-guided test procedures. \\ \addlinespace[3pt]
+Optimal stopping~\cite{WASL_R1434} & Expected improvement versus refinement cost. & Optimality depends on the specified decision model. & Reports observed cost--outcome relationships without optimality claims. \\ \addlinespace[3pt]
+SynTest-Solidity~\cite{WASL_R1145} & Search-based test generation and fuzzing. & Search and coverage do not imply semantic completeness. & Focuses on language-model adaptation and artifact preservation. \\ \addlinespace[3pt]
+SolEval~\cite{WASL_R0434} & Repository-level Solidity code-generation evaluation. & Its original execution benchmark differs from this transfer route. & Uses selected function contexts without claiming SolEval scores. \\ \addlinespace[3pt]
+\bottomrule\end{tabularx}
+\par\smallskip\raggedright\footnotesize Limits describe applicability, not necessarily defects. Source checks combine primary abstracts, selected full-text sections, and author project descriptions. No cross-study performance ranking is implied.
+\end{sidewaystable}
+
+\clearpage
+\section{Methodology}
+\label{sec:methods}
+\subsection{Study design and corpus}
+WASL Diagnostic 2.0.0 is an exploratory comparative study of adapted test-generation procedures. Earlier development informed the protocol, and part of the corpus had been used historically. Consequently, the study is not a confirmatory evaluation on a pristine holdout. Experiments use fixed requirements, public interfaces, execution rules, and authored behavioral contrasts. Protocol configuration and the complete recorded analysis are the sources for the design and results described below.
+
+The main corpus contains 10 contract tasks based on OpenZeppelin 4.9.6 and 11 based on SmartBugs or preserved public examples. Across 21 tasks, 68 requirements are evaluated using 21 satisfying anchors, 21 equivalent contrasts, and 68 violating contrasts. Source components are external, whereas requirements, harnesses, contrast variants, and reference witnesses are author-operationalised. These tasks are not a random sample of production deployments. Shared provenance is represented by 18 ancestry clusters; some related tasks cross the two nominal source families. Requirements, variants, and repeated seeds therefore do not constitute independent contract samples.
+
+Natural generation crosses 68 requirements, three models, five seeds, and six procedures, yielding 6120 planned observations. Recovery crosses 21 tasks, four initial conditions, three models, three seeds, and four procedures, yielding 3024 observations. A separate representation-transfer track contains 549 observations from 61 function contexts, three models, and three seeds. Its specification--invariant--observer route has no execution endpoint and is not pooled with test-generation success. The preserved completion analysis records all 9693 planned observations as verified completed, with no missing or invalid completion rows. Completion of a record does not imply validity or success of its generated artifact.
+
+\subsection{Public input and executable representation}
+Each procedure receives a target requirement, public actors and scenario information, constructor and supported function interfaces, and a bounded view of the satisfying contract source. Comments are removed from the source view, which is limited to 10\,000 characters with explicit truncation metadata. Unsupported event interfaces are excluded because the testing language does not provide event assertions. Inputs are shared within the relevant task comparison; hidden contrasts and private harnesses are not supplied as generation context.
+
+Generated tests use a JSON domain-specific language with commands for reads, transactions, checks, expected reverts, block advancement, and time changes. A bounded interpreter executes these commands against Solidity contracts. Models do not generate arbitrary host programs or Solidity test source for execution. This interface constrains the behaviors that can be tested and separates test construction from compilation of the fixed contract infrastructure. Normalisation does not supply missing assertions, expected values, or actors. A documented Markdown-fence normalisation is allowed for final test JSON; intermediate and observer representations use strict JSON handling.
+
+\subsection{Models, procedures, and call budgets}
+Experiments use the instruction-tuned DeepSeek-Coder 6.7B, Qwen2.5-Coder 7B, and Qwen2.5-Coder 32B checkpoints. Exact repository identities and frozen revisions are listed in Appendix~\ref{app:repro}. Recorded settings specify temperature 0.2, top-$p$ 0.95, a maximum input of 12\,288 tokens, procedure output of 1536 tokens, and observer output of 768 tokens, using bfloat16 and scaled dot-product attention. Natural-track seeds are 17, 29, 43, 71, and 101; recovery and transfer use 17, 29, and 43. Models are loaded sequentially, with a preassigned hash-based ordering of task/seed/condition blocks and methods within model blocks. Recorded seeds do not guarantee bitwise deterministic GPU execution.
+
+Direct generation requests one test. Staged generation requests a prose specification, a prose invariant, and then a test in three calls. Independent resampling obtains seven candidates from the same initial prompt without passing previous failures or critiques into subsequent requests. It selects the first complete public-pass candidate, otherwise the first complete format-valid candidate, and otherwise the last candidate. All seven calls are made even when an early candidate passes.
+
+Adapted Self-Refine alternates intrinsic feedback and revision for at most three cycles after the initial candidate. It retains the available history, receives no execution feedback, and selects its last test; a valid complete self-stop response can terminate the procedure earlier. Adapted Self-Debugging uses public validation and execution observations, then separate explanation and revision calls, and stops on public success. Adapted Reflexion also uses public execution, but creates separate verbal lessons, retains up to three recent lessons, and supplies that memory to subsequent attempts. Memory is reset between independent task/seed units. Its stopping rule is also public success. These are task-specific adaptations rather than replications of the original benchmark implementations~\cite{WASL_R0018,WASL_R1164,WASL_R0020}.
+
+Direct generation, independent resampling, and the three adapted procedures share one physical initial response for each natural-track task/model/seed unit. Staged generation creates its own sequence. The natural-track maximum is seven model calls for resampling and each adaptive procedure, including the initial call; this ceiling does not enforce equal realised tokens or time. Recovery begins from an authored artifact and permits up to six additional calls. Resampling includes the supplied start in candidate selection; adaptive methods apply their refinement components to that start.
+
+\subsection{Controlled starts and outcome transitions}
+One requirement per recovery task is selected before new inference, preferentially from requirements with comparator assertions and then by a fixed hash ordering. Authored reference artifacts are frozen before model calls. Each reference has four conditions: unchanged clean input; JSON syntax truncation by removal of the final closing bracket; an oracle flip that reverses a comparator or contradicts an exact expected revert; and oracle omission that replaces checks or revert assertions with a constant equality check. The defect identity is not included in the procedure prompt.
+
+Omission is not uniformly a minimal assertion-only intervention. When the original command asserts a revert, its associated invocation is removed as well. This limits attribution to the absence of an oracle alone. Damage conditions test recovery from these specified operators, not the prevalence or recoverability of all naturally occurring errors.
+
+Clean controls quantify preservation under each procedure's policy. Public-pass stopping prevents Self-Debugging and Reflexion from editing the successful supplied start. Resampling performs its additional calls but selects the initial public-pass candidate. Self-Refine can continue to revise that artifact using intrinsic feedback. Differences in clean-start regressions must therefore be interpreted jointly with these policies.
+
+\subsection{Evaluation boundary and endpoints}
+\label{sec:endpoints}
+Procedure-visible execution is restricted to the declared satisfying anchor. After a trajectory and its selected candidate are frozen, stored candidates are evaluated against hidden contrasts. Observer judgments and hidden outcomes are not returned to the method. Public feedback, candidate selection, and post hoc evaluation thus have distinct roles.
+
+The primary binary endpoint, \emph{behavioral success}, requires a complete response, a valid test contract, an observation-linked oracle in every test, acceptance of all declared satisfying and equivalent positives, and oracle-based discrimination of all declared target-violating contrasts without runtime faults. An observation link is a reference to a recorded value or an exact revert assertion. Such a link alone does not establish a meaningful oracle: an assertion comparing a value with itself can be linked but ineffective. Infrastructure failures, such as a failure to compile a fixed contract or an unavailable dependency, are distinguished from generated-artifact failures. Incomplete responses and format-invalid generated tests are retained in the planned cohort and cannot count as successful selected artifacts.
+
+For initial and selected outcomes $B_i^{(0)},B_i^{(s)}\in\{0,1\}$, recovery and regression are defined as
+\begin{align}
+\widehat{r}_{\mathrm{recovery}} &= \frac{\sum_i (1-B_i^{(0)})B_i^{(s)}}{\sum_i (1-B_i^{(0)})},\\
+\widehat{r}_{\mathrm{regression}} &= \frac{\sum_i B_i^{(0)}(1-B_i^{(s)})}{\sum_i B_i^{(0)}}.
+\end{align}
+Denominators are condition-specific. Aggregate recovery and regression proportions describe the recorded mixture of models, methods, and tasks; they are not independent population estimates.
+
+A read-only observer uses the same selected model as the generator. Paired context modes expose either the designated target with its own public observation, or the available artifact history and public observations. Format, schema, evidence binding, and semantic judgment are separate concepts. Independent human semantic adjudication is incomplete, so observer semantic accuracy, calibrated confidence, and causal propagation of semantic errors are not endpoints established by this paper.
+
+\subsection{Aggregation, uncertainty, and costs}
+For each model and procedure, outcomes are first averaged over requirements and seeds within ancestry cluster $c$. The primary summary weights the $C=18$ clusters equally:
+\begin{equation}
+\widehat{p}_{\mathrm{macro}}=\frac{1}{C}\sum_{c=1}^{C}\left(\frac{1}{n_c}\sum_{i\in c}B_i^{(s)}\right).
+\end{equation}
+Displayed 95\% percentile intervals come from the preserved analysis with 10\,000 whole-cluster bootstrap replicates. The recorded statistical plan also specifies nine paired contrasts---three adapted procedures versus independent resampling within each of three models---using 10\,000 cluster-sign permutations and Holm adjustment, with statistical seed 20261130. All nine planned comparisons are reported in Appendix~\ref{app:stats}; tests are not extended to unplanned pairs. Bootstrap intervals are marginal, not simultaneous, and are not inversions of the sign-permutation tests. The latter rely on sign-exchangeability of cluster differences under their null hypothesis, an assumption rather than a consequence of the purposive corpus design. Neither resampling clusters nor adjusting comparisons makes the purposively assembled corpus a random deployment sample.
+
+Resource analysis reports median input-plus-output tokens per natural-track observation for the generation or refinement procedure, excluding observer calls. A shared initial call is attributed in full to every procedure that uses it, but counted once in unique physical consumption. Attributed costs cannot therefore be added across methods to recover total physical expenditure. Equal call ceilings, equal realised resource use, and equal monetary cost are distinct conditions; only the declared call limits apply here.
+
+\subsection{Analysis artifacts}
+Preserved outcome tables, recovery pairs, aggregate summaries, the experiment specification, and plotting code accompany the LaTeX project. Figures are generated with Python/Matplotlib from these tables; the accompanying Colab notebook embeds and verifies its plotting inputs. No new model inference is introduced by this analysis or by manuscript preparation. Frozen configuration files, model revisions, and the original procedure, prompt, evaluation, and analysis modules are included as provenance. The published package supports reproducing reported statistics and figures; a complete model/EVM rerun additionally requires the original contract workspace, dependencies, and raw receipts. It is not claimed to be a self-contained experimental rerun package.
+
+\section{Diagnostic Results}
+The complete recorded cohort contains 6120 natural-generation observations, 3024 recovery pairs, and 549 representation-transfer observations. Completion counts refer to records, not successful tests. Transfer has no execution endpoint and is excluded from all test-success rates. Figure~\ref{fig:six} reports natural-track cluster means and condition-specific recovery proportions; Appendix~\ref{app:endpoints} provides the intermediate endpoint counts.
+
+\subsection{RQ1: Natural generation}
+Independent resampling has the highest observed natural-track cluster mean for each model: 6.3\% for DeepSeek-Coder 6.7B, 9.0\% for Qwen2.5-Coder 7B, and 23.0\% for Qwen2.5-Coder 32B.  These descriptive rankings do not imply statistically supported superiority in every pairwise comparison. In the planned nine-comparison family, Qwen2.5-Coder 32B has lower success under Self-Refine than resampling by 17.57 percentage points (Holm-adjusted $p=0.0144$), and under Reflexion by 9.87 points ($p=0.0240$). Its Self-Debugging difference is $-3.89$ points ($p_{\mathrm{Holm}}=1.000$). No other adjusted comparison crosses 0.05. Full differences, marginal intervals, and adjusted tests are given in Appendix~\ref{app:stats}; nonsignificance is not evidence of equivalence.
+
+\subsection{RQ2: Recovery and preservation}
+Recovery follows a different pattern. After syntax truncation, Self-Debugging recovers 36/63 tests for DeepSeek-Coder 6.7B and 30/63 for Qwen2.5-Coder 7B. For Qwen2.5-Coder 32B, Reflexion has the highest observed proportion in that condition, at 20/63. After oracle omission, Self-Debugging recovers 21/63 tests for Qwen2.5-Coder 32B. Procedure rankings therefore vary with the model, initial damage, and evaluation track; natural-track results alone do not determine recovery performance.
+
+
+Figure~\ref{fig:pair}A aggregates 3024 known recovery pairs. Among 2268 initially unsuccessful tests, 482 become successful; among 756 initially successful tests, 121 lose success. These are descriptive pooled counts across models and procedures, not effect estimates for an independent random sample of contracts.
+
+All 121 clean-start regressions occur under Self-Refine: 25/63 for DeepSeek-Coder 6.7B, 41/63 for Qwen2.5-Coder 7B, and 55/63 for Qwen2.5-Coder 32B. Zero regressions for the other procedures cannot be interpreted as unconditional superiority of their repair mechanisms. Self-Debugging and Reflexion stop at the initial public pass, while resampling selects the first public-pass candidate, which is the supplied initial test in the clean condition.
+
+\subsection{RQ3: Resource use}
+Figure~\ref{fig:pair}B reports median procedure input-plus-output tokens, excluding observer costs. For Qwen2.5-Coder 32B, medians are 2495 for direct generation, 17448 for resampling, and 17226 for Self-Debugging. Shared initial calls are attributed to each using procedure, so method totals cannot be summed as unique physical consumption. Token counts are not monetary costs.
+
+\clearpage
+
+\thispagestyle{plain}
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=\textheight,height=.80\textwidth,keepaspectratio]{results_six_panel.pdf}
+\caption{Generation and recovery across three models. A--C: natural-track cluster mean behavioral success and 95\% intervals from the preserved analysis. D--F: recovery proportions, with numerator and denominator for each damage condition. Columns use the same model order. Self-Refine, Self-Debugging, and Reflexion are adapted implementations. Scales are shared within each row. This exploratory corpus uses author-defined contrasts; no pristine holdout or completed human semantic adjudication is available.}
+\label{fig:six}
+\end{sidewaysfigure}
+\clearpage
+\thispagestyle{plain}
+\begin{sidewaysfigure}[p]
+\centering
+\includegraphics[width=\textheight,height=.80\textwidth,keepaspectratio]{transitions_cost.pdf}
+\caption{Outcome transitions and resource use. A: ribbon widths are proportional to recovery-pair counts. Teal denotes retained success, green recovery, red regression, and grey persistent failure. Counts pool models and procedures. B: natural-track token use and cluster mean success; colour identifies the method, shape identifies the model, and the cost axis is logarithmic. Outcome intervals are shown in Fig.~\ref{fig:six}. Panel B does not establish a statistical or monetary optimum.}
+\label{fig:pair}
+\end{sidewaysfigure}
+
+\clearpage
+
+\section{Discussion}
+\subsection{Generation and recovery answer different questions}
+Independent resampling has the highest observed natural-track cluster mean for each model, but this ranking does not carry over uniformly to recovery. For example, execution-guided Self-Debugging recovers more than half of the syntax-truncated starts for DeepSeek-Coder 6.7B, while the natural-track success rate of that adaptation remains low. These results concern different initial states: natural generation starts from a requirement, whereas recovery starts from an authored test with a specified defect. A procedure can therefore be useful for repairing a particular artifact without being the strongest generator under the natural-track endpoint.
+
+This distinction also limits broad conclusions about self-correction. Low success in the present setting is not evidence that iterative repair is ineffective in every testing task. Existing test-generation systems report gains from execution-guided repair or mutation feedback in other settings~\cite{WASL_R0106,WASL_R0446,WASL_R0861}. Conversely, a high recovery proportion for one damage operator does not establish robust semantic repair. Assessment should specify the initial artifact distribution, available feedback, selection rule, and target criterion.
+
+\subsection{Stopping and selection are part of the treatment}
+Observed clean-start preservation cannot be attributed solely to the quality of a model's critique. Self-Debugging and Reflexion preserve public-pass starts by stopping before revision; resampling preserves them through selection. Self-Refine can modify the same starts and accounts for the observed 121 clean-start regressions. The comparison measures these complete procedures, including their stopping and selection policies. It does not isolate a causal effect of intrinsic feedback relative to execution feedback with all other decisions held constant.
+
+Public success is also weaker than hidden behavioral success. Early acceptance can protect a genuinely successful start but can retain a test whose assertions do not distinguish a hidden violation. Allowing more revisions creates an opportunity for recovery and a risk of degradation. Evaluating a stopping rule therefore requires both initially successful and initially unsuccessful cases, together with a criterion independent of the signal used to stop. Related work on regression-oracle completion and iterative refinement motivates this separation~\cite{WASL_R1187,WASL_R0047}.
+
+\subsection{Semantic claims and propagation of failures}
+Bounded executable contrasts provide stronger evidence than parsing or public-pass checks alone, but remain an operational measure. Their coverage is determined by the authored requirements and variants. Passing all declared contrasts does not demonstrate correctness against every possible contract behavior, and failing one contrast does not by itself identify where an earlier natural-language representation became misleading.
+
+Staged generation exposes intermediate specifications and invariants, creating opportunities to inspect disagreement between representations. Nevertheless, comparing a staged procedure with direct generation changes more than one factor, and final-artifact perturbations do not intervene on every intermediate stage. A causal account of failure propagation would require separately controlled interventions and reliable labels for those stages. Similarly, a critic that returns well-formed JSON or correctly quotes a target may still give an incorrect semantic judgment. The absence of completed human adjudication prevents claims about critic semantic accuracy in this study.
+
+\subsection{Resource use and practical interpretation}
+Extra calls are not interchangeable units of work. Critiques, explanations, memory, and candidate generation have different input and output lengths, while early stopping changes realised consumption. For Qwen2.5-Coder 32B, resampling and Self-Debugging have similar median token counts in the recorded natural track, but their descriptive success rates differ. Direct generation uses fewer tokens and achieves a lower observed cluster mean. These comparisons describe a cost--outcome relationship under the measured procedures, not an optimal policy or a monetary return on computation.
+
+Median attributed token counts also omit variation between tasks, deployment-specific pricing, infrastructure overhead, and the cost of external observation. A resource-constrained deployment would need to specify which expenses matter and compare policies under that constraint. The present analysis supports reporting the realised resource use alongside a nominal call budget, with separate accounting for shared work.
+
+\subsection{Threats to validity}
+\textbf{Construct validity.} Requirements, contrasts, and reference tests are author-defined. The JSON/EVM interface cannot express arbitrary test behavior, and an observation-linked assertion need not be informative. Independent semantic adjudication remains incomplete. Consequently, behavioral success should not be renamed semantic correctness, vulnerability-detection accuracy, or critic reliability.
+
+\textbf{Internal validity.} Shared initial candidates support paired comparisons but induce dependence. Procedures differ in feedback, memory, stopping, and selection, so their differences do not isolate individual mechanisms. Recovery conditions are deliberately constructed, and oracle omission can also remove an invocation. These interventions describe the specified artifacts rather than single-factor perturbations in every case.
+
+\textbf{Statistical conclusion validity.} Repeated requirements and seeds are clustered by ancestry rather than treated as independent contracts. Only 18 ancestry clusters are available, and pooled recovery counts combine dependent repeated observations. Intervals describe uncertainty conditional on this corpus and analysis; descriptive rankings should not be interpreted as universal pairwise superiority. Differences between model families or sizes are not isolated causal effects of parameter count.
+
+\textbf{External validity.} Two source families with shared ancestry, historical use of some tasks, bounded source views, and three model configurations restrict generalisation. The corpus is not a pristine holdout or a representative deployment sample. Function-context transfer lacks an execution endpoint and does not establish transfer of test effectiveness. The literature comparison is targeted, partly abstract-based, and not an exhaustive systematic review.
+
+Subsequent evaluation could address these limits through independently adjudicated requirements and contrasts, additional projects and model families, and controlled variations of stopping rules under explicit resource constraints. Such experiments would test generality and mechanisms beyond the evidence reported here.
+
+\section{Conclusion}
+WASL Diagnostic 2.0.0 compares adapted generation and refinement procedures for bounded executable tests of Solidity contracts. Across the recorded natural track, independent resampling has the highest observed cluster mean for all three models. Recovery from authored defects follows a different pattern, and initially successful tests can regress when revision continues. Clean-start preservation by public-stop or first-public-pass selection procedures reflects those policies and cannot be interpreted as unconditional superiority of their repair mechanisms.
+
+The study supports treating generation, recovery, preservation, stopping, and resource use as distinct dimensions of evaluation. Separating public feedback from hidden behavioral contrasts clarifies what a procedure can observe and what the final endpoint measures. Within this corpus, the evidence concerns declared executable contrasts rather than complete semantic correctness or deployment reliability. Independent semantic adjudication and broader controlled evaluations remain necessary to extend these conclusions.
+
+\section*{Data and code availability}
+Recorded analysis tables, plotting code, the Colab notebook, frozen configuration and source modules, and this manuscript are available at \url{https://github.com/Noname1469/wasl-diagnostic-2.0.0}. The repository provides an analysis-reproduction package, not the complete original model/EVM execution workspace. Original project code is distributed under the MIT License; third-party template files retain their own licences. Human semantic labels are not available because independent adjudication has not been completed.
+
+\clearpage
+\begin{appendices}
+\renewcommand{\theHtable}{\Alph{section}.\arabic{table}}
+\section{Paired natural-track comparisons}\label{app:stats}
+All nine planned contrasts use 340 matched requirement/seed observations per model and procedure, aggregated within 18 ancestry clusters. Differences are adaptation minus independent resampling, in percentage points. Intervals are marginal 95\% percentile cluster-bootstrap intervals. Adjusted $p$ values use the complete nine-test Holm family. Marginal intervals and adjusted tests need not give the same zero-exclusion decision.
+\begin{table}[htbp]\centering\small\caption{Planned paired comparisons.}\label{tab:paired}
+\begin{tabular}{@{}llrrr@{}}\toprule Model & Adaptation & Difference & 95\% interval & $p_{\mathrm{Holm}}$\\\midrule
+DeepSeek 6.7B & Self-Refine & -2.69 & [-7.22, 0.00] & 1.0000\\
+DeepSeek 6.7B & Self-Debug & -2.31 & [-5.93, 0.00] & 1.0000\\
+DeepSeek 6.7B & Reflexion & -2.69 & [-7.22, 0.00] & 1.0000\\
+Qwen 32B & Self-Refine & -17.57 & [-28.28, -8.37] & 0.0144\\
+Qwen 32B & Self-Debug & -3.89 & [-11.02, 3.80] & 1.0000\\
+Qwen 32B & Reflexion & -9.87 & [-15.70, -4.54] & 0.0240\\
+Qwen 7B & Self-Refine & -3.57 & [-7.09, -0.98] & 0.2198\\
+Qwen 7B & Self-Debug & -2.65 & [-6.11, -0.37] & 0.7223\\
+Qwen 7B & Reflexion & -2.65 & [-6.11, -0.37] & 0.7223\\
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\section{Endpoint counts and denominators}\label{app:endpoints}
+Counts below use 340 natural-track observations per cell. Format validity and an observation-linked oracle are diagnostic endpoints, not semantic correctness. Behavioral success additionally requires a complete response and the declared execution contrasts. These pooled counts differ from the equally weighted ancestry-cluster means used as the primary endpoint.
+\begin{table}[htbp]\centering\small\caption{Natural-track endpoint counts (denominator 340).}\label{tab:endpoints}
+\begin{tabular}{@{}llrrr@{}}\toprule Model & Procedure & Format valid & Linked oracle & Success\\\midrule
+DeepSeek 6.7B & Direct & 82 & 82 & 8\\
+DeepSeek 6.7B & Resampling & 130 & 127 & 16\\
+DeepSeek 6.7B & Reflexion & 79 & 79 & 8\\
+DeepSeek 6.7B & Self-Debug & 84 & 82 & 9\\
+DeepSeek 6.7B & Self-Refine & 83 & 83 & 8\\
+DeepSeek 6.7B & Staged & 53 & 51 & 10\\
+Qwen 32B & Direct & 79 & 79 & 37\\
+Qwen 32B & Resampling & 146 & 146 & 73\\
+Qwen 32B & Reflexion & 71 & 71 & 42\\
+Qwen 32B & Self-Debug & 100 & 100 & 61\\
+Qwen 32B & Self-Refine & 57 & 57 & 24\\
+Qwen 32B & Staged & 84 & 84 & 31\\
+Qwen 7B & Direct & 98 & 98 & 17\\
+Qwen 7B & Resampling & 149 & 149 & 27\\
+Qwen 7B & Reflexion & 80 & 80 & 17\\
+Qwen 7B & Self-Debug & 82 & 82 & 17\\
+Qwen 7B & Self-Refine & 74 & 74 & 15\\
+Qwen 7B & Staged & 109 & 109 & 19\\
+\bottomrule\end{tabular}\end{table}
+Recovery has 63 pairs per model/procedure/condition: 21 tasks and three seeds. Damaged conditions contribute 2268 initially unsuccessful pairs; clean conditions contribute 756 initially successful pairs. There are 482 recoveries, 1786 persistent failures, 635 preserved successes, and 121 regressions. These are repeated observations, not 3024 independent contracts.
+\clearpage
+\section{Reproducibility and model identities}\label{app:repro}
+The repository separates analysis reproduction from a complete experimental rerun. Recorded outcome tables and plotting inputs reproduce the statistics and figures. Frozen configuration and source modules document the experimental procedures; original contract workspaces and physical raw receipts are not included in this compact release.
+\begin{description}
+\item[Qwen 7B] \url{https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct}, revision \nolinkurl{c03e6d358207e414f1eca0bb1891e29f1db0e242}.
+\item[DeepSeek 6.7B] \url{https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct}, revision \nolinkurl{e5d64addd26a6a1db0f9b863abf6ee3141936807}.
+\item[Qwen 32B] \url{https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct}, revision \nolinkurl{381fc969f78efac66bc87ff7ddeadb7e73c218a7}.
+\end{description}
+Natural seeds: 17, 29, 43, 71, 101. Recovery and transfer seeds: 17, 29, 43. Statistical base seed: 20261130. The original analysis derives model/procedure-specific random seeds deterministically from the corresponding labels. Bootstrap and sign-permutation analyses each use 10\,000 replicates. Archived model configuration specifies temperature 0.2 and top-$p$ 0.95; no claim of bitwise GPU determinism is made.
+\section{Literature selection trail}\label{app:literature}
+The preserved deduplicated collection contains 3029 records. A purposive abstract-review queue contained 25 records: 21 entered the comparison and four remained for further consideration. The other 3004 records were not individually screened. These counts describe a targeted critical review, not a systematic eligibility flow. Selection was driven by baseline provenance, mechanism-level proximity, evaluation validity, and stopping/cost analysis; favourable findings were not a selection requirement.
+The executed main Scopus query was:
+\begin{quote}\footnotesize\ttfamily
+TITLE-ABS-KEY((``large language model* OR LLM OR LLMs OR ``generative AI OR ChatGPT OR Codex) AND (``test generation OR ``test case generation OR ``unit test* OR ``test oracle* OR ``smart contract* OR Solidity)) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+\end{quote}
+The search snapshot is dated 7 December 2026. Other specialised queries were prepared but are not claimed as executed Scopus searches. Open-source metadata retrieval and the retained decision records are documented in the repository. Neither inaccessible full text nor absence of a detail from an abstract establishes that a study did not perform the corresponding experiment.
+\end{appendices}
+\clearpage\interlinepenalty=10000\bibliography{references}
+\end{document}

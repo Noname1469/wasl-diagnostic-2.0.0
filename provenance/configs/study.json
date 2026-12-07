@@ -1,0 +1,109 @@
+{
+  "project": "WASL Diagnostic Study",
+  "version": "2.0.0",
+  "profile": "main",
+  "purpose": "comparative_diagnostic_study_not_method_superiority",
+  "models": [
+    {
+      "id": "qwen7",
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "gated": false,
+      "license": "apache-2.0",
+      "weight_bytes": 15231271864
+    },
+    {
+      "id": "deepseek7",
+      "repo": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+      "gated": false,
+      "license": "other",
+      "weight_bytes": 13481059368
+    },
+    {
+      "id": "qwen32",
+      "repo": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "revision": "381fc969f78efac66bc87ff7ddeadb7e73c218a7",
+      "gated": false,
+      "license": "apache-2.0",
+      "weight_bytes": 65527841688
+    }
+  ],
+  "methods": [
+    "direct",
+    "staged",
+    "independent_resampling",
+    "self_refine_adapted",
+    "self_debug_exec_adapted",
+    "reflexion_adapted"
+  ],
+  "recovery_methods": [
+    "independent_resampling",
+    "self_refine_adapted",
+    "self_debug_exec_adapted",
+    "reflexion_adapted"
+  ],
+  "natural_seeds": [
+    17,
+    29,
+    43,
+    71,
+    101
+  ],
+  "recovery_seeds": [
+    17,
+    29,
+    43
+  ],
+  "transfer_seeds": [
+    17,
+    29,
+    43
+  ],
+  "recovery_conditions": [
+    "clean",
+    "syntax_truncation",
+    "oracle_flip",
+    "oracle_omission"
+  ],
+  "max_rounds": 3,
+  "resampling_candidates": 7,
+  "observer_modes": [
+    "full_context",
+    "target_only"
+  ],
+  "generation": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "max_input_tokens": 12288,
+    "max_new_tokens": 1536,
+    "observer_max_new_tokens": 768,
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "input_truncation": "forbidden"
+  },
+  "resources": {
+    "generation_timeout_seconds": 240,
+    "model_load_timeout_seconds": 900,
+    "evaluation_timeout_seconds": 300,
+    "infrastructure_retries": 2,
+    "cpu_threads": 4,
+    "minimum_free_disk_gib": 180
+  },
+  "statistics": {
+    "primary_unit": "ancestry_cluster",
+    "source_family_sensitivity": true,
+    "bootstrap_replicates": 10000,
+    "permutation_replicates": 10000,
+    "seed": 20261130,
+    "multiplicity": "Holm within endpoint across 3 adaptive-vs-resampling contrasts and 3 models",
+    "primary_endpoint": "behavioral_success",
+    "no_pooled_transfer_execution_metric": true
+  },
+  "qualification": {
+    "model_quality_threshold": null,
+    "engineering_failure_blocks": true,
+    "human_adjudication": "pending_not_required_for_running_bounded_behavioral_contrasts",
+    "no_semantic_truth_claim": true
+  }
+}

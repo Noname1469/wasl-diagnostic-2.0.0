@@ -1,0 +1,311 @@
+{
+  "models": [
+    {
+      "id": "qwen7",
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "gated": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 11343,
+          "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+          "sha256": null
+        },
+        {
+          "path": "README.md",
+          "size": 6392,
+          "git_blob_sha1": "f29baca4ff38a69df22ec441e22f7ac8dfac277b",
+          "sha256": null
+        },
+        {
+          "path": "config.json",
+          "size": 663,
+          "git_blob_sha1": "1a2ea88621f4248fccfb575beaf64c1ea5d9587f",
+          "sha256": null
+        },
+        {
+          "path": "generation_config.json",
+          "size": 242,
+          "git_blob_sha1": "b7849b3dad857bc1e227afd6ca21d1e4cb3f8f82",
+          "sha256": null
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+          "sha256": null
+        },
+        {
+          "path": "model-00001-of-00004.safetensors",
+          "size": 4877660776,
+          "git_blob_sha1": "0bdac2c748c298a520c6e91dc4194dc2984349a8",
+          "sha256": "0b6f069918b07c064cbba8ae4f00f529aa9bbf84b7cdfcb7fc2694a40f6aa8ef"
+        },
+        {
+          "path": "model-00002-of-00004.safetensors",
+          "size": 4932751008,
+          "git_blob_sha1": "03c643b956c343266860a4a037c56d1f81d9dfca",
+          "sha256": "c3d46733e7aa054ea7b063fbccd0a5a08446e7bd1814bef26936c5aa1331da62"
+        },
+        {
+          "path": "model-00003-of-00004.safetensors",
+          "size": 4330865200,
+          "git_blob_sha1": "d50d253b55e5d97e0e277e97a38d92b6d95dc359",
+          "sha256": "9fe45dacee087385b3d2d6dd27a7413a8a56d95f145772facc148fa86fc73446"
+        },
+        {
+          "path": "model-00004-of-00004.safetensors",
+          "size": 1089994880,
+          "git_blob_sha1": "eb75c022771ad104dd0432cb85f0fc2b1550554f",
+          "sha256": "5aa6e5cbe642377fd441fb4e60e83cca96b2bcd9820e245b9ea06d94653f17f2"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 27752,
+          "git_blob_sha1": "6ca5084b88f1a95fef37f1b94c6e87ff69422bb7",
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 7031645,
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7305,
+          "git_blob_sha1": "acee076f49bf3c0298e15de0909d1da7b392f0c3",
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "sha256": null
+        }
+      ],
+      "weight_bytes": 15231271864
+    },
+    {
+      "id": "deepseek7",
+      "repo": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+      "gated": false,
+      "license": "other",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 13760,
+          "git_blob_sha1": "9489e95c444dd3a396ec884bfd8afa719e59160f",
+          "sha256": null
+        },
+        {
+          "path": "README.md",
+          "size": 3574,
+          "git_blob_sha1": "35cd85041e4732de591a5485e5721c0d54e97536",
+          "sha256": null
+        },
+        {
+          "path": "config.json",
+          "size": 760,
+          "git_blob_sha1": "0acc4f7c68fd725bc672e67f81363cad2438294d",
+          "sha256": null
+        },
+        {
+          "path": "generation_config.json",
+          "size": 119,
+          "git_blob_sha1": "19a930a8e7a08b1d002e8fa317438423b61fff22",
+          "sha256": null
+        },
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "size": 9978667672,
+          "git_blob_sha1": "dc3560a089610e3835d5f4f35fedbcd412e580ac",
+          "sha256": "ef55ffa04c8de3943c858cbcf7143b9803b3aa608337352ca5cd329f8a208bb6"
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "size": 3502391696,
+          "git_blob_sha1": "0e32c347aaca2fa30b26beea20c394232d560d37",
+          "sha256": "d4d48eb2dce70933437b29d3f39b10a8820d629f936554209578e8119d5f5b2f"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 25125,
+          "git_blob_sha1": "d4338e87a01134a05058c25623116fb6678a90c7",
+          "sha256": null
+        },
+        {
+          "path": "pytorch_model.bin.index.json",
+          "size": 23950,
+          "git_blob_sha1": "03ed4bdaa9d6707eefe2678470686f040dea73c9",
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 1367962,
+          "git_blob_sha1": "0dfa4268afc2cf45515dec553772d7ca79f79762",
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1868,
+          "git_blob_sha1": "68f6f5bd3350366399a8c53d32a602c825390806",
+          "sha256": null
+        }
+      ],
+      "weight_bytes": 13481059368
+    },
+    {
+      "id": "qwen32",
+      "repo": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "revision": "381fc969f78efac66bc87ff7ddeadb7e73c218a7",
+      "gated": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 11343,
+          "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+          "sha256": null
+        },
+        {
+          "path": "README.md",
+          "size": 6397,
+          "git_blob_sha1": "6e0da1827d3f4c310281d405ba2bf135ecd7f608",
+          "sha256": null
+        },
+        {
+          "path": "config.json",
+          "size": 663,
+          "git_blob_sha1": "f51f25852c87ac80dc2fbd2ac13ffa285dba77c7",
+          "sha256": null
+        },
+        {
+          "path": "generation_config.json",
+          "size": 243,
+          "git_blob_sha1": "c28f9c697cbc09f047434efec57556505af31111",
+          "sha256": null
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+          "sha256": null
+        },
+        {
+          "path": "model-00001-of-00014.safetensors",
+          "size": 4891730992,
+          "git_blob_sha1": "61e82261d4f0d9a0059d9dcef4d451fcf485b3e2",
+          "sha256": "5746929d771eb06ba0105671a2018dca3c648d4664ca5a5ce2077df82fabad92"
+        },
+        {
+          "path": "model-00002-of-00014.safetensors",
+          "size": 4876059352,
+          "git_blob_sha1": "85f7d651fc7932ea09cd7df3ac38782e4feb3f95",
+          "sha256": "12aaad653a85d7212a9cc7722937fff7b2bd060ab8522399b4a74d2bf736df8d"
+        },
+        {
+          "path": "model-00003-of-00014.safetensors",
+          "size": 4876059384,
+          "git_blob_sha1": "c88e4f64d9ffa6bf564f312a48d3f4c311ad9655",
+          "sha256": "9bac433064b2c29f3e2a891539993b74b7a1da5b0a78c900b2e22fc20fe66059"
+        },
+        {
+          "path": "model-00004-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "27126d7abfda4a27088f0ba43d73e60b4d45f13b",
+          "sha256": "4e859e864a61c45dc2e38650359540e5f35f09d4a6993ef66d7274760e7d1905"
+        },
+        {
+          "path": "model-00005-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "dd9e7ce0e976cb309f367a630bfa8a516f1e5856",
+          "sha256": "57000579cf2e87cd575333288c25588a45816fc406ace74a52efed1e7bc910d5"
+        },
+        {
+          "path": "model-00006-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "154e1c35f726df3ce1ff73a1b6c18d90ab3db496",
+          "sha256": "72dd80465092fad2665c9705332efa99c20b9fb22ad1944e7fe7429a222ede42"
+        },
+        {
+          "path": "model-00007-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "e149bc534c17a33a684597f96bd8557ae3d75c79",
+          "sha256": "b91130f8049d3446221000a1d44cdf7bd344f01a2b5843f9bb81ac8193beeae8"
+        },
+        {
+          "path": "model-00008-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "781e50dab31d39595b50f3ef7437dff7c6258ac4",
+          "sha256": "522db6c67390557f2964a4a0094a463a067c91992be164b6e141aa1267a225e5"
+        },
+        {
+          "path": "model-00009-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "cf34777ff8972352889183867219c04ae18aef75",
+          "sha256": "7c03b072b4aad4da68016b75b78c6eb3ea6b35e18ac0dae4906146603fa32e23"
+        },
+        {
+          "path": "model-00010-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "03f8828b88678c576dff69f78e82f7ddd335d79a",
+          "sha256": "c5ee9a4665ae7d5c9e6d37f77d93c47244a80ee41284060efde69d223472a87a"
+        },
+        {
+          "path": "model-00011-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "4dad8c5b124a11dc45180fea21f45737cded1bdc",
+          "sha256": "49f60205e190369145352de972e3510bcfeef6b5a26041573032edbe132c1e06"
+        },
+        {
+          "path": "model-00012-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "3a3274db58ed403acb46800fa9e2802fcb94690a",
+          "sha256": "9a53a0d4a02dcb5f036da4fcd50e408107144ff4c4b09357cf1829be2ef382f9"
+        },
+        {
+          "path": "model-00013-of-00014.safetensors",
+          "size": 4876059416,
+          "git_blob_sha1": "55c49e846ab0d6ebbb4db1c293801fbb8f1b90c9",
+          "sha256": "8b26127defc68bff2e0744ae9afc9c8ab1730fee071e0400b4bfe8f07fadda5b"
+        },
+        {
+          "path": "model-00014-of-00014.safetensors",
+          "size": 2123397800,
+          "git_blob_sha1": "d235dced2b8b4403d066c7749b965d770b579715",
+          "sha256": "983ebbded19c19264d08845710c9993714d60e17f81c62e1e15c8f174af79847"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 63248,
+          "git_blob_sha1": "5001e730d08cefeeb49c4e431f0ede2c48f84d8c",
+          "sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 7031645,
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+          "sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7305,
+          "git_blob_sha1": "acee076f49bf3c0298e15de0909d1da7b392f0c3",
+          "sha256": null
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "sha256": null
+        }
+      ],
+      "weight_bytes": 65527841688
+    }
+  ],
+  "verification": "Official HF metadata downloaded. Full weight validation is required during server prepare before model loading. The release audit verifies complete small files and bounded range availability samples; it does not validate full weights or CUDA inference."
+}

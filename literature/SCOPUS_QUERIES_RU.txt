@@ -1,0 +1,37 @@
+WASL Diagnostic 2.0.0 — Scopus Advanced Search
+Дата поиска: 2026-12-07. Основной горизонт: 2018–2026 включительно.
+Не применять языковые, OA и предметные фильтры на этапе идентификации.
+Запросы выполнять отдельно, результаты объединять по DOI/title. Не соединять все направления через AND.
+PUBYEAR ограничивает год, а не день публикации: даты после 7 декабря проверять отдельно.
+
+Q0 — основной: LLM и генерация тестов / smart contracts
+TITLE-ABS-KEY(("large language model*" OR LLM OR LLMs OR "generative AI" OR ChatGPT OR Codex) AND ("test generation" OR "test case generation" OR "unit test*" OR "test oracle*" OR "smart contract*" OR Solidity)) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q1 — Solidity/smart contracts: тестирование и верификация (без обязательного LLM)
+TITLE-ABS-KEY((Solidity OR "smart contract*") AND (test* OR fuzz* OR "symbolic execution" OR verif* OR "test oracle*")) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q2 — critics, семантическая корректность, ложные замечания
+TITLE-ABS-KEY(("large language model*" OR LLM OR LLMs OR "language agent*") AND (critic OR critics OR critique* OR "self evaluation" OR "LLM as a judge" OR verifier* OR "semantic correctness" OR "false positive*") AND (code OR software OR test* OR program*)) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q3 — распространение ошибок в многоступенчатых конвейерах
+TITLE-ABS-KEY(("large language model*" OR LLM OR LLMs OR "language agent*") AND ("error propagation" OR "failure propagation" OR "cascading error*" OR "cascading failure*" OR "multi stage" OR "multi step" OR pipeline*) AND (code OR software OR test* OR agent* OR workflow*)) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q4 — Self-Refine, self-debugging, Reflexion и исправления
+TITLE-ABS-KEY(("Self-Refine" OR "self refinement" OR "self debugging" OR "self correction" OR Reflexion OR "iterative refinement") AND ("language model*" OR LLM OR LLMs OR "code generation" OR "program repair" OR "language agent*")) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q5 — recovery и регрессии после исправления
+TITLE-ABS-KEY(("large language model*" OR LLM OR LLMs OR "language agent*") AND (repair* OR recover* OR refin* OR correct* OR feedback) AND (regression* OR degrad* OR "error recovery" OR "failure recovery" OR "over correction" OR "overcorrection" OR "error amplification")) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q6 — остановка, выбор кандидата, resampling, стоимость
+TITLE-ABS-KEY(("large language model*" OR LLM OR LLMs OR "language agent*") AND ("code generation" OR "test generation" OR "program repair" OR "self correction" OR "iterative refinement") AND ("stopping polic*" OR "stopping criter*" OR "early stopping" OR "candidate selection" OR "best of" OR resampl* OR budget* OR cost* OR latenc* OR "test time scaling")) AND PUBYEAR > 2017 AND PUBYEAR < 2027
+
+Q7 — семантика тестовых оракулов: дополнительный фундаментальный поиск
+TITLE-ABS-KEY(("test oracle*" OR "assertion generation" OR "mutation testing") AND ("test generation" OR "unit test*" OR "smart contract*" OR Solidity)) AND PUBYEAR < 2027
+
+Контрольные работы для проверки полноты (не автоматически включённые статьи):
+- Self-Refine: Iterative Refinement with Self-Feedback
+- Teaching Large Language Models to Self-Debug
+- Reflexion: Language Agents with Verbal Reinforcement Learning
+
+Экспорт: все результаты → CSV или BibTeX; включить названия, авторов, год, DOI, источник, Abstract и Keywords. Файлы именовать Q0.csv, Q1.csv и т.д.; записывать дату, точный запрос и число результатов. Историю происхождения сохранять при объединении.
+Q0 проверен интерфейсом Scopus: 1658 документов; CSV скачан. Статус остальных запросов см. RUN_REPORT_RU.txt.

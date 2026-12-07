@@ -1,0 +1,9 @@
+finding_id,location,change,verification
+F01,Methods; Appendix A,Complete nine-test family now reported,Final LaTeX/PDF and linked audit evidence inspected
+F02,Related Work; Appendix D,3004 remaining records explicitly unassessed,Final LaTeX/PDF and linked audit evidence inspected
+F03,Bibliography,21 DOI metadata records normalized,Final LaTeX/PDF and linked audit evidence inspected
+F04,Data Availability; Appendix C,Analysis-only reproduction and missing original workspace disclosed,Final LaTeX/PDF and linked audit evidence inspected
+F05,Related Work tables,Two table parts on pages 6–7; no overflow,Final LaTeX/PDF and linked audit evidence inspected
+F06,Methods; Appendix C,Instruct names and revision hashes included,Final LaTeX/PDF and linked audit evidence inspected
+F07,Full experimental reproduction,No model/EVM rerun; original workspace and physical receipts unavailable,Remains open
+F08,Submission metadata,Author identities and selected journal not supplied,Remains open

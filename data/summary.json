@@ -1,0 +1,64 @@
+{
+  "status": "ANALYSIS_COMPLETE",
+  "planned_rows": 9693,
+  "verified_completed_rows": 9693,
+  "missing_or_invalid_rows": 0,
+  "unplanned_completion_ids": [],
+  "plan_complete": true,
+  "primary_inference_enabled": true,
+  "holm_family_size": 9,
+  "holm_family_complete": true,
+  "natural_ancestry_clusters": 18,
+  "source_families": [
+    "OpenZeppelin",
+    "SmartBugs"
+  ],
+  "scope": "external_exploratory_not_pristine_holdout; author operationalized bounded behavioral contrasts",
+  "semantic_truth_verified": false,
+  "human_adjudication": "PENDING",
+  "transfer_execution_metrics": "NOT_APPLICABLE_NOT_POOLED",
+  "costs": {
+    "physical_attempts": 74970,
+    "integrity_errors": 0,
+    "attribution_warning": "Do not sum attributed method/row costs; shared initial calls appear in multiple rows. Physical receipt totals are unique."
+  },
+  "annotation": {
+    "artifact_cards": 23745,
+    "review_cards": 34140,
+    "contexts_unavailable": 0,
+    "human_annotations_completed": 0
+  },
+  "figures": {
+    "status": "GENERATED_FROM_RECORDED_DATA",
+    "paths": [
+      "natural_behavioral_success.png"
+    ]
+  },
+  "files": [
+    "analysis/all_recorded_errors.csv",
+    "analysis/ancestry_cluster_rates.csv",
+    "analysis/annotation/README.json",
+    "analysis/annotation/artifacts_blind.jsonl.gz",
+    "analysis/annotation/private_index.jsonl.gz",
+    "analysis/annotation/review_contexts_phase1.jsonl.gz",
+    "analysis/annotation/review_responses_phase2.jsonl.gz",
+    "analysis/attributed_row_costs.csv",
+    "analysis/candidate_outcomes.csv",
+    "analysis/completion_integrity.csv",
+    "analysis/cost_integrity_errors.csv",
+    "analysis/endpoint_rates.csv",
+    "analysis/natural_behavioral_success.png",
+    "analysis/observer_checks.csv",
+    "analysis/physical_call_attempts.csv",
+    "analysis/physical_cost_summary.csv",
+    "analysis/primary_cluster_macro.csv",
+    "analysis/primary_paired_comparisons.csv",
+    "analysis/recovery_regression_pairs.csv",
+    "analysis/recovery_regression_summary.csv",
+    "analysis/role_checks.csv",
+    "analysis/row_outcomes.csv",
+    "analysis/seed_stability.csv",
+    "analysis/source_family_sensitivity.csv",
+    "analysis/summary.json"
+  ]
+}

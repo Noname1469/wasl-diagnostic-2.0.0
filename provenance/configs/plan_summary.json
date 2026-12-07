@@ -1,0 +1,24 @@
+{
+  "main_rows": 9693,
+  "micro_rows": 55,
+  "tracks": {
+    "recovery": 3024,
+    "natural": 6120,
+    "transfer": 549
+  },
+  "models": {
+    "qwen7": 3231,
+    "deepseek7": 3231,
+    "qwen32": 3231
+  },
+  "natural_ancestry_clusters": 18,
+  "natural_cases": 21,
+  "natural_requirements": 68,
+  "transfer_cases": 61,
+  "source_families_main": [
+    "OpenZeppelin",
+    "SmartBugs"
+  ],
+  "independent_sample_count_is_not_trajectory_count": true,
+  "order": "fixed_model_blocks_then_hash_randomized_task_seed_condition_blocks_and_methods"
+}

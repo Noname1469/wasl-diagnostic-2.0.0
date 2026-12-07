@@ -1,0 +1,10 @@
+﻿model_id,method,comparator,endpoint,planned_pairs,pairing_complete,ancestry_clusters,cluster_macro_difference,ci95_low,ci95_high,p_raw,p_holm,inference_enabled,skip_reason,holm_family_size,holm_family_complete
+deepseek7,self_refine_adapted,independent_resampling,behavioral_success,340,True,18,-0.02685185185185185,-0.07222222222222222,0.0,0.49855014498550143,1.0,True,,9,True
+deepseek7,self_debug_exec_adapted,independent_resampling,behavioral_success,340,True,18,-0.023148148148148147,-0.05925925925925926,0.0,0.49675032496750327,1.0,True,,9,True
+deepseek7,reflexion_adapted,independent_resampling,behavioral_success,340,True,18,-0.02685185185185185,-0.07222222222222222,0.0,0.5054494550544946,1.0,True,,9,True
+qwen32,self_refine_adapted,independent_resampling,behavioral_success,340,True,18,-0.17566137566137566,-0.2828042328042328,-0.08373015873015872,0.0015998400159984002,0.014398560143985602,True,,9,True
+qwen32,self_debug_exec_adapted,independent_resampling,behavioral_success,340,True,18,-0.03888888888888889,-0.11018518518518519,0.03796296296296296,0.3548645135486451,1.0,True,,9,True
+qwen32,reflexion_adapted,independent_resampling,behavioral_success,340,True,18,-0.09867724867724867,-0.15701058201058202,-0.045370370370370366,0.0029997000299970002,0.023997600239976002,True,,9,True
+qwen7,self_refine_adapted,independent_resampling,behavioral_success,340,True,18,-0.03571428571428572,-0.07089947089947089,-0.009788359788359787,0.0313968603139686,0.2197780221977802,True,,9,True
+qwen7,self_debug_exec_adapted,independent_resampling,behavioral_success,340,True,18,-0.026455026455026454,-0.061111111111111116,-0.003703703703703704,0.12038796120387961,0.7223277672232776,True,,9,True
+qwen7,reflexion_adapted,independent_resampling,behavioral_success,340,True,18,-0.026455026455026454,-0.061111111111111116,-0.003703703703703704,0.12788721127887212,0.7223277672232776,True,,9,True
