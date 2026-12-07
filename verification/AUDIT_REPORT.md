@@ -1,6 +1,6 @@
-# WASL Diagnostic 2.0.0: strict review and revision
+# Smart-Contract Test Generation and Repair: strict review and revision
 
-Audit: WASL-20261207-R1, 7 December 2026. **Status: AMBER — reviewed draft, not certified ready for submission.** This is an assisted technical and scientific review, not independent journal peer review.
+Audit: REVIEW-R1, 7 December 2026. **Status: AMBER — reviewed draft, not certified ready for submission.** This is an assisted technical and scientific review, not independent journal peer review.
 
 ## Verified evidence
 
@@ -17,7 +17,7 @@ For Qwen 32B, Self-Refine minus resampling is −17.57 percentage points (Holm p
 3. Related Work and Appendix D identify a targeted, purposive review. The collection contains 3029 records; 21 selected and four otherwise individually assessed records do not imply that the remaining 3004 were screened or excluded. Prepared specialized searches are not described as executed searches.
 4. DOI metadata for all 21 records was checked against Crossref/DataCite deposits and primary publication pages/abstracts. Author names, containers and preprint first-deposit years were corrected. Selected full-text details were checked for close comparators; this is not full-text verification of every claim in every cited article, nor a comprehensive retraction audit.
 5. Discussion bounds semantic claims to executable contrasts and operational endpoints. No causal propagation mechanism, general superiority of critics, or externally validated software quality is claimed. Adaptations are distinguished from exact reproductions of original methods.
-6. Data Availability links to the actual GitHub repository. The public package supports analysis reproduction from recorded outcomes; the original contract workspace and physical receipts are absent. MIT applies to original material; third-party template notices remain in force.
+6. Data Availability refers to the anonymous supplementary artifact. The public package supports analysis reproduction from recorded outcomes; the original contract workspace and physical receipts are absent. MIT applies to original material; third-party template notices remain in force.
 7. Official Springer Nature class and numerical bibliography style replace the earlier layout. The 21-work comparison occupies two rotated pages inside Related Work (pages 6–7). Four appendices follow the main text. All 23 rendered pages were visually inspected; no overfull boxes, undefined references or duplicate PDF destinations were reported by the final build. Figures retain the recorded experimental inputs.
 
 ## Remaining limitations and author actions

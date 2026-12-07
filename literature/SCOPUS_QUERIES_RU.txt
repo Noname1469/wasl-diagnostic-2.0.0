@@ -1,4 +1,4 @@
-WASL Diagnostic 2.0.0 — Scopus Advanced Search
+Smart-Contract Test Generation and Repair — Scopus Advanced Search
 Дата поиска: 2026-12-07. Основной горизонт: 2018–2026 включительно.
 Не применять языковые, OA и предметные фильтры на этапе идентификации.
 Запросы выполнять отдельно, результаты объединять по DOI/title. Не соединять все направления через AND.

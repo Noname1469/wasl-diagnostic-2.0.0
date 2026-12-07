@@ -1,4 +1,4 @@
-"""Rebuild vector figures from the recorded WASL 2.0.0 analysis tables.
+"""Rebuild vector figures from the recorded recorded study analysis tables.
 Run from the project root: python scripts/plot_results.py
 No model calls, fabricated observations, or new significance tests.
 """

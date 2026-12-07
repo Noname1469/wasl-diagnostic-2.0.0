@@ -47,7 +47,7 @@ def public_context(context: dict) -> dict:
 
 
 def command_grammar() -> dict:
-    """Representation-preserving command grammar from WASL 1.7 interface."""
+    """Representation-preserving command grammar from earlier interface."""
     return {
         "return": {"tests": [{"text": "What this test checks", "steps": [
             ["read", "ROLE", "getter()", [], "before"],

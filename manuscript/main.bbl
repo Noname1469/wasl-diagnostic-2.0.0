@@ -44,7 +44,7 @@
 \csname PreBibitemsHook\endcsname
 
 %%% 1
-\bibitem[\protect\citeauthoryear{Madaan et~al.}{2023}]{WASL_R0018}
+\bibitem[\protect\citeauthoryear{Madaan et~al.}{2023}]{REF_R0018}
 \begin{bchapter}
 \bauthor{\bsnm{Madaan}, \binits{A.}},
 \bauthor{\bsnm{Tandon}, \binits{N.}},
@@ -73,7 +73,7 @@ pp. \bfpage{46534}--\blpage{46594}.
 \endbibitem
 
 %%% 2
-\bibitem[\protect\citeauthoryear{Chen et~al.}{2023}]{WASL_R1164}
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2023}]{REF_R1164}
 \begin{botherref}
 \oauthor{\bsnm{Chen}, \binits{X.}},
 \oauthor{\bsnm{Lin}, \binits{M.}},
@@ -88,7 +88,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 3
-\bibitem[\protect\citeauthoryear{Shinn et~al.}{2023}]{WASL_R0020}
+\bibitem[\protect\citeauthoryear{Shinn et~al.}{2023}]{REF_R0020}
 \begin{bchapter}
 \bauthor{\bsnm{Shinn}, \binits{N.}},
 \bauthor{\bsnm{Cassano}, \binits{F.}},
@@ -106,7 +106,7 @@ pp. \bfpage{8634}--\blpage{8652}.
 \endbibitem
 
 %%% 4
-\bibitem[\protect\citeauthoryear{Olausson et~al.}{2023}]{WASL_R1448}
+\bibitem[\protect\citeauthoryear{Olausson et~al.}{2023}]{REF_R1448}
 \begin{botherref}
 \oauthor{\bsnm{Olausson}, \binits{T.X.}},
 \oauthor{\bsnm{Inala}, \binits{J.P.}},
@@ -122,7 +122,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 5
-\bibitem[\protect\citeauthoryear{Gou et~al.}{2023}]{WASL_R2030}
+\bibitem[\protect\citeauthoryear{Gou et~al.}{2023}]{REF_R2030}
 \begin{botherref}
 \oauthor{\bsnm{Gou}, \binits{Z.}},
 \oauthor{\bsnm{Shao}, \binits{Z.}},
@@ -141,7 +141,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 6
-\bibitem[\protect\citeauthoryear{Xu et~al.}{2024}]{WASL_R1162}
+\bibitem[\protect\citeauthoryear{Xu et~al.}{2024}]{REF_R1162}
 \begin{bchapter}
 \bauthor{\bsnm{Xu}, \binits{W.}},
 \bauthor{\bsnm{Zhu}, \binits{G.}},
@@ -160,7 +160,7 @@ pp. \bfpage{15474}--\blpage{15492}.
 \endbibitem
 
 %%% 7
-\bibitem[\protect\citeauthoryear{Chen et~al.}{2025}]{WASL_R0158}
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2025}]{REF_R0158}
 \begin{bchapter}
 \bauthor{\bsnm{Chen}, \binits{X.}},
 \bauthor{\bsnm{Tao}, \binits{Z.}},
@@ -184,7 +184,7 @@ pp. \bfpage{18003}--\blpage{18023}.
 \endbibitem
 
 %%% 8
-\bibitem[\protect\citeauthoryear{Sch{\"a}fer et~al.}{2024}]{WASL_R0106}
+\bibitem[\protect\citeauthoryear{Sch{\"a}fer et~al.}{2024}]{REF_R0106}
 \begin{barticle}
 \bauthor{\bsnm{Sch{\"a}fer}, \binits{M.}},
 \bauthor{\bsnm{Nadi}, \binits{S.}},
@@ -201,7 +201,7 @@ pp. \bfpage{18003}--\blpage{18023}.
 \endbibitem
 
 %%% 9
-\bibitem[\protect\citeauthoryear{Chen et~al.}{2024}]{WASL_R0446}
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2024}]{REF_R0446}
 \begin{bchapter}
 \bauthor{\bsnm{Chen}, \binits{Y.}},
 \bauthor{\bsnm{Hu}, \binits{Z.}},
@@ -220,7 +220,7 @@ pp. \bfpage{572}--\blpage{576}.
 \endbibitem
 
 %%% 10
-\bibitem[\protect\citeauthoryear{Konstantinou et~al.}{2025}]{WASL_R2495}
+\bibitem[\protect\citeauthoryear{Konstantinou et~al.}{2025}]{REF_R2495}
 \begin{botherref}
 \oauthor{\bsnm{Konstantinou}, \binits{M.}},
 \oauthor{\bsnm{Degiovanni}, \binits{R.}},
@@ -236,7 +236,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 11
-\bibitem[\protect\citeauthoryear{Xie et~al.}{2026}]{WASL_R0366}
+\bibitem[\protect\citeauthoryear{Xie et~al.}{2026}]{REF_R0366}
 \begin{barticle}
 \bauthor{\bsnm{Xie}, \binits{S.}},
 \bauthor{\bsnm{Yang}, \binits{X.}},
@@ -255,7 +255,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 12
-\bibitem[\protect\citeauthoryear{Barboni et~al.}{2025}]{WASL_R0861}
+\bibitem[\protect\citeauthoryear{Barboni et~al.}{2025}]{REF_R0861}
 \begin{bchapter}
 \bauthor{\bsnm{Barboni}, \binits{M.}},
 \bauthor{\bsnm{Lampa}, \binits{F.}},
@@ -274,7 +274,7 @@ pp. \bfpage{1}--\blpage{5}.
 \endbibitem
 
 %%% 13
-\bibitem[\protect\citeauthoryear{Kim}{2026}]{WASL_R0047}
+\bibitem[\protect\citeauthoryear{Kim}{2026}]{REF_R0047}
 \begin{barticle}
 \bauthor{\bsnm{Kim}, \binits{J.}}:
 \batitle{Understanding regression in code self-refinement: A study of
@@ -288,7 +288,7 @@ pp. \bfpage{1}--\blpage{5}.
 \endbibitem
 
 %%% 14
-\bibitem[\protect\citeauthoryear{Li et~al.}{2026}]{WASL_R1187}
+\bibitem[\protect\citeauthoryear{Li et~al.}{2026}]{REF_R1187}
 \begin{bchapter}
 \bauthor{\bsnm{Li}, \binits{K.}},
 \bauthor{\bsnm{Yu}, \binits{H.}},
@@ -305,7 +305,7 @@ pp. \bfpage{1144}--\blpage{1156}.
 \endbibitem
 
 %%% 15
-\bibitem[\protect\citeauthoryear{Hammar et~al.}{2026}]{WASL_R1434}
+\bibitem[\protect\citeauthoryear{Hammar et~al.}{2026}]{REF_R1434}
 \begin{botherref}
 \oauthor{\bsnm{Hammar}, \binits{K.}},
 \oauthor{\bsnm{Alpcan}, \binits{T.}},
@@ -319,7 +319,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 16
-\bibitem[\protect\citeauthoryear{Wu et~al.}{2026}]{WASL_R2543}
+\bibitem[\protect\citeauthoryear{Wu et~al.}{2026}]{REF_R2543}
 \begin{botherref}
 \oauthor{\bsnm{Wu}, \binits{Y.}},
 \oauthor{\bsnm{Shen}, \binits{S.}},
@@ -336,7 +336,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 17
-\bibitem[\protect\citeauthoryear{Bartoletti et~al.}{2025}]{WASL_R2630}
+\bibitem[\protect\citeauthoryear{Bartoletti et~al.}{2025}]{REF_R2630}
 \begin{botherref}
 \oauthor{\bsnm{Bartoletti}, \binits{M.}},
 \oauthor{\bsnm{Lipparini}, \binits{E.}},
@@ -350,7 +350,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 18
-\bibitem[\protect\citeauthoryear{Peng et~al.}{2025}]{WASL_R0434}
+\bibitem[\protect\citeauthoryear{Peng et~al.}{2025}]{REF_R0434}
 \begin{bchapter}
 \bauthor{\bsnm{Peng}, \binits{Z.}},
 \bauthor{\bsnm{Yin}, \binits{X.}},
@@ -372,7 +372,7 @@ pp. \bfpage{4388}--\blpage{4411}.
 \endbibitem
 
 %%% 19
-\bibitem[\protect\citeauthoryear{Yuan et~al.}{2023}]{WASL_R2506}
+\bibitem[\protect\citeauthoryear{Yuan et~al.}{2023}]{REF_R2506}
 \begin{botherref}
 \oauthor{\bsnm{Yuan}, \binits{Z.}},
 \oauthor{\bsnm{Lou}, \binits{Y.}},
@@ -391,7 +391,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 20
-\bibitem[\protect\citeauthoryear{Huang et~al.}{2023}]{WASL_R2098}
+\bibitem[\protect\citeauthoryear{Huang et~al.}{2023}]{REF_R2098}
 \begin{botherref}
 \oauthor{\bsnm{Huang}, \binits{J.}},
 \oauthor{\bsnm{Chen}, \binits{X.}},
@@ -409,7 +409,7 @@ Preprint; year refers to the first arXiv deposit
 \endbibitem
 
 %%% 21
-\bibitem[\protect\citeauthoryear{Olsthoorn et~al.}{2022}]{WASL_R1145}
+\bibitem[\protect\citeauthoryear{Olsthoorn et~al.}{2022}]{REF_R1145}
 \begin{bchapter}
 \bauthor{\bsnm{Olsthoorn}, \binits{M.}},
 \bauthor{\bsnm{Stallenberg}, \binits{D.}},
