@@ -1,0 +1,22 @@
+{
+  "independent_recount_from_original_records": true,
+  "cohort": 189,
+  "candidate_count": 627,
+  "endpoint_counts": {
+    "invalid": 86,
+    "target_escape": 3,
+    "positive_failure": 32
+  },
+  "onset_counts": {
+    "1": 113,
+    "2": 7,
+    "3": 1
+  },
+  "model_counts": {
+    "qwen32": 55,
+    "qwen7": 41,
+    "deepseek7": 25
+  },
+  "rerun_generation_or_EVM": false,
+  "independent_semantic_coders": false
+}

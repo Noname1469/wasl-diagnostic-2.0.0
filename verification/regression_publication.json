@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-08",
+  "reproduction_from_anonymized_traces": "PASS",
+  "original_evidence_files": 10671,
+  "trace_package_files": 12064,
+  "cohort": 189,
+  "regressions": 121,
+  "candidates": 627,
+  "publication_manifest": "regression_traces.zip/regression_traces/PUBLICATION_MANIFEST.csv",
+  "remote_verification": "To be verified after mirror refresh"
+}

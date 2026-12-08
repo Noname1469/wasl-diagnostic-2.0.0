@@ -3,12 +3,15 @@
 \usepackage[title]{appendix}
 \usepackage{xcolor}
 \usepackage{url}
+\makeatletter
+\def\ps@plain{\let\@oddhead\@empty\let\@evenhead\@empty\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \title[Revising Smart-Contract Tests]{When Language Models Revise Smart-Contract Tests: Recovery, Regressions, and Cost}
-\abstract{Iterative generation of smart-contract tests combines artifact construction, feedback, revision, and candidate selection. An executable test may nevertheless fail to distinguish a requirement violation, while further revision may damage an initially successful test. This study examines these outcomes in an exploratory comparison of six generation procedures across three language models. Generated artifacts are bounded JSON/EVM test commands for Solidity contracts, rather than Solidity test source. A corpus of 21 contract tasks, 68 requirements, and 18 ancestry clusters supports 6120 natural-generation observations; a separate track contains 3024 initial--selected pairs under authored clean and damaged starts. Public execution feedback is separated from hidden behavioral evaluation. Independent resampling obtains the highest observed natural-track cluster mean for each model, ranging from 6.3\% to 23.0\%, whereas recovery rankings vary across models and damage conditions. Among 2268 initially unsuccessful tests, 482 recover; among 756 initially successful tests, 121 regress. All observed clean-start regressions occur under the adapted Self-Refine procedure, while preservation by the other procedures depends on their stopping or selection rules. Token accounting distinguishes attributed procedure costs from unique physical consumption. These findings support evaluating generation, recovery, preservation, and resource use separately. Author-defined contrasts, historical corpus use, and incomplete independent semantic adjudication limit conclusions to the recorded diagnostic setting.}
+\abstract{Iterative generation of smart-contract tests combines artifact construction, feedback, revision, and candidate selection. An executable test may nevertheless fail to distinguish a requirement violation, while further revision may damage an initially successful test. This study examines these outcomes in an exploratory comparison of six generation procedures across three language models. Generated artifacts are bounded JSON/EVM test commands for Solidity contracts, rather than Solidity test source. A corpus of 21 contract tasks, 68 requirements, and 18 ancestry clusters supports 6120 natural-generation observations; a separate track contains 3024 initial--selected pairs under authored clean and damaged starts. Public execution feedback is separated from hidden behavioral evaluation. Independent resampling obtains the highest observed natural-track cluster mean for each model, ranging from 6.3\% to 23.0\%, whereas recovery rankings vary across models and damage conditions. Among 2268 initially unsuccessful tests, 482 recover; among 756 initially successful tests, 121 regress. All observed clean-start regressions occur under the adapted Self-Refine procedure. Post-hoc tracing attributes 86 selected failures to formal invalidity, 32 to failure on positive variants, and three to loss of target discrimination; 113 first deteriorate at revision one. Preservation by the other procedures depends on their stopping or selection rules. Token accounting distinguishes attributed procedure costs from unique physical consumption. These findings support evaluating generation, recovery, preservation, and resource use separately. Author-defined contrasts, historical corpus use, and incomplete independent semantic adjudication limit conclusions to the recorded diagnostic setting.}
 \keywords{large language models, smart-contract testing, iterative refinement, recovery, regression, stopping policies}
 \maketitle
 \section{Introduction}
@@ -167,6 +170,13 @@ Denominators are condition-specific. Aggregate recovery and regression proportio
 
 A read-only observer uses the same selected model as the generator. Paired context modes expose either the designated target with its own public observation, or the available artifact history and public observations. Format, schema, evidence binding, and semantic judgment are separate concepts. Independent human semantic adjudication is incomplete, so observer semantic accuracy, calibrated confidence, and causal propagation of semantic errors are not endpoints established by this paper.
 
+\subsection{Post-hoc analysis of clean-start regressions}
+We inspected all 189 initially successful Self-Refine trajectories (63 per model), including 121 unsuccessful selected artifacts and 68 preserved successes. The analysis used 627 recorded candidates, their public and hidden evaluations, and the linked model responses. No additional generation or execution was performed. Candidate zero is an authored clean seed, not a model response. Revision rounds start at one; a critique response is not itself a test candidate.
+
+Each regressed selected artifact received one primary category based on the recorded failure: JSON parsing, command decoding, schema/type validation, ABI/call validation, saved-reference validation, failure on a satisfying or equivalent variant, or failure to detect the target violation despite accepting positive variants. Validation categories follow the earliest applicable gate; overlapping messages are retained in the supplementary case records. Among executable artifacts, runtime argument errors, unexpected reverts, and false assertions on positive variants take precedence over target non-detection. Thus, target non-detection is not counted again when execution already fails. Detailed coding rules appear in Appendix~\ref{app:regression}.
+
+For each trajectory, we identified the first unsuccessful revision and the transition after its last successful candidate before final selection. Initial and selected oracle commands were compared, and execution records distinguished deleted or replaced checks from checks that remained present but were unreachable. Exact command differences do not establish semantic inequivalence. The classification is a post-hoc, single assisted coding pass supported by deterministic extraction and inspection of all 35 format-valid regressed artifacts; it is not independently adjudicated causal attribution. Counts are descriptive, with no new significance tests.
+
 \subsection{Aggregation, uncertainty, and costs}
 For each model and procedure, outcomes are first averaged over requirements and seeds within ancestry cluster $c$. The primary summary weights the $C=18$ clusters equally:
 \begin{equation}
@@ -192,6 +202,34 @@ Recovery follows a different pattern. After syntax truncation, Self-Debugging re
 Figure~\ref{fig:pair}A aggregates 3024 known recovery pairs. Among 2268 initially unsuccessful tests, 482 become successful; among 756 initially successful tests, 121 lose success. These are descriptive pooled counts across models and procedures, not effect estimates for an independent random sample of contracts.
 
 All 121 clean-start regressions occur under Self-Refine: 25/63 for DeepSeek-Coder 6.7B, 41/63 for Qwen2.5-Coder 7B, and 55/63 for Qwen2.5-Coder 32B. Zero regressions for the other procedures cannot be interpreted as unconditional superiority of their repair mechanisms. Self-Debugging and Reflexion stop at the initial public pass, while resampling selects the first public-pass candidate, which is the supplied initial test in the clean condition.
+
+\subsubsection{Failure modes and revision onset}
+Tracing the 121 regressions separates failure to produce an executable artifact from loss of a discriminating oracle (Table~\ref{tab:regression}). Formal validation fails for 86 selected artifacts (71.1\%): 36 have malformed JSON, 15 use unsupported commands or command arities, 15 violate command schemas or types, 18 violate ABI/call constraints, and two reference undefined saved values. One of the malformed-JSON responses is also marked incomplete; it is counted once. These observations establish loss of executable validity, not deletion of a particular semantic check.
+
+Among the remaining 35 artifacts, 32 fail on a positive variant: 14 encounter an unexpected revert, 15 make a false assertion, and three fail during runtime argument handling. Only three accept the positive variants but no longer detect the target violation. In two Qwen 32B ERC4626 cases, fixed rounding checks requiring both outputs to equal four were replaced by equality between callers; both callers can agree on the same incorrect result. In one Qwen 7B ERC20 case, a positive transfer of 17 was replaced by a zero transfer, which no longer distinguishes the authored target violation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Primary recorded failure of the 121 regressed selected artifacts. Categories are mutually exclusive under the stated precedence; D6.7, Q7, and Q32 denote the three models.}
+\label{tab:regression}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}\toprule
+Recorded failure & D6.7 & Q7 & Q32 & Total\\\midrule
+Malformed JSON & 3 & 2 & 31 & 36\\
+Unsupported command/arity & 7 & 1 & 7 & 15\\
+Command schema/type violation & 2 & 3 & 10 & 15\\
+ABI/call constraint violation & 5 & 13 & 0 & 18\\
+Undefined saved reference & 1 & 1 & 0 & 2\\
+Unexpected revert on positive variant & 2 & 11 & 1 & 14\\
+False assertion on positive variant & 5 & 8 & 2 & 15\\
+Runtime argument-handling failure & 0 & 1 & 2 & 3\\
+Target violation no longer detected & 0 & 1 & 2 & 3\\\midrule
+Total & 25 & 41 & 55 & 121\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Other failures concern ordering and preconditions rather than simply fewer assertions. Nine selected artifacts insert an ordinary transaction before an expected-revert check; execution aborts at that transaction on the positive variant, leaving the intended rejection check unreachable. Deleted setup operations include purchasing tokens before selling them and granting ownership before exercising delegated ownership. False assertions include requiring an unchanged released balance after a successful payment, checking a reward-claimed flag before making the claim, and reading both a nominal ``before'' value and an ``after'' value after the same update. In two cases, original successful checks remain but an added test or transaction makes the combined artifact fail. Supplementary dossiers retain the commands, failing steps, and observed values for all 121 cases.
+
+The first unsuccessful revision occurs at round one in 113 trajectories (93.4\%), round two in seven, and round three in one. None of these 121 trajectories returns to success after its first loss. This does not imply that regression is universally irreversible: three of the 68 preserved-success trajectories contain an unsuccessful intermediate candidate followed by recovery. The selected regressed artifact comes from round three in 83 cases, round one in 34, and round two in four. Failure onset therefore differs from the round of final selection.
 
 \subsection{RQ3: Resource use}
 Figure~\ref{fig:pair}B reports median procedure input-plus-output tokens, excluding observer costs. For Qwen2.5-Coder 32B, medians are 2495 for direct generation, 17448 for resampling, and 17226 for Self-Debugging. Shared initial calls are attributed to each using procedure, so method totals cannot be summed as unique physical consumption. Token counts are not monetary costs.
@@ -227,6 +265,8 @@ Observed clean-start preservation cannot be attributed solely to the quality of 
 
 Public success is also weaker than hidden behavioral success. Early acceptance can protect a genuinely successful start but can retain a test whose assertions do not distinguish a hidden violation. Allowing more revisions creates an opportunity for recovery and a risk of degradation. Evaluating a stopping rule therefore requires both initially successful and initially unsuccessful cases, together with a criterion independent of the signal used to stop. Related work on regression-oracle completion and iterative refinement motivates this separation~\cite{REF_R1187,REF_R0047}.
 
+The trace analysis further limits what ``regression'' means. Most selected failures lose formal executability or reject a positive variant; only three are cleanly isolated losses of target discrimination among otherwise passing artifacts. Oracle deletion, altered expected values, missing setup, and unreachable assertions should therefore not be collapsed into one mechanism. Intrinsic critique supplies no execution result to the revision procedure, and the retained-last-candidate policy permits these defects to survive selection. Their co-occurrence with regression is observed, but the contribution of critique content, revision policy, and stopping rules would require controlled ablations. The 68 successful selected artifacts, including three recoveries after intermediate failure, also prevent treating every revision as harmful.
+
 \subsection{Semantic claims and propagation of failures}
 Bounded executable contrasts provide stronger evidence than parsing or public-pass checks alone, but remain an operational measure. Their coverage is determined by the authored requirements and variants. Passing all declared contrasts does not demonstrate correctness against every possible contract behavior, and failing one contrast does not by itself identify where an earlier natural-language representation became misleading.
 
@@ -248,13 +288,14 @@ Median attributed token counts also omit variation between tasks, deployment-spe
 
 Subsequent evaluation could address these limits through independently adjudicated requirements and contrasts, additional projects and model families, and controlled variations of stopping rules under explicit resource constraints. Such experiments would test generality and mechanisms beyond the evidence reported here.
 
+\clearpage
 \section{Conclusion}
 This study compares adapted generation and refinement procedures for bounded executable tests of Solidity contracts. Across the recorded natural track, independent resampling has the highest observed cluster mean for all three models. Recovery from authored defects follows a different pattern, and initially successful tests can regress when revision continues. Clean-start preservation by public-stop or first-public-pass selection procedures reflects those policies and cannot be interpreted as unconditional superiority of their repair mechanisms.
 
-The study supports treating generation, recovery, preservation, stopping, and resource use as distinct dimensions of evaluation. Separating public feedback from hidden behavioral contrasts clarifies what a procedure can observe and what the final endpoint measures. Within this corpus, the evidence concerns declared executable contrasts rather than complete semantic correctness or deployment reliability. Independent semantic adjudication and broader controlled evaluations remain necessary to extend these conclusions.
+The study supports treating generation, recovery, preservation, stopping, and resource use as distinct dimensions of evaluation. Separating public feedback from hidden behavioral contrasts clarifies what a procedure can observe and what the final endpoint measures. Within this corpus, the evidence concerns declared executable contrasts rather than complete semantic correctness or deployment reliability. Post-hoc tracing distinguishes formal invalidity (86 cases), positive-variant failures (32), and isolated loss of target discrimination (three); these operational categories do not establish the causal effect of critique. Independent semantic adjudication and broader controlled evaluations remain necessary to extend these conclusions.
 
 \section*{Data and code availability}
-Recorded analysis tables, plotting code, the Colab notebook, frozen configuration and source modules, and this manuscript are available at \url{https://anonymous.4open.science/r/test-generation-repair-BD4E/}. The repository provides an analysis-reproduction package, not the complete original model/EVM execution workspace. Original project code is distributed under the MIT License; third-party template files retain their own licences. Human semantic labels are not available because independent adjudication has not been completed.
+Recorded analysis tables, plotting code, the Colab notebook, frozen configuration and source modules, and this manuscript are available at \url{https://anonymous.4open.science/r/test-generation-repair-BD4E/}. The repository provides an analysis-reproduction package, not the complete original model/EVM execution workspace. Original project code is distributed under the MIT License; third-party template files retain their own licences. A supplementary trace-analysis package provides the 189-trajectory cohort index, 627 candidate evaluations, a 121-case classification table, and per-case command and execution evidence. Human semantic labels are not available because independent adjudication has not been completed.
 
 \clearpage
 \begin{appendices}
@@ -314,6 +355,18 @@ The executed main Scopus query was:
 TITLE-ABS-KEY((``large language model* OR LLM OR LLMs OR ``generative AI OR ChatGPT OR Codex) AND (``test generation OR ``test case generation OR ``unit test* OR ``test oracle* OR ``smart contract* OR Solidity)) AND PUBYEAR > 2017 AND PUBYEAR < 2027
 \end{quote}
 The search snapshot is dated 7 December 2026. Other specialised queries were prepared but are not claimed as executed Scopus searches. Open-source metadata retrieval and the retained decision records are documented in the repository. Neither inaccessible full text nor absence of a detail from an abstract establishes that a study did not perform the corresponding experiment.
+\clearpage
+\section{Regression coding and trace interpretation}\label{app:regression}
+The unit of analysis is a model/task/seed trajectory under the clean-start Self-Refine condition. Repeated tasks and ancestry are retained; the 121 cases are not independent contracts. The complete cohort contains 189 trajectories and includes the 68 non-regressed selected artifacts to distinguish final regression from temporary failure.
+
+\paragraph{Coding rules.} JSON-parser errors define malformed JSON. Recognised decoder errors identify unsupported command names or arities. Schema/type rejection precedes ABI or call-contract validation; an undefined saved value is assigned only when no earlier category applies. All decoder messages are retained even when several checks fail. For format-valid artifacts, the primary recorded endpoint is runtime argument-handling failure, unexpected revert, or assertion failure on a declared positive variant. Target non-detection is a separate category only when positive variants are accepted. This ordering assigns each selected failure once and does not imply a causal ordering among coexisting defects.
+
+\paragraph{What is lost.} In the three isolated discrimination failures, the traces directly show a target-violating variant passing after refinement. Two remove the expected-value component of a rounding oracle while retaining caller equality; one substitutes a zero-amount transfer for a positive transfer. In other categories, checks may remain textually present but become unreachable, be applied without their setup, or be embedded in an invalid artifact. A list of removed command strings is therefore labelled as a syntactic difference rather than a count of lost semantic obligations. Variable renaming or an equivalent rewrite can change that list without removing a check.
+
+\paragraph{Onset versus selection.} Candidate zero is the supplied successful seed. The first failing revision is the lowest later candidate index with recorded behavioral success equal to false. The terminal-loss transition is the first failure after the last successful candidate before selection. These indices coincide in all 121 final regressions, but three other trajectories recover before selection. A trace may also change failure category across revisions; the category of the selected artifact must not be retroactively assigned to its first failure.
+
+\paragraph{Evidence and limitations.} The supplementary case records bind each explanation to its row identifier, selected and first-failed evaluation identifiers, oracle commands, positive-variant execution records, and full candidate sequence. A separate table preserves all 627 candidate outcomes. Classification uses recorded observations and assisted inspection, without rerunning the EVM or consulting independent semantic annotators. It identifies proximal operational failures, not an independently validated psychological explanation of model behavior or a counterfactual effect of self-critique.
+
 \end{appendices}
 \clearpage\interlinepenalty=10000\bibliography{references}
 \end{document}

@@ -1,0 +1,10 @@
+code,reason,count,percent_of_121,deepseek7,qwen7,qwen32
+F1,Malformed JSON,36,29.75,3,2,31
+F2,Unsupported command or arity,15,12.4,7,1,7
+F3,Command schema/type violation,15,12.4,2,3,10
+F4,ABI or call-contract violation,18,14.88,5,13,0
+F5,Undefined saved reference,2,1.65,1,1,0
+R1,Unexpected revert on a positive variant,14,11.57,2,11,1
+R2,False assertion on a positive variant,15,12.4,5,8,2
+R3,Runtime argument handling failure,3,2.48,0,1,2
+O1,Target violation no longer detected,3,2.48,0,1,2

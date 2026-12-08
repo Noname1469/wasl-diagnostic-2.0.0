@@ -1,0 +1,45 @@
+{
+  "cohort": 189,
+  "regressions": 121,
+  "preserved": 68,
+  "candidates": 627,
+  "primary_reasons": {
+    "F3": 15,
+    "F1": 36,
+    "O1": 3,
+    "R2": 15,
+    "F4": 18,
+    "F2": 15,
+    "R1": 14,
+    "R3": 3,
+    "F5": 2
+  },
+  "first_loss_round": {
+    "1": 113,
+    "2": 7,
+    "3": 1
+  },
+  "terminal_loss_round": {
+    "1": 113,
+    "2": 7,
+    "3": 1
+  },
+  "first_failure_categories": {
+    "F3": 14,
+    "F1": 36,
+    "O1": 5,
+    "F4": 20,
+    "R2": 15,
+    "R1": 15,
+    "F2": 12,
+    "R3": 4
+  },
+  "preserved_with_intermediate_failure": 3,
+  "regressed_with_recovery_before_final_loss": 0,
+  "incomplete_selected": 1,
+  "selected_round": {
+    "3": 83,
+    "1": 34,
+    "2": 4
+  }
+}
