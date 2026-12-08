@@ -52,7 +52,7 @@ Extract the trace ZIP, then run:
 python regression_analysis/analyze_regressions.py --traces regression_traces --out reproduced_regressions
 ```
 
-## Fresh EVM replay — 2026-12-08
+## Fresh EVM replay  -  2026-12-08
 
 Four fixed tests from two purposively selected trajectories were executed afresh with the same archived evaluator. All 22 variant outcomes (12 primary) exactly matched the original evaluation records, including oracle values, steps, EVM timestamps and bytecode identities. No model inference was performed. This does not constitute cross-engine validation or a replay of all 121 regressions.
 
