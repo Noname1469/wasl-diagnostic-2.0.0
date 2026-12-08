@@ -1,0 +1,10 @@
+{
+  "execution_completed": true,
+  "all_scientific_fields_match": true,
+  "tests": 4,
+  "variant_comparisons": 22,
+  "primary_comparisons": 12,
+  "original_source_hashes_unchanged": true,
+  "new_model_calls": 0,
+  "independent_engine_implementation": false
+}

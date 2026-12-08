@@ -1,0 +1,11 @@
+gate,state,scope_evidence,evidence,evidence_sha256
+G0,PASS WITH CONDITIONS,Replay identity and pre-fixed protocol verified; venue out of scope,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G1,PASS,"Archive SHA-256, CRC and every manifest entry verified",AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G2,PASS,Four fixed tests and 22 variants verified,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G3,PASS,Purposive selection explicitly recorded before replay,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G4,PASS,No new literature claims in this audit,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G5,PASS WITH CONDITIONS,Exact replay agreement; no population inference,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G6,PASS WITH CONDITIONS,Two examples supported; not all regressions replayed,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G7,PASS,Original expected records independently compared with fresh results,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G8,PASS WITH CONDITIONS,No novelty claim or independent engine validation,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e
+G9,PASS WITH CONDITIONS,Local result archive complete; publication/anonymization not performed,AUDIT_VERIFICATION.json,947d43b49fb9a85b684cde3f3e266bc41b30e583026f91cb46835226191d5b1e

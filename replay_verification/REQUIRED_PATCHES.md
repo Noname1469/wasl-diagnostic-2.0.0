@@ -1,0 +1,1 @@
+No change to the replay engine or expected outcomes is required. Any future manuscript addition must state two purposive examples and the same evaluator implementation. Anonymize a separate publication derivative; retain this raw archive unchanged. Full-study validation is outside this audit.

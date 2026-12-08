@@ -1,0 +1,21 @@
+{
+  "audit_scope": "Fresh replay of two purposively selected cases, not a full manuscript audit",
+  "archive_sha256": "a132a183ae89477f21ac0f20637cd4cd51cea3555c206feb54a0dde1d9066617",
+  "archive_bytes": 103023678,
+  "manifest_files_verified": 7763,
+  "tests_verified": 4,
+  "variant_comparisons": 22,
+  "primary_comparisons": 12,
+  "scientific_fields_exact_match": true,
+  "compared_to_original_local_evidence": true,
+  "new_timestamps_confirmed": true,
+  "source_and_packaged_dependency_hashes_verified": true,
+  "omitted_regenerable_pyc_entries": 1400,
+  "status": "PASS_WITH_SCOPE_LIMITS",
+  "limits": [
+    "same evaluator and EVM implementation",
+    "two purposively selected examples; not all 121 regressions",
+    "no independent semantic adjudication",
+    "no direct post-run server filesystem inspection"
+  ]
+}

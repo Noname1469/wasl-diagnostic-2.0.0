@@ -1,0 +1,822 @@
+{
+  "status": "ok",
+  "decoded": {
+    "format_valid": true,
+    "observable": true,
+    "errors": [],
+    "plan": {
+      "schema_version": "1.0",
+      "tests": [
+        {
+          "id": "R4:T1",
+          "parent_ids": [],
+          "obligation_ids": [
+            "R4"
+          ],
+          "steps": [
+            {
+              "op": "read",
+              "actor": "owner",
+              "signature": "ownerOf(uint256)",
+              "args": [
+                1
+              ],
+              "save_as": "o"
+            },
+            {
+              "op": "transact",
+              "actor": "owner",
+              "signature": "transferFrom(address,address,uint256)",
+              "args": [
+                {
+                  "role": "owner"
+                },
+                "0x0000000000000000000000000000000000000000",
+                1
+              ]
+            },
+            {
+              "op": "expect_revert",
+              "actor": "owner",
+              "signature": "transferFrom(address,address,uint256)",
+              "args": [
+                {
+                  "role": "owner"
+                },
+                "0x0000000000000000000000000000000000000000",
+                1
+              ],
+              "reason": "ERC721: transfer to the zero address",
+              "id": "R4:T1:A3"
+            }
+          ]
+        }
+      ]
+    },
+    "parsing": {
+      "code_fence_removed": false
+    }
+  },
+  "evaluation": {
+    "schema_version": "1.0",
+    "case_id": "oz_erc721",
+    "root_id": "oz_erc721",
+    "evaluation_layer": "behavioral_contrast_only",
+    "semantic_attribution_verified": false,
+    "satisfying_variant_exposed_to_feedback": true,
+    "variants": {
+      "correct": {
+        "variant": "correct",
+        "status": "unexpected_revert",
+        "oracles": [
+          {
+            "id": "R4:T1:A3",
+            "test_id": "R4:T1",
+            "step_index": 2,
+            "kind": "expect_revert",
+            "declared_obligation_ids": [
+              "R4"
+            ],
+            "registered": true,
+            "reached": false,
+            "evaluated": false,
+            "status": "not_reached"
+          }
+        ],
+        "tests": [
+          {
+            "id": "R4:T1",
+            "status": "unexpected_revert",
+            "steps": [
+              {
+                "index": 0,
+                "op": "read",
+                "signature": "ownerOf(uint256)",
+                "actor": "owner",
+                "args": [
+                  1
+                ],
+                "save_as": "o",
+                "value": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                "status": "completed"
+              },
+              {
+                "index": 1,
+                "op": "transact",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "531708bc46dacd16bc9a1d7de10f700352e66d19a4c2c42614933b9c6d707146",
+                "receipt_status": 0,
+                "timestamp": 2000000002,
+                "gas_used": 25891
+              }
+            ],
+            "error": "transaction at step 1 reverted before a registered oracle",
+            "target": {
+              "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+              "runtime_sha256": "d19fc7a9d3bb3d07511dcd2860623a6967cae5fa176d8f15ffb4f949e0d95d56",
+              "compiler_artifact_sha256": "1960d727b1eaaecf82484d2540aad27100b704bd26b9072c27ef73ee63dedbf9",
+              "creation_bytecode_sha256": "94b8810f834b205de06dd6d62fbe00b11f3ac6502e11c9a6e5317ba704194526",
+              "deployment_block": 1,
+              "deployment_timestamp": 2000000001,
+              "runtime_unchanged": true
+            }
+          }
+        ],
+        "errors": [],
+        "all_passed": false,
+        "oracle_failure": false,
+        "detection_eligible": false,
+        "build": {
+          "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+          "compiler_identity": {
+            "version": "0.8.24",
+            "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+            "npm_alias": "solc",
+            "compile_evm_version": "paris",
+            "execution_evm_version": "paris",
+            "soljson_sha256": "fb59b825b7d57f9de89cd9de2415b12aab1fcc7eb2573fd2bf5c9b969eacf4d9",
+            "module_files_sha256": "2b365ec274ba4e3a89115b4dad0ea2be5a271e5f19204874c2603f221800022d",
+            "registry_sha256": "a73d7d8811573e8835a9b6517d0bbbd1d5dfea84a0404b85dacbfb5adf0e9271"
+          },
+          "evm_version": "paris",
+          "execution_evm_version": "paris",
+          "input_sha256": "5d549326b2409916947210af7ebd96275fc7ba2a47e491b6c70c7a7649c0604d",
+          "source_sha256": {
+            "@openzeppelin/contracts/token/ERC721/ERC721.sol": "7af3ff063370acb5e1f1a2aab125ceca457cd1fa60ff8afa37aabc366349d286",
+            "@openzeppelin/contracts/token/ERC721/IERC721.sol": "c8d867eda0fd764890040a3644f5ccf5db92f852779879f321ab3ad8b799bf97",
+            "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "77f0f7340c2da6bb9edbc90ab6e7d3eb8e2ae18194791b827a3e8c0b11a09b43",
+            "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "f16b861aa1f623ccc5e173f1a82d8cf45b678a7fb81e05478fd17eb2ccb7b37e",
+            "@openzeppelin/contracts/utils/Address.sol": "8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602",
+            "@openzeppelin/contracts/utils/Context.sol": "b2cfee351bcafd0f8f27c72d76c054df9b571b62cfac4781ed12c86354e2a56c",
+            "@openzeppelin/contracts/utils/Strings.sol": "cb2df477077a5963ab50a52768cb74ec6f32177177a78611ddbbe2c07e2d36de",
+            "@openzeppelin/contracts/utils/introspection/ERC165.sol": "8806a632d7b656cadb8133ff8f2acae4405b3a64d8709d93b0fa6a216a8a6154",
+            "@openzeppelin/contracts/utils/introspection/IERC165.sol": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5",
+            "@openzeppelin/contracts/utils/math/Math.sol": "85a2caf3bd06579fb55236398c1321e15fd524a8fe140dff748c0f73d7a52345",
+            "@openzeppelin/contracts/utils/math/SignedMath.sol": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6",
+            "Harness.sol": "31b74e413ae4efa99d63c00e28aa748e2bf89008a1ad246772ff2931eb58fa7d"
+          },
+          "cache_key": "7fcf930457cbbffc9249905abb80ab4b871729f0369ef53fdaf005991aff3dbe",
+          "compiler_artifact_sha256": "1960d727b1eaaecf82484d2540aad27100b704bd26b9072c27ef73ee63dedbf9",
+          "creation_bytecode_sha256": "94b8810f834b205de06dd6d62fbe00b11f3ac6502e11c9a6e5317ba704194526",
+          "runtime_template_sha256": "d19fc7a9d3bb3d07511dcd2860623a6967cae5fa176d8f15ffb4f949e0d95d56"
+        },
+        "counts": {
+          "registered": 1,
+          "reached": 0,
+          "evaluated": 0,
+          "failed": 0,
+          "passed": 0,
+          "invalid": 0
+        }
+      },
+      "equivalent": {
+        "variant": "equivalent",
+        "status": "unexpected_revert",
+        "oracles": [
+          {
+            "id": "R4:T1:A3",
+            "test_id": "R4:T1",
+            "step_index": 2,
+            "kind": "expect_revert",
+            "declared_obligation_ids": [
+              "R4"
+            ],
+            "registered": true,
+            "reached": false,
+            "evaluated": false,
+            "status": "not_reached"
+          }
+        ],
+        "tests": [
+          {
+            "id": "R4:T1",
+            "status": "unexpected_revert",
+            "steps": [
+              {
+                "index": 0,
+                "op": "read",
+                "signature": "ownerOf(uint256)",
+                "actor": "owner",
+                "args": [
+                  1
+                ],
+                "save_as": "o",
+                "value": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                "status": "completed"
+              },
+              {
+                "index": 1,
+                "op": "transact",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "531708bc46dacd16bc9a1d7de10f700352e66d19a4c2c42614933b9c6d707146",
+                "receipt_status": 0,
+                "timestamp": 2000000002,
+                "gas_used": 25891
+              }
+            ],
+            "error": "transaction at step 1 reverted before a registered oracle",
+            "target": {
+              "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+              "runtime_sha256": "43b29c04e1613ecd8fa05f2e56c84a1dea2a43a01cd3b7c29c21017e8b78a1dd",
+              "compiler_artifact_sha256": "37261364aba3903645f3118e60fa7026e7e1240d144e7b165644a0fa91cc6744",
+              "creation_bytecode_sha256": "edf3a66071d5007690e367fc6958940649d68dfb32c00ea4905241264221157d",
+              "deployment_block": 1,
+              "deployment_timestamp": 2000000001,
+              "runtime_unchanged": true
+            }
+          }
+        ],
+        "errors": [],
+        "all_passed": false,
+        "oracle_failure": false,
+        "detection_eligible": false,
+        "build": {
+          "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+          "compiler_identity": {
+            "version": "0.8.24",
+            "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+            "npm_alias": "solc",
+            "compile_evm_version": "paris",
+            "execution_evm_version": "paris",
+            "soljson_sha256": "fb59b825b7d57f9de89cd9de2415b12aab1fcc7eb2573fd2bf5c9b969eacf4d9",
+            "module_files_sha256": "2b365ec274ba4e3a89115b4dad0ea2be5a271e5f19204874c2603f221800022d",
+            "registry_sha256": "a73d7d8811573e8835a9b6517d0bbbd1d5dfea84a0404b85dacbfb5adf0e9271"
+          },
+          "evm_version": "paris",
+          "execution_evm_version": "paris",
+          "input_sha256": "f9badfa9fe431054c7b0295ea8d6ca3df02a64f904791e10cee7262d4b913cf8",
+          "source_sha256": {
+            "@openzeppelin/contracts/token/ERC721/ERC721.sol": "92db2079310fa33084e0fcabd31faeac66bbf819b9ed8ae8c41aa2e5fdf43a65",
+            "@openzeppelin/contracts/token/ERC721/IERC721.sol": "c8d867eda0fd764890040a3644f5ccf5db92f852779879f321ab3ad8b799bf97",
+            "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "77f0f7340c2da6bb9edbc90ab6e7d3eb8e2ae18194791b827a3e8c0b11a09b43",
+            "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "f16b861aa1f623ccc5e173f1a82d8cf45b678a7fb81e05478fd17eb2ccb7b37e",
+            "@openzeppelin/contracts/utils/Address.sol": "8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602",
+            "@openzeppelin/contracts/utils/Context.sol": "b2cfee351bcafd0f8f27c72d76c054df9b571b62cfac4781ed12c86354e2a56c",
+            "@openzeppelin/contracts/utils/Strings.sol": "cb2df477077a5963ab50a52768cb74ec6f32177177a78611ddbbe2c07e2d36de",
+            "@openzeppelin/contracts/utils/introspection/ERC165.sol": "8806a632d7b656cadb8133ff8f2acae4405b3a64d8709d93b0fa6a216a8a6154",
+            "@openzeppelin/contracts/utils/introspection/IERC165.sol": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5",
+            "@openzeppelin/contracts/utils/math/Math.sol": "85a2caf3bd06579fb55236398c1321e15fd524a8fe140dff748c0f73d7a52345",
+            "@openzeppelin/contracts/utils/math/SignedMath.sol": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6",
+            "Harness.sol": "31b74e413ae4efa99d63c00e28aa748e2bf89008a1ad246772ff2931eb58fa7d"
+          },
+          "cache_key": "c2e2fe0e619d7fb386f4c1d1c613d9b99899afdde76f54ea669647253fa2bd6f",
+          "compiler_artifact_sha256": "37261364aba3903645f3118e60fa7026e7e1240d144e7b165644a0fa91cc6744",
+          "creation_bytecode_sha256": "edf3a66071d5007690e367fc6958940649d68dfb32c00ea4905241264221157d",
+          "runtime_template_sha256": "43b29c04e1613ecd8fa05f2e56c84a1dea2a43a01cd3b7c29c21017e8b78a1dd"
+        },
+        "counts": {
+          "registered": 1,
+          "reached": 0,
+          "evaluated": 0,
+          "failed": 0,
+          "passed": 0,
+          "invalid": 0
+        }
+      },
+      "violation_R1": {
+        "variant": "violation_R1",
+        "status": "unexpected_revert",
+        "oracles": [
+          {
+            "id": "R4:T1:A3",
+            "test_id": "R4:T1",
+            "step_index": 2,
+            "kind": "expect_revert",
+            "declared_obligation_ids": [
+              "R4"
+            ],
+            "registered": true,
+            "reached": false,
+            "evaluated": false,
+            "status": "not_reached"
+          }
+        ],
+        "tests": [
+          {
+            "id": "R4:T1",
+            "status": "unexpected_revert",
+            "steps": [
+              {
+                "index": 0,
+                "op": "read",
+                "signature": "ownerOf(uint256)",
+                "actor": "owner",
+                "args": [
+                  1
+                ],
+                "save_as": "o",
+                "value": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                "status": "completed"
+              },
+              {
+                "index": 1,
+                "op": "transact",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "531708bc46dacd16bc9a1d7de10f700352e66d19a4c2c42614933b9c6d707146",
+                "receipt_status": 0,
+                "timestamp": 2000000002,
+                "gas_used": 25396
+              }
+            ],
+            "error": "transaction at step 1 reverted before a registered oracle",
+            "target": {
+              "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+              "runtime_sha256": "fa90e547c73fb042ff0fd0c8581fb371e29fe5eaa8c175bb91204abba130528f",
+              "compiler_artifact_sha256": "df0927f64e68c2c7f15a0a468d662e585c1c181c1a0dac808cb11e1572018292",
+              "creation_bytecode_sha256": "38424395d1ccab8df099892dbab43f50066ca4d50f15d933d7a75b895683e09b",
+              "deployment_block": 1,
+              "deployment_timestamp": 2000000001,
+              "runtime_unchanged": true
+            }
+          }
+        ],
+        "errors": [],
+        "all_passed": false,
+        "oracle_failure": false,
+        "detection_eligible": false,
+        "build": {
+          "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+          "compiler_identity": {
+            "version": "0.8.24",
+            "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+            "npm_alias": "solc",
+            "compile_evm_version": "paris",
+            "execution_evm_version": "paris",
+            "soljson_sha256": "fb59b825b7d57f9de89cd9de2415b12aab1fcc7eb2573fd2bf5c9b969eacf4d9",
+            "module_files_sha256": "2b365ec274ba4e3a89115b4dad0ea2be5a271e5f19204874c2603f221800022d",
+            "registry_sha256": "a73d7d8811573e8835a9b6517d0bbbd1d5dfea84a0404b85dacbfb5adf0e9271"
+          },
+          "evm_version": "paris",
+          "execution_evm_version": "paris",
+          "input_sha256": "19b789f28fb15d8bbc1b2a248898c7849ed5d9f2de01f2b5ea9c5eacca970304",
+          "source_sha256": {
+            "@openzeppelin/contracts/token/ERC721/ERC721.sol": "d38f7ad4c0515d69f262db0bf6bae6f4ccb5d3b471616c57037d19125b80a7ef",
+            "@openzeppelin/contracts/token/ERC721/IERC721.sol": "c8d867eda0fd764890040a3644f5ccf5db92f852779879f321ab3ad8b799bf97",
+            "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "77f0f7340c2da6bb9edbc90ab6e7d3eb8e2ae18194791b827a3e8c0b11a09b43",
+            "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "f16b861aa1f623ccc5e173f1a82d8cf45b678a7fb81e05478fd17eb2ccb7b37e",
+            "@openzeppelin/contracts/utils/Address.sol": "8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602",
+            "@openzeppelin/contracts/utils/Context.sol": "b2cfee351bcafd0f8f27c72d76c054df9b571b62cfac4781ed12c86354e2a56c",
+            "@openzeppelin/contracts/utils/Strings.sol": "cb2df477077a5963ab50a52768cb74ec6f32177177a78611ddbbe2c07e2d36de",
+            "@openzeppelin/contracts/utils/introspection/ERC165.sol": "8806a632d7b656cadb8133ff8f2acae4405b3a64d8709d93b0fa6a216a8a6154",
+            "@openzeppelin/contracts/utils/introspection/IERC165.sol": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5",
+            "@openzeppelin/contracts/utils/math/Math.sol": "85a2caf3bd06579fb55236398c1321e15fd524a8fe140dff748c0f73d7a52345",
+            "@openzeppelin/contracts/utils/math/SignedMath.sol": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6",
+            "Harness.sol": "31b74e413ae4efa99d63c00e28aa748e2bf89008a1ad246772ff2931eb58fa7d"
+          },
+          "cache_key": "f3c8fee4a0158acd9b74254433185b9d41ebcf532ba8d3aa416bd7d6905b70b4",
+          "compiler_artifact_sha256": "df0927f64e68c2c7f15a0a468d662e585c1c181c1a0dac808cb11e1572018292",
+          "creation_bytecode_sha256": "38424395d1ccab8df099892dbab43f50066ca4d50f15d933d7a75b895683e09b",
+          "runtime_template_sha256": "fa90e547c73fb042ff0fd0c8581fb371e29fe5eaa8c175bb91204abba130528f"
+        },
+        "counts": {
+          "registered": 1,
+          "reached": 0,
+          "evaluated": 0,
+          "failed": 0,
+          "passed": 0,
+          "invalid": 0
+        }
+      },
+      "violation_R2": {
+        "variant": "violation_R2",
+        "status": "unexpected_revert",
+        "oracles": [
+          {
+            "id": "R4:T1:A3",
+            "test_id": "R4:T1",
+            "step_index": 2,
+            "kind": "expect_revert",
+            "declared_obligation_ids": [
+              "R4"
+            ],
+            "registered": true,
+            "reached": false,
+            "evaluated": false,
+            "status": "not_reached"
+          }
+        ],
+        "tests": [
+          {
+            "id": "R4:T1",
+            "status": "unexpected_revert",
+            "steps": [
+              {
+                "index": 0,
+                "op": "read",
+                "signature": "ownerOf(uint256)",
+                "actor": "owner",
+                "args": [
+                  1
+                ],
+                "save_as": "o",
+                "value": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                "status": "completed"
+              },
+              {
+                "index": 1,
+                "op": "transact",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "531708bc46dacd16bc9a1d7de10f700352e66d19a4c2c42614933b9c6d707146",
+                "receipt_status": 0,
+                "timestamp": 2000000002,
+                "gas_used": 25891
+              }
+            ],
+            "error": "transaction at step 1 reverted before a registered oracle",
+            "target": {
+              "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+              "runtime_sha256": "893bed5adb424a38dd5e21a6c609fae58a64c2e77b11ae36b227ef0664085971",
+              "compiler_artifact_sha256": "9a6f276ec184d2f4b5e6699f1e0a88a6d95cc563c9337f10a2ef670c43782ee1",
+              "creation_bytecode_sha256": "d8167d2c533f0334bcf090b1207dcaebed8934a88544f1804f53a9d5f73033f5",
+              "deployment_block": 1,
+              "deployment_timestamp": 2000000001,
+              "runtime_unchanged": true
+            }
+          }
+        ],
+        "errors": [],
+        "all_passed": false,
+        "oracle_failure": false,
+        "detection_eligible": false,
+        "build": {
+          "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+          "compiler_identity": {
+            "version": "0.8.24",
+            "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+            "npm_alias": "solc",
+            "compile_evm_version": "paris",
+            "execution_evm_version": "paris",
+            "soljson_sha256": "fb59b825b7d57f9de89cd9de2415b12aab1fcc7eb2573fd2bf5c9b969eacf4d9",
+            "module_files_sha256": "2b365ec274ba4e3a89115b4dad0ea2be5a271e5f19204874c2603f221800022d",
+            "registry_sha256": "a73d7d8811573e8835a9b6517d0bbbd1d5dfea84a0404b85dacbfb5adf0e9271"
+          },
+          "evm_version": "paris",
+          "execution_evm_version": "paris",
+          "input_sha256": "fa7e937ca36c40c669a2e764f134fc2943c756090ea8a9d3a28e8973dc456052",
+          "source_sha256": {
+            "@openzeppelin/contracts/token/ERC721/ERC721.sol": "26e52d65164499daa668e1468432fe2a9c90a472c2ac5c971fe860f90dcbf2fc",
+            "@openzeppelin/contracts/token/ERC721/IERC721.sol": "c8d867eda0fd764890040a3644f5ccf5db92f852779879f321ab3ad8b799bf97",
+            "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "77f0f7340c2da6bb9edbc90ab6e7d3eb8e2ae18194791b827a3e8c0b11a09b43",
+            "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "f16b861aa1f623ccc5e173f1a82d8cf45b678a7fb81e05478fd17eb2ccb7b37e",
+            "@openzeppelin/contracts/utils/Address.sol": "8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602",
+            "@openzeppelin/contracts/utils/Context.sol": "b2cfee351bcafd0f8f27c72d76c054df9b571b62cfac4781ed12c86354e2a56c",
+            "@openzeppelin/contracts/utils/Strings.sol": "cb2df477077a5963ab50a52768cb74ec6f32177177a78611ddbbe2c07e2d36de",
+            "@openzeppelin/contracts/utils/introspection/ERC165.sol": "8806a632d7b656cadb8133ff8f2acae4405b3a64d8709d93b0fa6a216a8a6154",
+            "@openzeppelin/contracts/utils/introspection/IERC165.sol": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5",
+            "@openzeppelin/contracts/utils/math/Math.sol": "85a2caf3bd06579fb55236398c1321e15fd524a8fe140dff748c0f73d7a52345",
+            "@openzeppelin/contracts/utils/math/SignedMath.sol": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6",
+            "Harness.sol": "31b74e413ae4efa99d63c00e28aa748e2bf89008a1ad246772ff2931eb58fa7d"
+          },
+          "cache_key": "d52f3905c75e1c95050c68fde3fbaf473a919ceb01ef61834c7c5ae24913d94d",
+          "compiler_artifact_sha256": "9a6f276ec184d2f4b5e6699f1e0a88a6d95cc563c9337f10a2ef670c43782ee1",
+          "creation_bytecode_sha256": "d8167d2c533f0334bcf090b1207dcaebed8934a88544f1804f53a9d5f73033f5",
+          "runtime_template_sha256": "893bed5adb424a38dd5e21a6c609fae58a64c2e77b11ae36b227ef0664085971"
+        },
+        "counts": {
+          "registered": 1,
+          "reached": 0,
+          "evaluated": 0,
+          "failed": 0,
+          "passed": 0,
+          "invalid": 0
+        }
+      },
+      "violation_R3": {
+        "variant": "violation_R3",
+        "status": "unexpected_revert",
+        "oracles": [
+          {
+            "id": "R4:T1:A3",
+            "test_id": "R4:T1",
+            "step_index": 2,
+            "kind": "expect_revert",
+            "declared_obligation_ids": [
+              "R4"
+            ],
+            "registered": true,
+            "reached": false,
+            "evaluated": false,
+            "status": "not_reached"
+          }
+        ],
+        "tests": [
+          {
+            "id": "R4:T1",
+            "status": "unexpected_revert",
+            "steps": [
+              {
+                "index": 0,
+                "op": "read",
+                "signature": "ownerOf(uint256)",
+                "actor": "owner",
+                "args": [
+                  1
+                ],
+                "save_as": "o",
+                "value": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                "status": "completed"
+              },
+              {
+                "index": 1,
+                "op": "transact",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "531708bc46dacd16bc9a1d7de10f700352e66d19a4c2c42614933b9c6d707146",
+                "receipt_status": 0,
+                "timestamp": 2000000002,
+                "gas_used": 25891
+              }
+            ],
+            "error": "transaction at step 1 reverted before a registered oracle",
+            "target": {
+              "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+              "runtime_sha256": "2ce5c95e285ab1c55e7d31707e76b7eb851f0d3e1ddc956f77817ce864ae30a1",
+              "compiler_artifact_sha256": "a413d8241df976a69aa753458e99661ece7a94ae33b4b67ad4b3dbe660ef4911",
+              "creation_bytecode_sha256": "5f493bf3e4ccd075514e9ec4d405cecea7b6a08706590112a21ed3d95712fea2",
+              "deployment_block": 1,
+              "deployment_timestamp": 2000000001,
+              "runtime_unchanged": true
+            }
+          }
+        ],
+        "errors": [],
+        "all_passed": false,
+        "oracle_failure": false,
+        "detection_eligible": false,
+        "build": {
+          "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+          "compiler_identity": {
+            "version": "0.8.24",
+            "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+            "npm_alias": "solc",
+            "compile_evm_version": "paris",
+            "execution_evm_version": "paris",
+            "soljson_sha256": "fb59b825b7d57f9de89cd9de2415b12aab1fcc7eb2573fd2bf5c9b969eacf4d9",
+            "module_files_sha256": "2b365ec274ba4e3a89115b4dad0ea2be5a271e5f19204874c2603f221800022d",
+            "registry_sha256": "a73d7d8811573e8835a9b6517d0bbbd1d5dfea84a0404b85dacbfb5adf0e9271"
+          },
+          "evm_version": "paris",
+          "execution_evm_version": "paris",
+          "input_sha256": "75436532880a5d2e403d11e7f6a02ab436cb6ecfc305afb5044ff560ac0807cf",
+          "source_sha256": {
+            "@openzeppelin/contracts/token/ERC721/ERC721.sol": "4ebb9d39322fcda84d4b4a25b11ee4a2d9b4a8db77c8225990633e17efc3c34d",
+            "@openzeppelin/contracts/token/ERC721/IERC721.sol": "c8d867eda0fd764890040a3644f5ccf5db92f852779879f321ab3ad8b799bf97",
+            "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "77f0f7340c2da6bb9edbc90ab6e7d3eb8e2ae18194791b827a3e8c0b11a09b43",
+            "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "f16b861aa1f623ccc5e173f1a82d8cf45b678a7fb81e05478fd17eb2ccb7b37e",
+            "@openzeppelin/contracts/utils/Address.sol": "8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602",
+            "@openzeppelin/contracts/utils/Context.sol": "b2cfee351bcafd0f8f27c72d76c054df9b571b62cfac4781ed12c86354e2a56c",
+            "@openzeppelin/contracts/utils/Strings.sol": "cb2df477077a5963ab50a52768cb74ec6f32177177a78611ddbbe2c07e2d36de",
+            "@openzeppelin/contracts/utils/introspection/ERC165.sol": "8806a632d7b656cadb8133ff8f2acae4405b3a64d8709d93b0fa6a216a8a6154",
+            "@openzeppelin/contracts/utils/introspection/IERC165.sol": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5",
+            "@openzeppelin/contracts/utils/math/Math.sol": "85a2caf3bd06579fb55236398c1321e15fd524a8fe140dff748c0f73d7a52345",
+            "@openzeppelin/contracts/utils/math/SignedMath.sol": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6",
+            "Harness.sol": "31b74e413ae4efa99d63c00e28aa748e2bf89008a1ad246772ff2931eb58fa7d"
+          },
+          "cache_key": "6c1618c8268aa423483c20435a7b06afda01efa3ee8e89ad7fa7fa32eb15f31d",
+          "compiler_artifact_sha256": "a413d8241df976a69aa753458e99661ece7a94ae33b4b67ad4b3dbe660ef4911",
+          "creation_bytecode_sha256": "5f493bf3e4ccd075514e9ec4d405cecea7b6a08706590112a21ed3d95712fea2",
+          "runtime_template_sha256": "2ce5c95e285ab1c55e7d31707e76b7eb851f0d3e1ddc956f77817ce864ae30a1"
+        },
+        "counts": {
+          "registered": 1,
+          "reached": 0,
+          "evaluated": 0,
+          "failed": 0,
+          "passed": 0,
+          "invalid": 0
+        }
+      },
+      "violation_R4": {
+        "variant": "violation_R4",
+        "status": "unexpected_revert",
+        "oracles": [
+          {
+            "id": "R4:T1:A3",
+            "test_id": "R4:T1",
+            "step_index": 2,
+            "kind": "expect_revert",
+            "declared_obligation_ids": [
+              "R4"
+            ],
+            "registered": true,
+            "reached": true,
+            "evaluated": false,
+            "status": "invalid",
+            "expected_reason_kind": "string",
+            "observed_reason_kind": "string",
+            "probe_computation": {
+              "is_error": true,
+              "reverted": true,
+              "error_class": "Revert",
+              "return_data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000184552433732313a20696e76616c696420746f6b656e2049440000000000000000"
+            },
+            "expected_reason": "ERC721: transfer to the zero address",
+            "observed_reason": "ERC721: invalid token ID",
+            "detail": "execution reverted: ERC721: invalid token ID",
+            "invalid_reason": "unmatched_revert_reason"
+          }
+        ],
+        "tests": [
+          {
+            "id": "R4:T1",
+            "status": "unexpected_revert",
+            "steps": [
+              {
+                "index": 0,
+                "op": "read",
+                "signature": "ownerOf(uint256)",
+                "actor": "owner",
+                "args": [
+                  1
+                ],
+                "save_as": "o",
+                "value": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                "status": "completed"
+              },
+              {
+                "index": 1,
+                "op": "transact",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "531708bc46dacd16bc9a1d7de10f700352e66d19a4c2c42614933b9c6d707146",
+                "receipt_status": 1,
+                "timestamp": 2000000002,
+                "gas_used": 51192,
+                "status": "completed"
+              },
+              {
+                "index": 2,
+                "op": "expect_revert",
+                "signature": "transferFrom(address,address,uint256)",
+                "actor": "owner",
+                "args": [
+                  "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+                  "0x0000000000000000000000000000000000000000",
+                  1
+                ],
+                "transaction_hash": "e56213a811f4338484eb412c7ee2bf52f222e5ca486760b71c21682ee8f4e0e4",
+                "receipt_status": 0,
+                "timestamp": 2000000003,
+                "expected_reason": "ERC721: transfer to the zero address",
+                "observed_reason": "ERC721: invalid token ID",
+                "expected_reason_kind": "string",
+                "observed_reason_kind": "string",
+                "probe_computation": {
+                  "is_error": true,
+                  "reverted": true,
+                  "error_class": "Revert",
+                  "return_data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000184552433732313a20696e76616c696420746f6b656e2049440000000000000000"
+                }
+              }
+            ],
+            "error": "revert from a different or unresolved condition",
+            "target": {
+              "address": "0xF2E246BB76DF876Cef8b38ae84130F4F55De395b",
+              "runtime_sha256": "4aeeac545c83d9a9f1cf58bf42344fccaa69adc006152a553f5cdfa10eecac8a",
+              "compiler_artifact_sha256": "89ab0d9caae74e154aac716e5f7fff8e4f9523eb19a7ee59586f228302923156",
+              "creation_bytecode_sha256": "51041f9bb73288553ac8e86f0a59d2d36bb64659223b6f74bb0060afac2b7d9a",
+              "deployment_block": 1,
+              "deployment_timestamp": 2000000001,
+              "runtime_unchanged": true
+            }
+          }
+        ],
+        "errors": [],
+        "all_passed": false,
+        "oracle_failure": false,
+        "detection_eligible": false,
+        "build": {
+          "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+          "compiler_identity": {
+            "version": "0.8.24",
+            "compiler_version": "0.8.24+commit.e11b9ed9.Emscripten.clang",
+            "npm_alias": "solc",
+            "compile_evm_version": "paris",
+            "execution_evm_version": "paris",
+            "soljson_sha256": "fb59b825b7d57f9de89cd9de2415b12aab1fcc7eb2573fd2bf5c9b969eacf4d9",
+            "module_files_sha256": "2b365ec274ba4e3a89115b4dad0ea2be5a271e5f19204874c2603f221800022d",
+            "registry_sha256": "a73d7d8811573e8835a9b6517d0bbbd1d5dfea84a0404b85dacbfb5adf0e9271"
+          },
+          "evm_version": "paris",
+          "execution_evm_version": "paris",
+          "input_sha256": "935b91a1aa5486f0ced1d71c56c2bcc8c800c9a11f7c3ae1c104651ef20bc7bc",
+          "source_sha256": {
+            "@openzeppelin/contracts/token/ERC721/ERC721.sol": "f37ee94d08a9922a0a72463c814a52acb20f868256db56f3d28cc2347c85176c",
+            "@openzeppelin/contracts/token/ERC721/IERC721.sol": "c8d867eda0fd764890040a3644f5ccf5db92f852779879f321ab3ad8b799bf97",
+            "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "77f0f7340c2da6bb9edbc90ab6e7d3eb8e2ae18194791b827a3e8c0b11a09b43",
+            "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "f16b861aa1f623ccc5e173f1a82d8cf45b678a7fb81e05478fd17eb2ccb7b37e",
+            "@openzeppelin/contracts/utils/Address.sol": "8b85a2463eda119c2f42c34fa3d942b61aee65df381f48ed436fe8edb3a7d602",
+            "@openzeppelin/contracts/utils/Context.sol": "b2cfee351bcafd0f8f27c72d76c054df9b571b62cfac4781ed12c86354e2a56c",
+            "@openzeppelin/contracts/utils/Strings.sol": "cb2df477077a5963ab50a52768cb74ec6f32177177a78611ddbbe2c07e2d36de",
+            "@openzeppelin/contracts/utils/introspection/ERC165.sol": "8806a632d7b656cadb8133ff8f2acae4405b3a64d8709d93b0fa6a216a8a6154",
+            "@openzeppelin/contracts/utils/introspection/IERC165.sol": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5",
+            "@openzeppelin/contracts/utils/math/Math.sol": "85a2caf3bd06579fb55236398c1321e15fd524a8fe140dff748c0f73d7a52345",
+            "@openzeppelin/contracts/utils/math/SignedMath.sol": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6",
+            "Harness.sol": "31b74e413ae4efa99d63c00e28aa748e2bf89008a1ad246772ff2931eb58fa7d"
+          },
+          "cache_key": "f613ab32c60c2370e34602d0a80d1e5dc179d528d808a2e7faf43d84f0bae311",
+          "compiler_artifact_sha256": "89ab0d9caae74e154aac716e5f7fff8e4f9523eb19a7ee59586f228302923156",
+          "creation_bytecode_sha256": "51041f9bb73288553ac8e86f0a59d2d36bb64659223b6f74bb0060afac2b7d9a",
+          "runtime_template_sha256": "4aeeac545c83d9a9f1cf58bf42344fccaa69adc006152a553f5cdfa10eecac8a"
+        },
+        "counts": {
+          "registered": 1,
+          "reached": 1,
+          "evaluated": 0,
+          "failed": 0,
+          "passed": 0,
+          "invalid": 1
+        }
+      }
+    },
+    "obligations": [
+      {
+        "obligation_id": "R1",
+        "eligible": true,
+        "satisfying_accepted": false,
+        "challenges": [
+          {
+            "variant": "violation_R1",
+            "detected": false
+          }
+        ],
+        "behavioral_discrimination": 0.0
+      },
+      {
+        "obligation_id": "R2",
+        "eligible": true,
+        "satisfying_accepted": false,
+        "challenges": [
+          {
+            "variant": "violation_R2",
+            "detected": false
+          }
+        ],
+        "behavioral_discrimination": 0.0
+      },
+      {
+        "obligation_id": "R3",
+        "eligible": true,
+        "satisfying_accepted": false,
+        "challenges": [
+          {
+            "variant": "violation_R3",
+            "detected": false
+          }
+        ],
+        "behavioral_discrimination": 0.0
+      },
+      {
+        "obligation_id": "R4",
+        "eligible": true,
+        "satisfying_accepted": false,
+        "challenges": [
+          {
+            "variant": "violation_R4",
+            "detected": false
+          }
+        ],
+        "behavioral_discrimination": 0.0
+      }
+    ],
+    "behavioral_discrimination": 0.0,
+    "plan_sha256": "8dfa1bc0c1945728fa2ab3bfa32f4efe65362c389121c6d3265e39d30f926d76"
+  },
+  "scope": "hidden",
+  "diagnostic_variant": "correct",
+  "finished_utc": "2026-12-08T18:09:30.752176+00:00"
+}

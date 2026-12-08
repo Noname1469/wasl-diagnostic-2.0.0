@@ -1,0 +1,9 @@
+{
+  "original_archive_sha256": "a132a183ae89477f21ac0f20637cd4cd51cea3555c206feb54a0dde1d9066617",
+  "published_zip_sha256": "a01e6073586ab9a423092d3f2c66a93bd3f7409a4601f1fcd82639d2302b8f1c",
+  "original_entries_retained": 7764,
+  "redacted_entries": 19,
+  "new_model_calls": 0,
+  "reported_replay": "4 tests; 22 variant comparisons; 12 primary; exact agreement",
+  "portable_launcher": "Syntax checked, not executed; distinct from recorded server launcher"
+}

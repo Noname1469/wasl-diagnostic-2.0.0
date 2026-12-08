@@ -1,0 +1,2 @@
+claim,evidence,status,level,limitation
+Fresh execution reproduced selected original observations,comparison_independent.csv; execution_times.csv,SUPPORTED,E2,Same engine; purposive two-case sample

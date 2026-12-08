@@ -1,0 +1,9 @@
+# Fresh EVM replay verification
+
+PASS within the declared two-case scope. Independently checked the downloaded ZIP against its SHA-256 sidecar, ZIP CRC and every file in RESULTS_SHA256.json. Compared fresh decoded plans and complete evaluation objects directly with the original local evidence, rather than trusting the MATCH log. All 4 tests and 22 variant comparisons match, including 12 primary comparisons. Oracle values, EVM timestamps, step records, compiled artifacts and bytecode are included in this equality check. Fresh wall-clock timestamps differ from and follow the original executions.
+
+ERC-4626: the original test rejects violation_R2; the revised caller-equality test accepts it. Both accept the positive variants. ERC-721: the original test rejects violation_R4 while accepting the positive variants; the revised test produces unexpected_revert on both positive variants.
+
+The original engine files and packaged runtime dependencies match their manifests. The dependency inventory also lists regenerable __pycache__ files that the packager intentionally omits; those entries cannot be verified from this ZIP and do not represent missing Python source or native libraries. No model invocation is part of the inspected replay launcher. This is fresh execution with the same evaluator/py-evm implementation, not cross-engine validation, independent semantic adjudication or a replay of all 121 regressions. Source preservation is supported by launcher hash checks and copied sources; the auditor did not inspect the remote filesystem after execution. Earlier PREPARED/NOT_EXECUTED files in the result archive are historical input snapshots; fresh execution evidence is under results/ and fresh/replay_runs/.
+
+No manuscript or public repository was changed in this audit. Raw server logs contain local paths; anonymization is required before anonymous publication.

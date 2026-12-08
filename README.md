@@ -51,3 +51,9 @@ Extract the trace ZIP, then run:
 ```
 python regression_analysis/analyze_regressions.py --traces regression_traces --out reproduced_regressions
 ```
+
+## Fresh EVM replay — 2026-12-08
+
+Four fixed tests from two purposively selected trajectories were executed afresh with the same archived evaluator. All 22 variant outcomes (12 primary) exactly matched the original evaluation records, including oracle values, steps, EVM timestamps and bytecode identities. No model inference was performed. This does not constitute cross-engine validation or a replay of all 121 regressions.
+
+The article includes the method, results and Appendix F (Table F3). `replay_package.zip` retains the full selected replay archive, contract sources, compiler and CPU dependencies, fresh outputs, logs and expected outcomes, with identifying paths redacted. See its `PUBLICATION_README.txt`, `PUBLICATION_MANIFEST.csv` and `PUBLISHED_SHA256.json`. The separate `replay_verification/` folder contains the independent comparison and audit. The convenience portable launcher is syntax checked but was not used for the recorded execution. Python 3.12 and Linux x86_64 are external prerequisites.

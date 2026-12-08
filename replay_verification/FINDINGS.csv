@@ -1,0 +1,2 @@
+id,severity,status,finding,evidence
+REPLAY-001,NOTE,CLOSED,Actual fresh execution required,All four results independently match original records; later execution timestamps
