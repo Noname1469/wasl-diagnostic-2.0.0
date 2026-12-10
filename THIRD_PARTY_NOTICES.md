@@ -7,3 +7,5 @@ The default repository licence is MIT for original project code and authored mat
 Cited publications, models and upstream contract projects retain their respective rights. No article full texts or model weights are distributed. The regression trace archive includes selected upstream-derived contract fixtures and preserved source/provenance records. Their embedded SPDX and copyright notices remain applicable; these third-party portions are not relicensed under the repository MIT licence.
 
 The replay package redistributes the recorded Node/npm runtime and selected installed CPU Python dependencies for reproduction. Their bundled copyright, licence, dist-info and upstream test-fixture files are retained; they are not relicensed under the repository MIT licence.
+
+Expert-review materials preserve source comments and upstream licence notices. These source materials are not relicensed under MIT. The separately named local-mathphys-num.bst is a documented local derivative; the original sn-mathphys-num.bst and sn-jnl.cls remain unchanged.

@@ -1,0 +1,67 @@
+{
+  "requirements": 68,
+  "contract_tasks": 21,
+  "ancestry_clusters": 18,
+  "paired_ratings": 204,
+  "individual_ratings": 408,
+  "agreement_count": 204,
+  "disagreements": 0,
+  "material_documents_hash_verified": 106,
+  "same_materials_in_both_workbooks": true,
+  "incomplete_source_bundles": 0,
+  "expert_counts": {
+    "A": {
+      "labels": {
+        "Нарушает": 68,
+        "Соответствует": 136
+      },
+      "sufficiency": {
+        "Достаточно": 68
+      },
+      "confidence": {
+        "Высокая": 67,
+        "Средняя": 1
+      },
+      "missing_labels": 0,
+      "missing_reasons": 0
+    },
+    "B": {
+      "labels": {
+        "Нарушает": 68,
+        "Соответствует": 136
+      },
+      "sufficiency": {
+        "Достаточно": 68
+      },
+      "confidence": {
+        "Высокая": 66,
+        "Средняя": 2
+      },
+      "missing_labels": 0,
+      "missing_reasons": 0
+    }
+  },
+  "author_agreement": {
+    "A": 204,
+    "B": 204
+  },
+  "source_workbook_sha256": {
+    "A": "a67388ea7c5e53af8fe31d580d89636ef5a75f51641b93598f531a608c84279f",
+    "B": "7a5679075e199b3bb64f06f8b3d514474c2a3d5e9e728a1981ab7ca4fdd7cb7a"
+  },
+  "observed_agreement": 1.0,
+  "expected_agreement": 0.5555555555555556,
+  "cohen_kappa": 1.0,
+  "inference": "Descriptive only; requirements share 21 contracts and 18 ancestry clusters. Independence and absence of access to other ratings or author key confirmed by the author on 2026-12-10; no direct observation of annotation sessions.",
+  "material_documents_checked": 544,
+  "whitespace_insensitive_source_mapping_count": 204,
+  "mapping_caveat": "All 204 source identities verified by original reconstructed bundle SHA-256, with every submitted chunk equal to its original slice or the slice stripped at its boundaries. Submitted concatenations are not byte-identical to originals.",
+  "source_integrity": {
+    "original_code_bundle_hashes_reconstructed": 204,
+    "original_context_hashes_reconstructed": 68,
+    "all_submitted_chunks_match_original_slice_or_its_strip": true,
+    "code_chunks_with_boundary_whitespace_trimmed": 679,
+    "context_chunks_with_boundary_whitespace_trimmed": 55
+  },
+  "expert_background_author_report": "Both experts participated in DeFi smart-contract development and token issuance, and audited contract code for vulnerabilities including reentrancy and arithmetic overflow. Years of experience were not supplied."
+}

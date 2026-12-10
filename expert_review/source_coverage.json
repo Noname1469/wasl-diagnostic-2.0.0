@@ -1,0 +1,1634 @@
+[
+  {
+    "case": "oz_access_control",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_access_control",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc1155",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 9,
+    "files_in_experiment": 9,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc20",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 5,
+    "files_in_experiment": 5,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc4626",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 11,
+    "files_in_experiment": 11,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_erc721",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_ownable",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_pausable",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 3,
+    "files_in_experiment": 3,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_payment_splitter",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_timelock",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 12,
+    "files_in_experiment": 12,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "oz_vesting_wallet",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 7,
+    "files_in_experiment": 7,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_bec_batch",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_erc20_ledger",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_initialized_counter",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_locked_registrar",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_locked_registrar",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_locked_registrar",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_locked_registrar",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_locked_registrar",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_locked_registrar",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R4",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R4",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_multi_owner",
+    "requirement": "R4",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_owner_transfer",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_owner_transfer",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_owner_transfer",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_owner_transfer",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_owner_transfer",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_owner_transfer",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_reward_claim",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_time_lock",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_balance",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_token_sale",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R1",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R1",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R1",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R2",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R2",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R2",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R3",
+    "blinded_variant": "A",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R3",
+    "blinded_variant": "B",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  },
+  {
+    "case": "sb_wallet_refund",
+    "requirement": "R3",
+    "blinded_variant": "C",
+    "files_present": 1,
+    "files_in_experiment": 1,
+    "omitted_files": []
+  }
+]

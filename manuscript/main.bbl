@@ -65,8 +65,7 @@
 \bctitle{Self-refine: Iterative refinement with self-feedback}.
 In: \bbtitle{Advances in Neural Information Processing Systems 36},
 pp. \bfpage{46534}--\blpage{46594}.
-\bpublisher{Neural Information Processing Systems Foundation, Inc. (NeurIPS)},
-  \blocation{???}
+\bpublisher{Neural Information Processing Systems Foundation, Inc. (NeurIPS)}
 (\byear{2023}).
 \doiurl{10.52202/075280-2019}
 \end{bchapter}
@@ -98,8 +97,7 @@ Preprint; year refers to the first arXiv deposit
 \bctitle{Reflexion: language agents with verbal reinforcement learning}.
 In: \bbtitle{Advances in Neural Information Processing Systems 36},
 pp. \bfpage{8634}--\blpage{8652}.
-\bpublisher{Neural Information Processing Systems Foundation, Inc. (NeurIPS)},
-  \blocation{???}
+\bpublisher{Neural Information Processing Systems Foundation, Inc. (NeurIPS)}
 (\byear{2023}).
 \doiurl{10.52202/075280-0377}
 \end{bchapter}
@@ -153,7 +151,7 @@ Preprint; year refers to the first arXiv deposit
 In: \bbtitle{Proceedings of the 62nd Annual Meeting of the Association for
   Computational Linguistics (Volume 1: Long Papers)},
 pp. \bfpage{15474}--\blpage{15492}.
-\bpublisher{Association for Computational Linguistics}, \blocation{???}
+\bpublisher{Association for Computational Linguistics}
 (\byear{2024}).
 \doiurl{10.18653/v1/2024.acl-long.826}
 \end{bchapter}
@@ -177,7 +175,7 @@ pp. \bfpage{15474}--\blpage{15492}.
 In: \bbtitle{Proceedings of the 63rd Annual Meeting of the Association for
   Computational Linguistics (Volume 1: Long Papers)},
 pp. \bfpage{18003}--\blpage{18023}.
-\bpublisher{Association for Computational Linguistics}, \blocation{???}
+\bpublisher{Association for Computational Linguistics}
 (\byear{2025}).
 \doiurl{10.18653/v1/2025.acl-long.881}
 \end{bchapter}
@@ -213,7 +211,7 @@ pp. \bfpage{18003}--\blpage{18023}.
 In: \bbtitle{Companion Proceedings of the 32nd ACM International Conference on
   the Foundations of Software Engineering},
 pp. \bfpage{572}--\blpage{576}.
-\bpublisher{ACM}, \blocation{???}
+\bpublisher{ACM}
 (\byear{2024}).
 \doiurl{10.1145/3663529.3663801}
 \end{bchapter}
@@ -267,7 +265,7 @@ Preprint; year refers to the first arXiv deposit
 In: \bbtitle{2025 IEEE International Conference on Blockchain and
   Cryptocurrency (ICBC)},
 pp. \bfpage{1}--\blpage{5}.
-\bpublisher{IEEE}, \blocation{???}
+\bpublisher{IEEE}
 (\byear{2025}).
 \doiurl{10.1109/icbc64466.2025.11114643}
 \end{bchapter}
@@ -298,7 +296,7 @@ pp. \bfpage{1}--\blpage{5}.
 In: \bbtitle{Proceedings of the 41st IEEE/ACM International Conference on
   Automated Software Engineering},
 pp. \bfpage{1144}--\blpage{1156}.
-\bpublisher{ACM}, \blocation{???}
+\bpublisher{ACM}
 (\byear{2026}).
 \doiurl{10.1145/3832783.3834421}
 \end{bchapter}
@@ -365,7 +363,7 @@ Preprint; year refers to the first arXiv deposit
 In: \bbtitle{Proceedings of the 2025 Conference on Empirical Methods in Natural
   Language Processing},
 pp. \bfpage{4388}--\blpage{4411}.
-\bpublisher{Association for Computational Linguistics}, \blocation{???}
+\bpublisher{Association for Computational Linguistics}
 (\byear{2025}).
 \doiurl{10.18653/v1/2025.emnlp-main.218}
 \end{bchapter}
@@ -420,7 +418,7 @@ Preprint; year refers to the first arXiv deposit
 In: \bbtitle{Proceedings of the ACM/IEEE 44th International Conference on
   Software Engineering: Companion Proceedings},
 pp. \bfpage{202}--\blpage{206}.
-\bpublisher{ACM}, \blocation{???}
+\bpublisher{ACM}
 (\byear{2022}).
 \doiurl{10.1145/3510454.3516869}
 \end{bchapter}

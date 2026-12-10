@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-10",
+  "pages": 31,
+  "pdf_sha256": "e2b697ddf7cef6b1a3e6f43a580690b9de8749dccf277e096bf29e1a0230baa2",
+  "data_availability_url": "https://anonymous.4open.science/r/test-generation-repair-BD4E/",
+  "url_present_in_tex_and_pdf": true,
+  "expert_tables": [
+    "expert_review/Expert_A_68_Requirements.csv",
+    "expert_review/Expert_B_68_Requirements.csv"
+  ],
+  "original_workbooks_published": false,
+  "reviewer_identities_published": false
+}

@@ -1,0 +1,410 @@
+[
+  {
+    "key": "oz_access_control_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_access_control_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_access_control_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc1155_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc1155_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc1155_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 1,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc1155_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc20_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc20_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc20_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc20_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc4626_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc4626_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc4626_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 1,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc721_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc721_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc721_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_erc721_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_ownable_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_ownable_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_ownable_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_pausable_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_pausable_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_pausable_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_payment_splitter_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_payment_splitter_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 1,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_payment_splitter_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_timelock_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 5,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_timelock_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_timelock_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_timelock_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 4,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_vesting_wallet_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_vesting_wallet_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_vesting_wallet_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 1,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "oz_vesting_wallet_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_bec_batch_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_bec_batch_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 1,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_bec_batch_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 3,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_bec_batch_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_erc20_ledger_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 1,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_erc20_ledger_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 2,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_erc20_ledger_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_initialized_counter_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_initialized_counter_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_initialized_counter_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_locked_registrar_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_locked_registrar_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_multi_owner_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_multi_owner_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_multi_owner_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_multi_owner_R4",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_owner_transfer_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_owner_transfer_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_reward_claim_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_reward_claim_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_reward_claim_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_time_lock_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_time_lock_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_time_lock_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_token_balance_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_token_balance_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_token_balance_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_token_sale_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_token_sale_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_token_sale_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_wallet_refund_R1",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_wallet_refund_R2",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  },
+  {
+    "key": "sb_wallet_refund_R3",
+    "original_hash_reconstructed": true,
+    "trimmed_chunks": 0,
+    "other_mismatching_chunks": []
+  }
+]

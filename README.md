@@ -4,7 +4,7 @@ Recorded analysis data and manuscript for an exploratory comparison of bounded J
 
 ## Scope
 
-This is an **analysis-reproduction package**, not a self-contained model/EVM rerun. It contains 6,120 natural-generation rows, 3,024 recovery pairs, and 549 representation-transfer rows. Transfer has no execution endpoint. Independent human semantic adjudication is incomplete. Success refers to authored executable contrasts, not full semantic correctness.
+This is an **analysis-reproduction package**, not a self-contained model/EVM rerun. It contains 6,120 natural-generation rows, 3,024 recovery pairs, and 549 representation-transfer rows. Transfer has no execution endpoint. Post-hoc expert review covers all 204 requirement--variant pairs; generated tests and critic judgments were not independently adjudicated. Success refers to authored executable contrasts, not full semantic correctness.
 
 ## Reproduce the analysis
 
@@ -57,3 +57,22 @@ python regression_analysis/analyze_regressions.py --traces regression_traces --o
 Four fixed tests from two purposively selected trajectories were executed afresh with the same archived evaluator. All 22 variant outcomes (12 primary) exactly matched the original evaluation records, including oracle values, steps, EVM timestamps and bytecode identities. No model inference was performed. This does not constitute cross-engine validation or a replay of all 121 regressions.
 
 The article includes the method, results and Appendix F (Table F3). `replay_package.zip` retains the full selected replay archive, contract sources, compiler and CPU dependencies, fresh outputs, logs and expected outcomes, with identifying paths redacted. See its `PUBLICATION_README.txt`, `PUBLICATION_MANIFEST.csv` and `PUBLISHED_SHA256.json`. The separate `replay_verification/` folder contains the independent comparison and audit. The convenience portable launcher is syntax checked but was not used for the recorded execution. Python 3.12 and Linux x86_64 are external prerequisites.
+
+## Expert review - 2026-12-10
+
+Two experts reviewed all 68 requirements and their three variants (204 judgments each). They agreed on every paired decision: 136 satisfies and 68 violates per expert, with Cohen kappa = 1.00. Source-decoded judgments also matched the author key in all 204 positions for each expert. No requirements were excluded. Independence, lack of access to the other expert's decisions and author key, and relevant DeFi/token-development and security-audit experience were confirmed by the authors. These statements do not constitute direct observation of the annotation sessions.
+
+The 31-page article adds the method in Section 3.3, results in Section 4.1, and Appendix G with the agreement matrix. This retrospective review supports requirement-specific contrasts under the supplied contexts; it does not establish whole-program equivalence, critic accuracy, or correctness of generated tests.
+
+- [Current article PDF](https://anonymous.4open.science/r/test-generation-repair-BD4E/manuscript/main.pdf)
+- [Expert A: 68-requirement table](https://anonymous.4open.science/r/test-generation-repair-BD4E/expert_review/Expert_A_68_Requirements.csv)
+- [Expert B: 68-requirement table](https://anonymous.4open.science/r/test-generation-repair-BD4E/expert_review/Expert_B_68_Requirements.csv)
+- [De-identified expert-review package](https://anonymous.4open.science/r/test-generation-repair-BD4E/expert_review_package.zip)
+
+The package retains all decisions, rationales, confidence ratings, source mappings, original-hash reconstruction checks and the returned text chunks. Names and identity/signature fields from the original workbooks are excluded. Boundary whitespace trimming in spreadsheet cells is documented, not treated as byte identity with the original sources. All 204 source-bundle hashes and 68 context hashes were reconstructed successfully. Verify the exported evidence without additional packages:
+
+```sh
+python expert_review/verify_export.py
+```
+
+The original Springer class and bibliography style are retained. The separately named local style derivative omits unavailable publisher locations instead of displaying placeholder question marks; bibliographic facts and DOI links are unchanged.

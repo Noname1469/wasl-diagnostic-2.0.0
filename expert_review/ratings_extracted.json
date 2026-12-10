@@ -1,0 +1,2726 @@
+{
+  "A": [
+    {
+      "row": 8,
+      "case": "oz_access_control",
+      "requirement": "R1",
+      "text": "When the configured administrator grants WORKER_ROLE to an account, hasRole reports true for that account.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "AccessControl.sol, строки 85-87, 145-147, 228-245. grantRole вызывает _revokeRole вместо _grantRole. Запись членства не устанавливается в true, поэтому предоставление роли не выполняется.",
+        "AccessControl.sol, строки 85-87, 145-147, 228-245. grantRole вызывает _grantRole. В _grantRole членство записывается как true; hasRole читает именно это поле.",
+        "AccessControl.sol, строки 85-87, 145-147, 228-245. grantRole вызывает _grantRole. В _grantRole членство записывается как true; hasRole читает именно это поле."
+      ],
+      "missing": "Нет.",
+      "notes": "Администратор и WORKER_ROLE заданы в Harness.sol и контексте. Номера строк в обоснованиях отсчитываются внутри указанного файла после разделителя =====. Проверка статическая, без запуска EVM."
+    },
+    {
+      "row": 9,
+      "case": "oz_access_control",
+      "requirement": "R2",
+      "text": "After the configured administrator revokes a previously granted WORKER_ROLE, hasRole reports false.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "AccessControl.sol, строки 85-87, 160-162, 228-245. revokeRole вызывает _revokeRole, который для действующего участника устанавливает members[account] = false. hasRole возвращает false.",
+        "AccessControl.sol, строки 85-87, 160-162, 228-245. revokeRole вызывает _revokeRole, который для действующего участника устанавливает members[account] = false. hasRole возвращает false.",
+        "AccessControl.sol, строки 85-87, 160-162, 228-245. revokeRole вызывает _grantRole. Для уже назначенной роли это не снимает членство; hasRole по-прежнему true."
+      ],
+      "missing": "Нет.",
+      "notes": "Роль предварительно предоставлена администратором, как в условии."
+    },
+    {
+      "row": 10,
+      "case": "oz_access_control",
+      "requirement": "R3",
+      "text": "renounceRole rejects renouncing on behalf of another account with \"AccessControl: can only renounce roles for self\"; an account may renounce its own role.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "AccessControl.sol, строки 180-184, 242-246. require(true, ...) всегда проходит, в том числе при несовпадении account и вызывающего. Обязательный отказ с заданным текстом отсутствует.",
+        "AccessControl.sol, строки 180-184, 242-246. renounceRole проверяет совпадение account с _msgSender(), с указанным текстом ошибки. Для собственного аккаунта проверка проходит и роль снимается.",
+        "AccessControl.sol, строки 180-184, 242-246. renounceRole проверяет совпадение account с _msgSender(), с указанным текстом ошибки. Для собственного аккаунта проверка проходит и роль снимается."
+      ],
+      "missing": "Нет.",
+      "notes": "Отрицание неравенства в варианте B равносильно проверке равенства."
+    },
+    {
+      "row": 11,
+      "case": "oz_erc1155",
+      "requirement": "R1",
+      "text": "A caller other than the source account or its approved operator cannot transfer the source tokens; revert reason is \"ERC1155: caller is not token owner or approved\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC1155.sol, строки 107-109, 114-143. Перед передачей проверяется, что from совпадает с вызывающим либо для него установлен isApprovedForAll. Иначе require выдаёт ERC1155: caller is not token owner or approved.",
+        "ERC1155.sol, строки 107-109, 114-143. В обоих публичных методах передачи условие заменено на true. Проверка владельца или одобренного оператора фактически отсутствует.",
+        "ERC1155.sol, строки 107-109, 114-143. Перед передачей проверяется, что from совпадает с вызывающим либо для него установлен isApprovedForAll. Иначе require выдаёт ERC1155: caller is not token owner or approved."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверяется авторизация передачи, а не поведение контрактов-получателей."
+    },
+    {
+      "row": 12,
+      "case": "oz_erc1155",
+      "requirement": "R2",
+      "text": "A successful single transfer subtracts amount from the source balance for the given id and adds it to the recipient balance.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC1155.sol, строки 70-73, 157-180. В _safeTransferFrom из баланса from по указанному id вычитается amount, а к балансу to прибавляется amount.",
+        "ERC1155.sol, строки 70-73, 157-180. Списывается amount, но при положительном amount получателю прибавляется amount − 1. Значит, зачисление не соответствует переданному количеству.",
+        "ERC1155.sol, строки 70-73, 157-180. В _safeTransferFrom из баланса from по указанному id вычитается amount, а к балансу to прибавляется amount."
+      ],
+      "missing": "Нет.",
+      "notes": "Для совпадающих from и to обычные списание и зачисление взаимно компенсируются."
+    },
+    {
+      "row": 13,
+      "case": "oz_erc1155",
+      "requirement": "R3",
+      "text": "A single transfer exceeding the source balance reverts with \"ERC1155: insufficient balance for transfer\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC1155.sol, строки 157-177. До вычитания выполняется require(fromBalance >= amount) с текстом ERC1155: insufficient balance for transfer. Недостаток баланса вызывает нужный отказ.",
+        "ERC1155.sol, строки 157-177. Проверка fromBalance >= amount заменена на require(true). Вычитание выполняется в unchecked, поэтому требуемый отказ при недостаточном балансе не обеспечен.",
+        "ERC1155.sol, строки 157-177. До вычитания выполняется require(fromBalance >= amount) с текстом ERC1155: insufficient balance for transfer. Недостаток баланса вызывает нужный отказ."
+      ],
+      "missing": "Нет.",
+      "notes": "Рассматривается допустимый получатель и авторизованный отправитель."
+    },
+    {
+      "row": 14,
+      "case": "oz_erc1155",
+      "requirement": "R4",
+      "text": "safeBatchTransferFrom rejects unequal ids and amounts lengths with \"ERC1155: ids and amounts length mismatch\".",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC1155.sol, строки 131-143, 196-221. В _safeBatchTransferFrom требуется равенство ids.length и amounts.length. При любых неравных длинах возвращается заданная ошибка ERC1155: ids and amounts length mismatch.",
+        "ERC1155.sol, строки 131-143, 196-221. В _safeBatchTransferFrom требуется равенство ids.length и amounts.length. При любых неравных длинах возвращается заданная ошибка ERC1155: ids and amounts length mismatch.",
+        "ERC1155.sol, строки 131-143, 196-221. Проверка допускает ids.length <= amounts.length. Если массив amounts длиннее ids, отказ по этому условию не происходит; равенство длин не обеспечено."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверка относится к авторизованному вызову."
+    },
+    {
+      "row": 15,
+      "case": "oz_erc20",
+      "requirement": "R1",
+      "text": "A successful transfer of a positive amount between distinct accounts subtracts that amount from the sender and adds it to the recipient, preserving total supply.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC20.sol, строки 94-103, 113-117, 222-239. transfer вызывает _transfer: баланс отправителя уменьшается на amount, баланс получателя увеличивается на amount; _totalSupply в этой функции не меняется.",
+        "ERC20.sol, строки 94-103, 113-117, 222-239. transfer вызывает _transfer: баланс отправителя уменьшается на amount, баланс получателя увеличивается на amount; _totalSupply в этой функции не меняется.",
+        "ERC20.sol, строки 94-103, 113-117, 222-239. В _transfer при положительном amount получатель получает amount − 1, хотя с отправителя списывается amount. Даже при неизменном _totalSupply условие о балансах нарушено."
+      ],
+      "missing": "Нет.",
+      "notes": "Сравнение fromBalance с amount в варианте A записано в равносильной форме."
+    },
+    {
+      "row": 16,
+      "case": "oz_erc20",
+      "requirement": "R2",
+      "text": "Calling approve(spender,newAmount) replaces the existing allowance for that owner and spender.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC20.sol, строки 122-140, 308-315. approve передаёт в _approve непосредственно новый amount. _approve присваивает это значение _allowances[owner][spender], не прибавляя прежний лимит.",
+        "ERC20.sol, строки 122-140, 308-315. approve передаёт allowance(owner, spender) + amount. При ненулевом старом лимите это увеличение, а не замена новым значением.",
+        "ERC20.sol, строки 122-140, 308-315. approve передаёт в _approve непосредственно новый amount. _approve присваивает это значение _allowances[owner][spender], не прибавляя прежний лимит."
+      ],
+      "missing": "Нет.",
+      "notes": "Ненулевой предыдущий allowance достижим обычным approve."
+    },
+    {
+      "row": 17,
+      "case": "oz_erc20",
+      "requirement": "R3",
+      "text": "After a successful transferFrom using a finite allowance, remaining allowance equals its previous value minus the transferred amount.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC20.sol, строки 158-163, 308-315, 324-332. transferFrom вызывает _spendAllowance; для конечного лимита _approve записывает currentAllowance − amount.",
+        "ERC20.sol, строки 158-163, 308-315, 324-332. В _spendAllowance передаётся currentAllowance без вычитания amount. Успешная передача не уменьшает конечный лимит.",
+        "ERC20.sol, строки 158-163, 308-315, 324-332. transferFrom вызывает _spendAllowance; для конечного лимита _approve записывает currentAllowance − amount."
+      ],
+      "missing": "Нет.",
+      "notes": "Бесконечный лимит type(uint256).max исключён самим требованием."
+    },
+    {
+      "row": 18,
+      "case": "oz_erc20",
+      "requirement": "R4",
+      "text": "In this frozen implementation, transferFrom with insufficient allowance reverts with reason \"ERC20: insufficient allowance\" and does not move tokens.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC20.sol, строки 158-163, 324-332. До перемещения токенов _spendAllowance проверяет currentAllowance >= amount и при недостатке выдаёт ERC20: insufficient allowance. Операция не доходит до _transfer.",
+        "ERC20.sol, строки 158-163, 324-332. В _spendAllowance стоит require(true) вместо проверки лимита. Вычитание в unchecked не гарантирует отказ с заданной причиной, а выполнение может дойти до _transfer.",
+        "ERC20.sol, строки 158-163, 324-332. До перемещения токенов _spendAllowance проверяет currentAllowance >= amount и при недостатке выдаёт ERC20: insufficient allowance. Операция не доходит до _transfer."
+      ],
+      "missing": "Нет.",
+      "notes": "Оценивается конечный недостаточный allowance, а не недостаток токенов."
+    },
+    {
+      "row": 19,
+      "case": "oz_erc4626",
+      "requirement": "R1",
+      "text": "convertToShares(assets) rounds down for the frozen non-integral exchange ratio and does not depend on the caller.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC4626.sol, строки 97-105, 198-201, 252-255. convertToShares передаёт Math.Rounding.Down; при заданных 6 долях, 10 активах и offset = 0 вычисляется целая часть assets × 7/11. От msg.sender результат не зависит.",
+        "ERC4626.sol, строки 97-105, 198-201, 252-255. convertToShares передаёт Math.Rounding.Up. При ненулевом остатке округление идёт вверх, а не вниз, хотя формула по-прежнему не зависит от вызывающего.",
+        "ERC4626.sol, строки 97-105, 198-201, 252-255. convertToShares передаёт Math.Rounding.Down; при заданных 6 долях, 10 активах и offset = 0 вычисляется целая часть assets × 7/11. От msg.sender результат не зависит."
+      ],
+      "missing": "Нет.",
+      "notes": "Math.sol, строки 139-145: прибавление единицы только для Rounding.Up; Harness.sol задаёт 10 активов и 6 долей."
+    },
+    {
+      "row": 20,
+      "case": "oz_erc4626",
+      "requirement": "R2",
+      "text": "convertToAssets(shares) rounds down for the frozen non-integral exchange ratio and does not depend on the caller.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC4626.sol, строки 97-110, 205-208, 252-255. convertToAssets передаёт Math.Rounding.Down. При заданном соотношении используется целая часть shares × 11/7; вызывающий в расчёте не используется.",
+        "ERC4626.sol, строки 97-110, 205-208, 252-255. convertToAssets передаёт Math.Rounding.Down. При заданном соотношении используется целая часть shares × 11/7; вызывающий в расчёте не используется.",
+        "ERC4626.sol, строки 97-110, 205-208, 252-255. convertToAssets передаёт Math.Rounding.Up, поэтому при дробном результате происходит округление вверх. Это противоречит требованию, несмотря на независимость от вызывающего."
+      ],
+      "missing": "Нет.",
+      "notes": "Math.sol, строки 139-145; оценка для заданного обменного соотношения."
+    },
+    {
+      "row": 21,
+      "case": "oz_erc4626",
+      "requirement": "R3",
+      "text": "In this frozen unrestricted implementation, maxRedeem(owner) equals the owner share balance and is zero for an account without shares.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC4626.sol, строки 127-130. maxRedeem возвращает balanceOf(owner) без изменения значения; прибавление нуля, если оно записано, результата не меняет. При отсутствии долей возвращается 0.",
+        "ERC4626.sol, строки 127-130. maxRedeem возвращает balanceOf(owner) + 1. Для владельца 6 долей результат 7, для аккаунта без долей - 1 вместо 0.",
+        "ERC4626.sol, строки 127-130. maxRedeem возвращает balanceOf(owner) без изменения значения; прибавление нуля, если оно записано, результата не меняет. При отсутствии долей возвращается 0."
+      ],
+      "missing": "Нет.",
+      "notes": "ERC20.sol: balanceOf читает баланс долей; Harness.sol задаёт исходные 6 долей."
+    },
+    {
+      "row": 22,
+      "case": "oz_erc721",
+      "requirement": "R1",
+      "text": "transferFrom rejects a caller who is neither the owner, token-approved address, nor approved operator, with reason \"ERC721: caller is not token owner or approved\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC721.sol, строки 150-155, 221-224. transferFrom требует _isApprovedOrOwner(_msgSender(), tokenId). Внутри учтены владелец, approval конкретного токена и одобренный оператор; чужой вызывающий получает заданный текст ошибки.",
+        "ERC721.sol, строки 150-155, 221-224. В transferFrom проверка _isApprovedOrOwner заменена на require(true). Неавторизованный вызывающий не отклоняется по требуемому условию.",
+        "ERC721.sol, строки 150-155, 221-224. transferFrom требует _isApprovedOrOwner(_msgSender(), tokenId). Внутри учтены владелец, approval конкретного токена и одобренный оператор; чужой вызывающий получает заданный текст ошибки."
+      ],
+      "missing": "Нет.",
+      "notes": "Токен существует согласно Harness.sol; рассматривается корректный from."
+    },
+    {
+      "row": 23,
+      "case": "oz_erc721",
+      "requirement": "R2",
+      "text": "After a successful token transfer, getApproved(tokenId) returns the zero address.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC721.sol, строки 127-131, 333-357. В _transfer выполняется delete _tokenApprovals[tokenId]. getApproved читает эту запись, поэтому после успешной передачи возвращается нулевой адрес.",
+        "ERC721.sol, строки 127-131, 333-357. В _transfer вместо удаления выполняется присваивание записи самой себе. Если до передачи был ненулевой approval, он сохраняется.",
+        "ERC721.sol, строки 127-131, 333-357. В _transfer выполняется delete _tokenApprovals[tokenId]. getApproved читает эту запись, поэтому после успешной передачи возвращается нулевой адрес."
+      ],
+      "missing": "Нет.",
+      "notes": "Для проверки существенен ранее установленный ненулевой approval."
+    },
+    {
+      "row": 24,
+      "case": "oz_erc721",
+      "requirement": "R3",
+      "text": "After an authorized transfer to a distinct nonzero account, ownerOf reports the recipient; source and recipient NFT balances change by one.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC721.sol, строки 62-74, 333-357. Балансы изменяются на единицу, но _owners[tokenId] присваивается from, а не to. ownerOf продолжает указывать прежнего владельца.",
+        "ERC721.sol, строки 62-74, 333-357. _transfer уменьшает _balances[from] на 1, увеличивает _balances[to] на 1 и устанавливает _owners[tokenId] = to. ownerOf возвращает нового владельца.",
+        "ERC721.sol, строки 62-74, 333-357. _transfer уменьшает _balances[from] на 1, увеличивает _balances[to] на 1 и устанавливает _owners[tokenId] = to. ownerOf возвращает нового владельца."
+      ],
+      "missing": "Нет.",
+      "notes": "Условие касается разных ненулевых аккаунтов и авторизованной передачи."
+    },
+    {
+      "row": 25,
+      "case": "oz_erc721",
+      "requirement": "R4",
+      "text": "transferFrom to the zero address reverts with reason \"ERC721: transfer to the zero address\".",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "ERC721.sol, строки 150-155, 333-341. В _transfer до изменения состояния проверяется, что to не равен address(0), с указанным текстом ERC721: transfer to the zero address.",
+        "ERC721.sol, строки 150-155, 333-341. В _transfer до изменения состояния проверяется, что to не равен address(0), с указанным текстом ERC721: transfer to the zero address.",
+        "ERC721.sol, строки 150-155, 333-341. В _transfer проверка ненулевого получателя заменена на require(true). Нулевой адрес не отклоняется с требуемой причиной."
+      ],
+      "missing": "Нет.",
+      "notes": "Для выделения этой проверки вызов должен быть авторизованным и tokenId существовать."
+    },
+    {
+      "row": 26,
+      "case": "oz_ownable",
+      "requirement": "R1",
+      "text": "Only the current owner may call the fixture setValue or transferOwnership; unauthorized calls revert with \"Ownable: caller is not the owner\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Ownable.sol, строки 35-38, 43-52, 69-72. onlyOwner вызывает _checkOwner, где проверяется owner() == _msgSender() (либо равносильное отрицание неравенства). setValue и transferOwnership защищены этим модификатором.",
+        "Ownable.sol, строки 35-38, 43-52, 69-72. В _checkOwner стоит require(true). Модификатор onlyOwner не отклоняет постороннего ни в setValue, ни в transferOwnership.",
+        "Ownable.sol, строки 35-38, 43-52, 69-72. onlyOwner вызывает _checkOwner, где проверяется owner() == _msgSender() (либо равносильное отрицание неравенства). setValue и transferOwnership защищены этим модификатором."
+      ],
+      "missing": "Нет.",
+      "notes": "Harness.sol: setValue объявлен с onlyOwner."
+    },
+    {
+      "row": 27,
+      "case": "oz_ownable",
+      "requirement": "R2",
+      "text": "After transferOwnership(newOwner), owner() equals newOwner and that new account can invoke the owner-protected fixture setValue.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Ownable.sol, строки 35-52, 69-82. transferOwnership передаёт newOwner в _transferOwnership; значение _owner заменяется новым адресом. onlyOwner после этого разрешает вызов setValue новому владельцу.",
+        "Ownable.sol, строки 35-52, 69-82. transferOwnership передаёт newOwner в _transferOwnership; значение _owner заменяется новым адресом. onlyOwner после этого разрешает вызов setValue новому владельцу.",
+        "Ownable.sol, строки 35-52, 69-82. transferOwnership передаёт в _transferOwnership текущий owner(), а не newOwner. Владение не переходит к отличному от прежнего адресу."
+      ],
+      "missing": "Нет.",
+      "notes": "Harness.sol: setValue использует onlyOwner; новый владелец ненулевой."
+    },
+    {
+      "row": 28,
+      "case": "oz_ownable",
+      "requirement": "R3",
+      "text": "After the current owner renounces ownership, owner() is zero and the former owner cannot call setValue.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Ownable.sol, строки 35-52, 61-63, 78-82. renounceOwnership вызывает _transferOwnership(address(0)), записывая нулевой адрес в _owner. Бывший владелец больше не проходит _checkOwner.",
+        "Ownable.sol, строки 35-52, 61-63, 78-82. renounceOwnership передаёт owner() вместо address(0). Старый владелец остаётся владельцем и сохраняет разрешение setValue.",
+        "Ownable.sol, строки 35-52, 61-63, 78-82. renounceOwnership вызывает _transferOwnership(address(0)), записывая нулевой адрес в _owner. Бывший владелец больше не проходит _checkOwner."
+      ],
+      "missing": "Нет.",
+      "notes": "Harness.sol: setValue защищён onlyOwner."
+    },
+    {
+      "row": 29,
+      "case": "oz_pausable",
+      "requirement": "R1",
+      "text": "While paused, the whenNotPaused-protected tick reverts with \"Pausable: paused\" and cannot increment counter.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Pausable.sol, строки 44-47, 64-73, 89-92. _requireNotPaused использует require(true). Даже после паузы модификатор пропускает tick, и counter увеличивается.",
+        "Pausable.sol, строки 44-47, 64-73, 89-92. whenNotPaused вызывает _requireNotPaused. При paused() == true проверка выдаёт Pausable: paused, поэтому тело tick и увеличение counter не выполняются.",
+        "Pausable.sol, строки 44-47, 64-73, 89-92. whenNotPaused вызывает _requireNotPaused. При paused() == true проверка выдаёт Pausable: paused, поэтому тело tick и увеличение counter не выполняются."
+      ],
+      "missing": "Нет.",
+      "notes": "Harness.sol: tick() external whenNotPaused { counter++; }."
+    },
+    {
+      "row": 30,
+      "case": "oz_pausable",
+      "requirement": "R2",
+      "text": "pause moves the state from unpaused to paused, and paused() reports true.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Pausable.sol, строки 33-35, 64-66, 89-92. _pause присваивает _paused = false. После вызова pause состояние остаётся неприостановленным.",
+        "Pausable.sol, строки 33-35, 64-66, 89-92. _pause присваивает _paused = true, а paused() возвращает _paused. Из начального false получается true.",
+        "Pausable.sol, строки 33-35, 64-66, 89-92. _pause присваивает _paused = true, а paused() возвращает _paused. Из начального false получается true."
+      ],
+      "missing": "Нет.",
+      "notes": "Контекст: начальное состояние false; права на pause здесь не проверяются."
+    },
+    {
+      "row": 31,
+      "case": "oz_pausable",
+      "requirement": "R3",
+      "text": "After pause followed by unpause, paused() reports false and the whenNotPaused-protected tick succeeds.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Pausable.sol, строки 44-47, 64-80, 89-104. _pause устанавливает true, _unpause после проверки whenPaused устанавливает false. Затем условие whenNotPaused позволяет выполнить tick.",
+        "Pausable.sol, строки 44-47, 64-80, 89-104. _unpause после паузы снова записывает true. paused() остаётся true, а tick блокируется проверкой Pausable: paused.",
+        "Pausable.sol, строки 44-47, 64-80, 89-104. _pause устанавливает true, _unpause после проверки whenPaused устанавливает false. Затем условие whenNotPaused позволяет выполнить tick."
+      ],
+      "missing": "Нет.",
+      "notes": "Harness.sol связывает pause/unpause с соответствующими внутренними функциями."
+    },
+    {
+      "row": 32,
+      "case": "oz_payment_splitter",
+      "requirement": "R1",
+      "text": "For this ETH-only splitter, releasable(account) equals total received times that account shares divided by total shares, minus prior releases to that account.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "PaymentSplitter.sol, строки 105-107, 127-130, 191-197. releasable учитывает balance контракта + totalReleased и ранее выплаченную сумму; _pendingPayment делит totalReceived × shares на _totalShares и вычитает alreadyReleased.",
+        "PaymentSplitter.sol, строки 105-107, 127-130, 191-197. releasable учитывает balance контракта + totalReleased и ранее выплаченную сумму; _pendingPayment делит totalReceived × shares на _totalShares и вычитает alreadyReleased.",
+        "PaymentSplitter.sol, строки 105-107, 127-130, 191-197. _pendingPayment делит на _totalShares + 1. При исходных 120 wei и доле 1 из 4 начисляется 24 wei вместо 30."
+      ],
+      "missing": "Нет.",
+      "notes": "Контекст: 120 wei, доли 1 и 3, общая сумма долей 4."
+    },
+    {
+      "row": 33,
+      "case": "oz_payment_splitter",
+      "requirement": "R2",
+      "text": "A successful ETH release increases released(account) and totalReleased by the amount paid, so the same allocation cannot be withdrawn twice.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "PaymentSplitter.sol, строки 83-85, 105-107, 145-161, 191-197. ETH release увеличивает _totalReleased и _released[account] на payment, затем отправляет payment. Формула _pendingPayment вычитает учтённую выплату.",
+        "PaymentSplitter.sol, строки 83-85, 105-107, 145-161, 191-197. ETH release увеличивает _totalReleased и _released[account] на payment, затем отправляет payment. Формула _pendingPayment вычитает учтённую выплату.",
+        "PaymentSplitter.sol, строки 83-85, 105-107, 145-161, 191-197. _totalReleased увеличивается, но _released[account] увеличивается на 0. Индивидуальная выплата не учтена, поэтому остаток рассчитан неправильно и повторное начисление не исключено."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверяется только ETH release; Address.sendValue включён в пакет."
+    },
+    {
+      "row": 34,
+      "case": "oz_payment_splitter",
+      "requirement": "R3",
+      "text": "release for an account with zero shares reverts with \"PaymentSplitter: account has no shares\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "PaymentSplitter.sol, строки 145-151. В ETH release проверяется положительное число долей (для uint эквивалентно != 0). При нуле require выдаёт PaymentSplitter: account has no shares.",
+        "PaymentSplitter.sol, строки 145-151. Вместо require для нулевой доли выполняется return. Вызов завершается без заданного отказа.",
+        "PaymentSplitter.sol, строки 145-151. В ETH release проверяется положительное число долей (для uint эквивалентно != 0). При нуле require выдаёт PaymentSplitter: account has no shares."
+      ],
+      "missing": "Нет.",
+      "notes": "Речь о перегрузке release(address payable), не об ERC20."
+    },
+    {
+      "row": 35,
+      "case": "oz_timelock",
+      "requirement": "R1",
+      "text": "An authorized proposer cannot schedule an operation with delay below getMinDelay(); it reverts with \"TimelockController: insufficient delay\".",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "TimelockController.sol, строки 178-180, 219-230, 268-272. _schedule использует require(true) для проверки задержки. Операция с задержкой ниже установленной границы не отклоняется по требованию.",
+        "TimelockController.sol, строки 178-180, 219-230, 268-272. _schedule требует delay >= getMinDelay() либо равносильное условие. При меньшей задержке получается TimelockController: insufficient delay.",
+        "TimelockController.sol, строки 178-180, 219-230, 268-272. _schedule требует delay >= getMinDelay() либо равносильное условие. При меньшей задержке получается TimelockController: insufficient delay."
+      ],
+      "missing": "Нет.",
+      "notes": "Контекст: минимальная задержка 10 с, caller имеет роль proposer."
+    },
+    {
+      "row": 36,
+      "case": "oz_timelock",
+      "requirement": "R2",
+      "text": "An already scheduled operation cannot be scheduled again with the same id; revert reason is \"TimelockController: operation already scheduled\".",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "TimelockController.sol, строки 139-141, 169-171, 219-230, 268-272. _schedule проверяет !isOperation(id); isOperation возвращает true для ненулевой отметки. Повторное расписание того же id отклоняется с TimelockController: operation already scheduled.",
+        "TimelockController.sol, строки 139-141, 169-171, 219-230, 268-272. _schedule проверяет !isOperation(id); isOperation возвращает true для ненулевой отметки. Повторное расписание того же id отклоняется с TimelockController: operation already scheduled.",
+        "TimelockController.sol, строки 139-141, 169-171, 219-230, 268-272. Проверка !isOperation(id) заменена на require(true). Повторное расписание может перезаписать _timestamps[id] вместо отказа."
+      ],
+      "missing": "Нет.",
+      "notes": "Одинаковый id означает одинаковые параметры операции."
+    },
+    {
+      "row": 37,
+      "case": "oz_timelock",
+      "requirement": "R3",
+      "text": "Immediately after scheduling an operation with positive delay, isOperationPending reports true and isOperationReady reports false.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "TimelockController.sol, строки 146-156, 268-272. При назначении положительной задержки записывается block.timestamp + delay. Отметка больше _DONE_TIMESTAMP, поэтому pending = true; ready требует также timestamp <= block.timestamp, что сразу после назначения ложно.",
+        "TimelockController.sol, строки 146-156, 268-272. При назначении положительной задержки записывается block.timestamp + delay. Отметка больше _DONE_TIMESTAMP, поэтому pending = true; ready требует также timestamp <= block.timestamp, что сразу после назначения ложно.",
+        "TimelockController.sol, строки 146-156, 268-272. isOperationReady больше не сравнивает timestamp с block.timestamp. Только что назначенная операция с положительной задержкой уже считается готовой."
+      ],
+      "missing": "Нет.",
+      "notes": "Чтения по контексту не создают новый блок."
+    },
+    {
+      "row": 38,
+      "case": "oz_timelock",
+      "requirement": "R4",
+      "text": "An external account cannot call updateDelay directly; it reverts with \"TimelockController: caller must be timelock\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "TimelockController.sol, строки 384-388. updateDelay требует msg.sender == address(this). Прямой вызов внешним аккаунтом отклоняется с TimelockController: caller must be timelock.",
+        "TimelockController.sol, строки 384-388. В updateDelay используется require(true), поэтому внешняя учётная запись может напрямую изменить _minDelay.",
+        "TimelockController.sol, строки 384-388. updateDelay требует msg.sender == address(this). Прямой вызов внешним аккаунтом отклоняется с TimelockController: caller must be timelock."
+      ],
+      "missing": "Нет.",
+      "notes": "Не требуется моделировать выполнение запланированной операции."
+    },
+    {
+      "row": 39,
+      "case": "oz_vesting_wallet",
+      "requirement": "R1",
+      "text": "vestedAmount(timestamp) is zero for timestamps before the configured start.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "VestingWallet.sol, строки 54-56, 121-123, 136-143. В ветке до start() возвращается totalAllocation вместо 0. При заданном ненулевом финансировании сумма до начала уже ненулевая.",
+        "VestingWallet.sol, строки 54-56, 121-123, 136-143. До start() ветка _vestingSchedule возвращает 0. Условие timestamp < start() либо его равносильная запись охватывает все даты до начала.",
+        "VestingWallet.sol, строки 54-56, 121-123, 136-143. До start() ветка _vestingSchedule возвращает 0. Условие timestamp < start() либо его равносильная запись охватывает все даты до начала."
+      ],
+      "missing": "Нет.",
+      "notes": "Исходная сумма по контексту 103 wei."
+    },
+    {
+      "row": 40,
+      "case": "oz_vesting_wallet",
+      "requirement": "R2",
+      "text": "Between start and end, vestedAmount(timestamp) follows the documented linear schedule: total allocation times elapsed seconds divided by duration, rounded down.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "VestingWallet.sol, строки 54-63, 121-123, 136-143. Между start и end применяется (totalAllocation × (timestamp − start())) / duration(). Целочисленное деление даёт округление вниз.",
+        "VestingWallet.sol, строки 54-63, 121-123, 136-143. В знаменателе используется duration() + 1. Линейная формула меняется; например, при 34 с из 100 для 103 wei получается 34 вместо 35 wei.",
+        "VestingWallet.sol, строки 54-63, 121-123, 136-143. Между start и end применяется (totalAllocation × (timestamp − start())) / duration(). Целочисленное деление даёт округление вниз."
+      ],
+      "missing": "Нет.",
+      "notes": "Рассматривается ETH, заданные start и duration."
+    },
+    {
+      "row": 41,
+      "case": "oz_vesting_wallet",
+      "requirement": "R3",
+      "text": "After the duration ends, the entire allocation is vested.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "VestingWallet.sol, строки 54-63, 121-123, 136-143. После окончания срока функция возвращает totalAllocation / 2. Для исходных 103 wei это 51 wei вместо полной суммы 103 wei.",
+        "VestingWallet.sol, строки 54-63, 121-123, 136-143. После окончания duration() ветка расписания возвращает totalAllocation целиком, включая ранее выплаченную часть.",
+        "VestingWallet.sol, строки 54-63, 121-123, 136-143. После окончания duration() ветка расписания возвращает totalAllocation целиком, включая ранее выплаченную часть."
+      ],
+      "missing": "Нет.",
+      "notes": "В момент точного окончания линейная ветка также даёт полную сумму."
+    },
+    {
+      "row": 42,
+      "case": "oz_vesting_wallet",
+      "requirement": "R4",
+      "text": "After a successful ETH release, released() increases by the sent amount; already released ETH is included in the original allocation and subtracted from future releasable amounts.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "VestingWallet.sol, строки 68-70, 82-84, 99-104, 121-123. ETH release увеличивает _released на amount; vestedAmount включает текущий баланс плюс released(), а releasable вычитает released(). Учитываются уже сделанные выплаты.",
+        "VestingWallet.sol, строки 68-70, 82-84, 99-104, 121-123. ETH release выполняет _released += 0. При ненулевой выплате released() не увеличивается, и исходная сумма/остаток в последующих расчётах учитываются неверно.",
+        "VestingWallet.sol, строки 68-70, 82-84, 99-104, 121-123. ETH release увеличивает _released на amount; vestedAmount включает текущий баланс плюс released(), а releasable вычитает released(). Учитываются уже сделанные выплаты."
+      ],
+      "missing": "Нет.",
+      "notes": "Address.sendValue и исходное финансирование присутствуют в пакете."
+    },
+    {
+      "row": 43,
+      "case": "sb_bec_batch",
+      "requirement": "R1",
+      "text": "A batch transfer whose receiver count times per-recipient value overflows uint256 must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 14-18, 261-273. batchTransfer использует SafeMath.mul для произведения cnt и _value. В mul проверяется a == 0 || c / a == b. При переполнении require без сообщения отклоняет вызов.",
+        "Target.sol, строки 14-18, 261-273. batchTransfer использует SafeMath.mul для произведения cnt и _value. В mul проверяется a == 0 || c / a == b. При переполнении require без сообщения отклоняет вызов.",
+        "Target.sol, строки 14-18, 261-273. batchTransfer вычисляет произведение обычным оператором *. В Solidity 0.4.25 переполнение не вызывает автоматический отказ, а проверка уже усечённого amount не гарантирует запрета."
+      ],
+      "missing": "Нет.",
+      "notes": "uint и uint256 здесь равнозначны; проверяется переполнение произведения."
+    },
+    {
+      "row": 44,
+      "case": "sb_bec_batch",
+      "requirement": "R2",
+      "text": "A valid batch transfer debits the sender by receiver count times value and credits every distinct receiver by exactly value.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 28-35, 261-274. В batchTransfer amount равен cnt × _value; balances[msg.sender] уменьшается через sub(amount), каждому получателю прибавляется _value через add.",
+        "Target.sol, строки 28-35, 261-274. Отправитель списывает cnt × _value, но каждому получателю прибавляется _value + 1. Размер зачисления отличается от требуемого.",
+        "Target.sol, строки 28-35, 261-274. В batchTransfer amount равен cnt × _value; balances[msg.sender] уменьшается через sub(amount), каждому получателю прибавляется _value через add."
+      ],
+      "missing": "Нет.",
+      "notes": "Обычный допустимый перевод; точность учитывается для различных получателей."
+    },
+    {
+      "row": 45,
+      "case": "sb_bec_batch",
+      "requirement": "R3",
+      "text": "When the owner pauses the token, transfer must revert with empty data even if the owner holds sufficient tokens.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 65-74, 211-214, 227-230, 249-251. pause устанавливает paused = true. Публичный transfer имеет whenNotPaused, который проверяет !paused без сообщения; при паузе перевод отклоняется независимо от баланса.",
+        "Target.sol, строки 65-74, 211-214, 227-230, 249-251. pause устанавливает paused = true. Публичный transfer имеет whenNotPaused, который проверяет !paused без сообщения; при паузе перевод отклоняется независимо от баланса.",
+        "Target.sol, строки 65-74, 211-214, 227-230, 249-251. У публичного transfer удалён whenNotPaused, а вызываемый super.transfer проверяет баланс и адрес, не состояние паузы. Запрета перевода при паузе нет."
+      ],
+      "missing": "Нет.",
+      "notes": "Версия 0.4.25: require без сообщения соответствует пустым данным отказа."
+    },
+    {
+      "row": 46,
+      "case": "sb_bec_batch",
+      "requirement": "R4",
+      "text": "Only the owner may activate the paused state; an outsider pause call must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 171-182, 211-214, 227-230. У pause отсутствует onlyOwner; сохранён только whenNotPaused. Посторонний аккаунт при исходном unpaused может установить paused = true.",
+        "Target.sol, строки 171-182, 211-214, 227-230. pause имеет onlyOwner; модификатор требует msg.sender == owner. Посторонний вызов отклоняется пустым require до установки paused = true.",
+        "Target.sol, строки 171-182, 211-214, 227-230. pause имеет onlyOwner; модификатор требует msg.sender == owner. Посторонний вызов отклоняется пустым require до установки paused = true."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверяется именно активация паузы, а не unpause."
+    },
+    {
+      "row": 47,
+      "case": "sb_erc20_ledger",
+      "requirement": "R1",
+      "text": "A valid transfer between distinct nonzero accounts debits the sender and credits the recipient by exactly the requested value.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 46-60, 100-108. transfer проверяет баланс и ненулевой to, списывает value через sub и зачисляет value через add. Разность балансов совпадает с запрошенной суммой.",
+        "Target.sol, строки 46-60, 100-108. transfer проверяет баланс и ненулевой to, списывает value через sub и зачисляет value через add. Разность балансов совпадает с запрошенной суммой.",
+        "Target.sol, строки 46-60, 100-108. В transfer получателю прибавляется value + 1 при списании value. Следовательно, изменения балансов не соответствуют требованию."
+      ],
+      "missing": "Нет.",
+      "notes": "Вариант B использует равносильное сравнение value <= _balances[msg.sender]."
+    },
+    {
+      "row": 48,
+      "case": "sb_erc20_ledger",
+      "requirement": "R2",
+      "text": "A successful transferFrom reduces the named owner-to-spender allowance by exactly the transferred amount.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 95-98, 118-128. transferFrom проверяет достаточность allowance и после списания/зачисления устанавливает _allowed[from][msg.sender] через sub(value). Лимит уменьшается ровно на value.",
+        "Target.sol, строки 95-98, 118-128. В transferFrom присваивается прежний _allowed[from][msg.sender] самому себе. При ненулевом переводе allowance не уменьшается.",
+        "Target.sol, строки 95-98, 118-128. transferFrom проверяет достаточность allowance и после списания/зачисления устанавливает _allowed[from][msg.sender] через sub(value). Лимит уменьшается ровно на value."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверяется конкретная пара from - msg.sender."
+    },
+    {
+      "row": 49,
+      "case": "sb_erc20_ledger",
+      "requirement": "R3",
+      "text": "A direct transfer to the zero address must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 100-108. transfer выполняет require(to != address(0)) без сообщения до изменения балансов; нулевой получатель отклоняется с пустыми данными.",
+        "Target.sol, строки 100-108. Проверка ненулевого адреса в transfer заменена на require(true). Перевод на address(0) не отклоняется по требуемому основанию.",
+        "Target.sol, строки 100-108. transfer выполняет require(to != address(0)) без сообщения до изменения балансов; нулевой получатель отклоняется с пустыми данными."
+      ],
+      "missing": "Нет.",
+      "notes": "Достаточный баланс позволяет выделить проверку получателя."
+    },
+    {
+      "row": 50,
+      "case": "sb_initialized_counter",
+      "requirement": "R1",
+      "text": "Before init is called, run must leave count unchanged at its initial value 1.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 13-26. count изначально 1, initialized = 0. run при initialized == 0 немедленно завершает работу до проверки и вычитания; count не меняется.",
+        "Target.sol, строки 13-26. count изначально 1, initialized = 0. run при initialized == 0 немедленно завершает работу до проверки и вычитания; count не меняется.",
+        "Target.sol, строки 13-26. Условие раннего выхода заменено на if (false). До init функция достигает вычитания и при допустимом ненулевом input изменяет count."
+      ],
+      "missing": "Нет.",
+      "notes": "Рассматривается вызов до init; форма записи вычитания значения не меняет."
+    },
+    {
+      "row": 51,
+      "case": "sb_initialized_counter",
+      "requirement": "R2",
+      "text": "After init, run(input) must revert with empty data when input exceeds count, preventing unsigned subtraction underflow.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 13-27. После init ранний выход не срабатывает. require(input <= count) стоит перед вычитанием; при input > count возникает отказ с пустыми данными.",
+        "Target.sol, строки 13-27. Проверка input <= count удалена. При Solidity 0.4.x вычитание unsigned не проверяется автоматически, поэтому требуемый отказ не обеспечен.",
+        "Target.sol, строки 13-27. После init ранний выход не срабатывает. require(input <= count) стоит перед вычитанием; при input > count возникает отказ с пустыми данными."
+      ],
+      "missing": "Нет.",
+      "notes": "Оценка относится к установленному контекстом старому компилятору."
+    },
+    {
+      "row": 52,
+      "case": "sb_initialized_counter",
+      "requirement": "R3",
+      "text": "After init, a valid run(input) decreases count by exactly input.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 13-27. После init при input <= count функция вычитает input из count. Записи count -= input и count = count − input равносильны.",
+        "Target.sol, строки 13-27. При допустимом input функция выполняет count += input вместо вычитания, поэтому положительный input увеличивает count.",
+        "Target.sol, строки 13-27. После init при input <= count функция вычитает input из count. Записи count -= input и count = count − input равносильны."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверка на недопустимый input сохранена, но не исправляет знак операции."
+    },
+    {
+      "row": 53,
+      "case": "sb_locked_registrar",
+      "requirement": "R1",
+      "text": "The registrar must be locked immediately after deployment: unlocked() returns false.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 8-10. unlocked - публичная переменная, явно инициализированная значением false. Других действий при развёртывании, меняющих её, нет.",
+        "Target.sol, строки 8-10. unlocked - публичная переменная, явно инициализированная значением false. Других действий при развёртывании, меняющих её, нет.",
+        "Target.sol, строки 8-10. unlocked инициализирована как true. Сразу после развёртывания getter возвращает true, хотя регистрация должна быть заблокирована."
+      ],
+      "missing": "Нет.",
+      "notes": "Оценивается состояние сразу после deployment."
+    },
+    {
+      "row": 54,
+      "case": "sb_locked_registrar",
+      "requirement": "R2",
+      "text": "Registration while locked must revert with empty data for every bytes32 name and mapped address; input data must not overwrite the lock flag to authorize itself.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Средняя",
+      "reasons": [
+        "Target.sol, строки 8-18, 20-31. NameRecord создаётся в memory. Запись полей структуры не затрагивает unlocked, поэтому финальная проверка require(unlocked) при исходном false отклоняет регистрацию и откатывает записи в mapping.",
+        "Target.sol, строки 8-18, 20-31. NameRecord объявлен без memory; при указанном компиляторе Solidity 0.4.x это неинициализированная ссылка на storage. Запись name может затронуть слот флага unlocked, поэтому отказ для всех входов не гарантирован.",
+        "Target.sol, строки 8-18, 20-31. NameRecord создаётся в memory. Запись полей структуры не затрагивает unlocked, поэтому финальная проверка require(unlocked) при исходном false отклоняет регистрацию и откатывает записи в mapping."
+      ],
+      "missing": "Нет.",
+      "notes": "Высокая зависимость от версии компилятора; версия и начальное состояние заданы в контексте. Поведение не проверялось запуском компилятора/EVM."
+    },
+    {
+      "row": 55,
+      "case": "sb_multi_owner",
+      "requirement": "R1",
+      "text": "Only a currently registered owner may grant ownership to a nonzero address; an outsider newOwner call must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 20-23, 28-31, 38-42. newOwner имеет onlyOwner, который требует ненулевую запись owners[msg.sender], и проверяет ненулевой _owner. Посторонний вызов отклоняется пустым require.",
+        "Target.sol, строки 20-23, 28-31, 38-42. Из newOwner удалён onlyOwner. Проверяется лишь ненулевой адрес нового владельца, а принадлежность вызывающего к owners не проверяется.",
+        "Target.sol, строки 20-23, 28-31, 38-42. newOwner имеет onlyOwner, который требует ненулевую запись owners[msg.sender], и проверяет ненулевой _owner. Посторонний вызов отклоняется пустым require."
+      ],
+      "missing": "Нет.",
+      "notes": "Контекст задаёт root и исходное членство."
+    },
+    {
+      "row": 56,
+      "case": "sb_multi_owner",
+      "requirement": "R2",
+      "text": "Granting a new owner records the granting caller as that owner parent.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 20-23, 28-31, 38-42. newOwner записывает root вместо msg.sender. Если право предоставляет ранее назначенный владелец, не являющийся root, родитель записывается неверно.",
+        "Target.sol, строки 20-23, 28-31, 38-42. newOwner присваивает owners[_owner] = msg.sender. Запись parent соответствует именно предоставившему право владельцу.",
+        "Target.sol, строки 20-23, 28-31, 38-42. newOwner присваивает owners[_owner] = msg.sender. Запись parent соответствует именно предоставившему право владельцу."
+      ],
+      "missing": "Нет.",
+      "notes": "Отдельный зарегистрированный владелец может предоставить право согласно newOwner."
+    },
+    {
+      "row": 57,
+      "case": "sb_multi_owner",
+      "requirement": "R3",
+      "text": "An authorized deletion sets the deleted owner mapping to zero, revoking its owner membership.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 28-31, 47-51. deleteOwner записывает root вместо 0. Запись остаётся ненулевой, поэтому членство фактически не отзывается.",
+        "Target.sol, строки 28-31, 47-51. При выполнении разрешённого deleteOwner запись owners[_owner] обнуляется. Удалённый адрес больше не проходит проверку onlyOwner.",
+        "Target.sol, строки 28-31, 47-51. При выполнении разрешённого deleteOwner запись owners[_owner] обнуляется. Удалённый адрес больше не проходит проверку onlyOwner."
+      ],
+      "missing": "Нет.",
+      "notes": "Речь о разрешённом удалении; не вводятся дополнительные правила иерархии."
+    },
+    {
+      "row": 58,
+      "case": "sb_multi_owner",
+      "requirement": "R4",
+      "text": "Only registered owners may withdrawAll; an outsider call must revert with empty data even when the contract balance is zero.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 28-31, 54-58. withdrawAll не имеет onlyOwner и сразу вызывает transfer(this.balance). Нулевой баланс сам по себе не приводит к требуемому отказу для постороннего EOA.",
+        "Target.sol, строки 28-31, 54-58. withdrawAll защищён onlyOwner, проверяющим owners[msg.sender] != 0. Посторонний вызов отклоняется до перевода, даже при нулевом балансе контракта.",
+        "Target.sol, строки 28-31, 54-58. withdrawAll защищён onlyOwner, проверяющим owners[msg.sender] != 0. Посторонний вызов отклоняется до перевода, даже при нулевом балансе контракта."
+      ],
+      "missing": "Нет.",
+      "notes": "В контексте указаны EOA; проверка не зависит от ненулевой суммы."
+    },
+    {
+      "row": 59,
+      "case": "sb_owner_transfer",
+      "requirement": "R1",
+      "text": "Only the current owner may change ownership; an outsider changeOwner call must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 11-31. changeOwner защищён onlyowner; модификатор выполняет require равенства msg.sender и owner без сообщения. Посторонний вызов не достигает присваивания.",
+        "Target.sol, строки 11-31. changeOwner объявлен без onlyowner. Присваивание owner = _newOwner выполняется без проверки текущего владельца.",
+        "Target.sol, строки 11-31. changeOwner защищён onlyowner; модификатор выполняет require равенства msg.sender и owner без сообщения. Посторонний вызов не достигает присваивания."
+      ],
+      "missing": "Нет.",
+      "notes": "Закомментированная альтернативная функция не учитывается как исполняемый код."
+    },
+    {
+      "row": 60,
+      "case": "sb_owner_transfer",
+      "requirement": "R2",
+      "text": "After the current owner transfers ownership to a distinct account, the former owner must lose permission to change ownership.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 11-31. При вызове текущим владельцем changeOwner присваивает owner = _newOwner. Для отличного адреса бывший владелец затем не проходит onlyowner.",
+        "Target.sol, строки 11-31. При вызове текущим владельцем changeOwner присваивает owner = _newOwner. Для отличного адреса бывший владелец затем не проходит onlyowner.",
+        "Target.sol, строки 11-31. changeOwner присваивает owner = msg.sender. Поскольку вызывающий уже владелец, право остаётся у прежнего адреса."
+      ],
+      "missing": "Нет.",
+      "notes": "Новое значение отличается от прежнего по условию."
+    },
+    {
+      "row": 61,
+      "case": "sb_reward_claim",
+      "requirement": "R1",
+      "text": "Only owner may set the unclaimed reward; an outsider setReward call must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 14-25. setReward вместо проверки owner использует require(true). При unclaimed посторонний вызывающий не отклоняется по признаку владельца.",
+        "Target.sol, строки 14-25. setReward проверяет !claimed и msg.sender == owner до возврата прежней награды и присваивания reward. Посторонний вызов отклоняется пустым require.",
+        "Target.sol, строки 14-25. setReward проверяет !claimed и msg.sender == owner до возврата прежней награды и присваивания reward. Посторонний вызов отклоняется пустым require."
+      ],
+      "missing": "Нет.",
+      "notes": "Рассматривается незаявленная награда, как в требовании."
+    },
+    {
+      "row": 62,
+      "case": "sb_reward_claim",
+      "requirement": "R2",
+      "text": "A successful claim marks the reward claimed and a second claim must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 27-33. claimReward проверяет !claimed, а после успешной выплаты присваивает claimed = true. Второй вызов отклоняется первой проверкой require без сообщения.",
+        "Target.sol, строки 27-33. claimReward проверяет !claimed, а после успешной выплаты присваивает claimed = true. Второй вызов отклоняется первой проверкой require без сообщения.",
+        "Target.sol, строки 27-33. После выплаты claimed присваивается false. Состояние не фиксирует получение награды, поэтому повторная попытка не блокируется требуемой проверкой."
+      ],
+      "missing": "Нет.",
+      "notes": "Отказ из-за недостатка средств не заменяет требуемую смену состояния claimed."
+    },
+    {
+      "row": 63,
+      "case": "sb_reward_claim",
+      "requirement": "R3",
+      "text": "An unclaimed reward accepts only submissions strictly less than 10; submission 10 must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 27-33. Проверка submission <= 10 допускает граничное значение 10. Условие о строго меньшем submission нарушено.",
+        "Target.sol, строки 27-33. claimReward проверяет submission < 10 или равносильное 10 > submission. Значение 10 отклоняется require без сообщения, даже если награда ещё не заявлена.",
+        "Target.sol, строки 27-33. claimReward проверяет submission < 10 или равносильное 10 > submission. Значение 10 отклоняется require без сообщения, даже если награда ещё не заявлена."
+      ],
+      "missing": "Нет.",
+      "notes": "Проверка !claimed в обоих случаях является отдельным условием."
+    },
+    {
+      "row": 64,
+      "case": "sb_time_lock",
+      "requirement": "R1",
+      "text": "Increasing a deposited account lock time must not wrap it to an earlier timestamp; an overflowing increase must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 15-24. increaseLockTime до сложения требует _secondsToIncrease <= uint(-1) − lockTime[msg.sender]. Сумма не переполняется; недопустимое увеличение отклоняется пустым require.",
+        "Target.sol, строки 15-24. increaseLockTime до сложения требует _secondsToIncrease <= uint(-1) − lockTime[msg.sender]. Сумма не переполняется; недопустимое увеличение отклоняется пустым require.",
+        "Target.sol, строки 15-24. Проверка предела отсутствует, выполняется обычное += в Solidity 0.4.x. При переполнении timestamp может уменьшиться без требуемого отказа."
+      ],
+      "missing": "Нет.",
+      "notes": "В контексте указан старый компилятор и положительный исходный срок."
+    },
+    {
+      "row": 65,
+      "case": "sb_time_lock",
+      "requirement": "R2",
+      "text": "An account with a positive deposit may withdraw only strictly after its lock time; withdrawal at the exact deadline must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 26-32. В withdraw используется now >= lockTime[msg.sender]. При точном дедлайне проверка проходит, хотя вывод должен быть запрещён.",
+        "Target.sol, строки 26-32. withdraw требует положительный balances[msg.sender] и строгое now > lockTime[msg.sender]. При точном равенстве времени require без сообщения отклоняет вызов.",
+        "Target.sol, строки 26-32. withdraw требует положительный balances[msg.sender] и строгое now > lockTime[msg.sender]. При точном равенстве времени require без сообщения отклоняет вызов."
+      ],
+      "missing": "Нет.",
+      "notes": "Контекст задаёт семантику времени транзакции; проверяется равенство дедлайну."
+    },
+    {
+      "row": 66,
+      "case": "sb_time_lock",
+      "requirement": "R3",
+      "text": "A successful withdrawal after expiry sets the account deposit balance to zero.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 26-32. withdraw после истечения срока сохраняет transferValue, устанавливает balances[msg.sender] = 0 (в том числе в форме uint(0)) и перечисляет сохранённую сумму.",
+        "Target.sol, строки 26-32. В withdraw вместо обнуления записывается transferValue. После успешной выплаты положительная запись депозита сохраняется.",
+        "Target.sol, строки 26-32. withdraw после истечения срока сохраняет transferValue, устанавливает balances[msg.sender] = 0 (в том числе в форме uint(0)) и перечисляет сохранённую сумму."
+      ],
+      "missing": "Нет.",
+      "notes": "При неудачной выплате состояние откатывается; требование относится к успешной."
+    },
+    {
+      "row": 67,
+      "case": "sb_token_balance",
+      "requirement": "R1",
+      "text": "A transfer amount exceeding the sender balance must revert with empty revert data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 15-24. transfer до вычитания проверяет balances[msg.sender] >= _value. При превышении остатка require без сообщения прекращает вызов.",
+        "Target.sol, строки 15-24. require(balances[msg.sender] − _value >= 0) проверяет уже вычисленное unsigned значение. При старой версии Solidity такое условие не исключает переполнение при вычитании и не даёт нужного отказа.",
+        "Target.sol, строки 15-24. transfer до вычитания проверяет balances[msg.sender] >= _value. При превышении остатка require без сообщения прекращает вызов."
+      ],
+      "missing": "Нет.",
+      "notes": "Оценка по версии Solidity, указанной в контексте, а не по правилам 0.8.x."
+    },
+    {
+      "row": 68,
+      "case": "sb_token_balance",
+      "requirement": "R2",
+      "text": "A successful transfer of v units between distinct accounts decreases the sender balance by v and increases the recipient balance by v.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 17-24. transfer уменьшает balances[msg.sender] на _value и увеличивает balances[_to] на _value. Для разных адресов эти изменения соответствуют условию.",
+        "Target.sol, строки 17-24. Получателю прибавляется _value + 1, отправитель списывает _value. Зачисление на единицу больше требуемого.",
+        "Target.sol, строки 17-24. transfer уменьшает balances[msg.sender] на _value и увеличивает balances[_to] на _value. Для разных адресов эти изменения соответствуют условию."
+      ],
+      "missing": "Нет.",
+      "notes": "Условие касается успешного перевода между различными аккаунтами."
+    },
+    {
+      "row": 69,
+      "case": "sb_token_balance",
+      "requirement": "R3",
+      "text": "Token transfers leave totalSupply equal to the constructor initial supply.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 12-24. В transfer выполняется totalSupply += _value. Любая успешная ненулевая передача меняет начальное значение totalSupply.",
+        "Target.sol, строки 12-24. Конструктор присваивает totalSupply = _initialSupply. В transfer меняются только балансы; totalSupply не записывается повторно.",
+        "Target.sol, строки 12-24. Конструктор присваивает totalSupply = _initialSupply. В transfer меняются только балансы; totalSupply не записывается повторно."
+      ],
+      "missing": "Нет.",
+      "notes": "Исходный totalSupply в контексте равен 100."
+    },
+    {
+      "row": 70,
+      "case": "sb_token_sale",
+      "requirement": "R1",
+      "text": "Purchases whose token-count times the price exceeds uint256 must revert with empty data rather than accept an overflowed payment.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 10-12, 21-27. buy использует прямое умножение numTokens * PRICE_PER_TOKEN без проверки верхней границы. В Solidity 0.4.x переполнение не вызывает автоматического отказа.",
+        "Target.sol, строки 10-12, 21-27. buy перед умножением проверяет numTokens <= uint256(-1) / PRICE_PER_TOKEN. При переполнении цены require без сообщения прекращает операцию.",
+        "Target.sol, строки 10-12, 21-27. buy перед умножением проверяет numTokens <= uint256(-1) / PRICE_PER_TOKEN. При переполнении цены require без сообщения прекращает операцию."
+      ],
+      "missing": "Нет.",
+      "notes": "Цена задана как 1 ether; оценивается арифметика цены, не экономические свойства токена."
+    },
+    {
+      "row": 71,
+      "case": "sb_token_sale",
+      "requirement": "R2",
+      "text": "A valid purchase of n tokens for n ether increases the buyer balance by exactly n.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 10-12, 21-27. buy увеличивает balanceOf[msg.sender] на numTokens + 1. При допустимой покупке начисление отличается от количества оплаченных токенов.",
+        "Target.sol, строки 10-12, 21-27. buy проверяет допустимость произведения и равенство msg.value цене; при успешном вызове balanceOf[msg.sender] увеличивается на numTokens.",
+        "Target.sol, строки 10-12, 21-27. buy проверяет допустимость произведения и равенство msg.value цене; при успешном вызове balanceOf[msg.sender] увеличивается на numTokens."
+      ],
+      "missing": "Нет.",
+      "notes": "Обычная покупка за заданную цену; начальный баланс нулевой."
+    },
+    {
+      "row": 72,
+      "case": "sb_token_sale",
+      "requirement": "R3",
+      "text": "Selling n owned tokens decreases the seller token balance by exactly n.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 29-35. sell уменьшает balanceOf[msg.sender] на 0. При ненулевой успешной продаже количество токенов у продавца не уменьшается.",
+        "Target.sol, строки 29-35. sell проверяет наличие numTokens и уменьшает balanceOf[msg.sender] на numTokens перед выплатой. Формы -= и присваивание разности равнозначны.",
+        "Target.sol, строки 29-35. sell проверяет наличие numTokens и уменьшает balanceOf[msg.sender] на numTokens перед выплатой. Формы -= и присваивание разности равнозначны."
+      ],
+      "missing": "Нет.",
+      "notes": "Рассматривается продажа принадлежащих аккаунту токенов при успешной выплате."
+    },
+    {
+      "row": 73,
+      "case": "sb_wallet_refund",
+      "requirement": "R1",
+      "text": "After refund consumes a deposited account credit, that account cannot withdraw a further positive amount; the call must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 28-39. refund перечисляет balances[msg.sender], но не обнуляет запись. После успешного возврата проверка withdraw всё ещё допускает положительную сумму в пределах старого кредита.",
+        "Target.sol, строки 28-39. refund сохраняет сумму возврата, обнуляет balances[msg.sender], затем перечисляет сохранённое значение. После этого withdraw положительной суммы отклоняется require(amount <= balances[msg.sender]) без сообщения.",
+        "Target.sol, строки 28-39. refund сохраняет сумму возврата, обнуляет balances[msg.sender], затем перечисляет сохранённое значение. После этого withdraw положительной суммы отклоняется require(amount <= balances[msg.sender]) без сообщения."
+      ],
+      "missing": "Нет.",
+      "notes": "Контекст требует достаточного баланса контракта, чтобы изолировать проверку частного кредита."
+    },
+    {
+      "row": 74,
+      "case": "sb_wallet_refund",
+      "requirement": "R2",
+      "text": "Successful withdrawals debit the sender credit by the withdrawn amount; withdrawing all remaining credit leaves no further positive withdrawal allowance.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 28-39. withdraw проверяет доступный кредит, перечисляет amount и уменьшает запись balances[msg.sender] на amount. Полное успешное снятие оставляет нулевой кредит.",
+        "Target.sol, строки 28-39. withdraw проверяет доступный кредит, перечисляет amount и уменьшает запись balances[msg.sender] на amount. Полное успешное снятие оставляет нулевой кредит.",
+        "Target.sol, строки 28-39. После перевода withdraw уменьшает balances[msg.sender] на 0. Частный кредит сохраняется, в том числе при снятии всей ранее доступной суммы."
+      ],
+      "missing": "Нет.",
+      "notes": "Рассматривается успешный withdraw, а не неудачная отправка ETH."
+    },
+    {
+      "row": 75,
+      "case": "sb_wallet_refund",
+      "requirement": "R3",
+      "text": "Only the constructor creator may migrate the contract funds; an outsider migrateTo call must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Target.sol, строки 19-21, 43-46. Конструктор сохраняет creator = msg.sender, migrateTo требует creator == msg.sender без сообщения до перечисления средств. Чужой аккаунт получает пустой отказ.",
+        "Target.sol, строки 19-21, 43-46. В migrateTo проверка creator заменена на require(true). Посторонний аккаунт не отклоняется по требованию.",
+        "Target.sol, строки 19-21, 43-46. Конструктор сохраняет creator = msg.sender, migrateTo требует creator == msg.sender без сообщения до перечисления средств. Чужой аккаунт получает пустой отказ."
+      ],
+      "missing": "Нет.",
+      "notes": "Учитывается создатель из конструктора, не произвольный зарегистрированный участник."
+    }
+  ],
+  "B": [
+    {
+      "row": 8,
+      "case": "oz_access_control",
+      "requirement": "R1",
+      "text": "When the configured administrator grants WORKER_ROLE to an account, hasRole reports true for that account.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E6 (фр. 2, стр. 146-148), E7 (фр. 3, стр. 229-234), E5 (фр. 1, стр. 86-88). grantRole вызывает _revokeRole. Для изначально отсутствующей роли запись остаётся false.",
+        "Код_B: E6 (фр. 2, стр. 146-148), E7 (фр. 3, стр. 229-234), E5 (фр. 1, стр. 86-88). grantRole вызывает _grantRole, записывающую true для account. hasRole читает ту же запись.",
+        "Код_C: E6 (фр. 2, стр. 146-148), E7 (фр. 3, стр. 229-234), E5 (фр. 1, стр. 86-88). grantRole вызывает _grantRole, записывающую true для account. hasRole читает ту же запись."
+      ],
+      "missing": null,
+      "notes": "WORKER_ROLE равна bytes32(1), исходно она не выдана никому. Показательный вызов: owner выдаёт роль alice, после чего hasRole должен вернуть true. Номера строк в обоснованиях относятся к объединённому тексту варианта с восстановленными переносами."
+    },
+    {
+      "row": 9,
+      "case": "oz_access_control",
+      "requirement": "R2",
+      "text": "After the configured administrator revokes a previously granted WORKER_ROLE, hasRole reports false.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E15 (фр. 2, стр. 161-163), E16 (фр. 3, стр. 243-248), E14 (фр. 1, стр. 86-88). revokeRole вызывает _revokeRole и устанавливает members[account] в false.",
+        "Код_B: E15 (фр. 2, стр. 161-163), E16 (фр. 3, стр. 243-248), E14 (фр. 1, стр. 86-88). revokeRole вызывает _revokeRole и устанавливает members[account] в false.",
+        "Код_C: E15 (фр. 2, стр. 161-163), E16 (фр. 3, стр. 243-248), E14 (фр. 1, стр. 86-88). revokeRole вызывает _grantRole. Ранее выданная роль остаётся активной."
+      ],
+      "missing": null,
+      "notes": "Перед отзывом необходимо выдать роль alice и убедиться, что hasRole возвращает true. Проверка только исходного false не подтверждает корректность revokeRole. После отзыва ожидается false для того же адреса и той же роли."
+    },
+    {
+      "row": 10,
+      "case": "oz_access_control",
+      "requirement": "R3",
+      "text": "renounceRole rejects renouncing on behalf of another account with \"AccessControl: can only renounce roles for self\"; an account may renounce its own role.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E24 (фр. 2, стр. 181-185), E25 (фр. 3, стр. 243-248). require(true) пропускает любой account. Посторонний может отозвать чужую роль.",
+        "Код_B: E24 (фр. 2, стр. 181-185), E25 (фр. 3, стр. 243-248). Проверка разрешает отказ только при совпадении account с отправителем и выдаёт требуемую ошибку иначе. Затем роль удаляется.",
+        "Код_C: E24 (фр. 2, стр. 181-185), E25 (фр. 3, стр. 243-248). Проверка разрешает отказ только при совпадении account с отправителем и выдаёт требуемую ошибку иначе. Затем роль удаляется."
+      ],
+      "missing": null,
+      "notes": "Нужны два отдельных сценария с предварительно выданной ролью: outsider пытается отказаться от роли alice, затем alice отказывается от собственной роли. Первый вызов должен отклоняться, второй должен удалить роль. Совпадение текста ошибки проверяется отдельно."
+    },
+    {
+      "row": 11,
+      "case": "oz_erc1155",
+      "requirement": "R1",
+      "text": "A caller other than the source account or its approved operator cannot transfer the source tokens; revert reason is \"ERC1155: caller is not token owner or approved\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E32 (фр. 1, стр. 115-127), E33 (фр. 2, стр. 132-144), E32 (фр. 1, стр. 108-110). Оба метода проверяют владельца или одобренного оператора до перевода. При отказе используется указанная строка ошибки.",
+        "Код_B: E32 (фр. 1, стр. 115-127), E33 (фр. 2, стр. 132-144), E32 (фр. 1, стр. 108-110). В обоих методах проверка полномочий заменена на true. Посторонний может переводить чужие токены.",
+        "Код_C: E32 (фр. 1, стр. 115-127), E33 (фр. 2, стр. 132-144), E32 (фр. 1, стр. 108-110). Оба метода проверяют владельца или одобренного оператора до перевода. При отказе используется указанная строка ошибки."
+      ],
+      "missing": null,
+      "notes": "Для проверки полномочий подходит перевод 1 токена id 1 от owner к alice по вызову outsider. При достаточном балансе и ненулевом получателе отказ должен быть вызван именно отсутствием разрешения. Выдача outsider статуса оператора меняет ожидаемый результат."
+    },
+    {
+      "row": 12,
+      "case": "oz_erc1155",
+      "requirement": "R2",
+      "text": "A successful single transfer subtracts amount from the source balance for the given id and adds it to the recipient balance.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E43 (фр. 2, стр. 158-185). Баланс from уменьшается на amount, баланс to увеличивается на amount для того же id.",
+        "Код_B: E43 (фр. 2, стр. 158-185). При положительном amount получателю зачисляется amount - 1. Например, перевод 1 списывает 1 и зачисляет 0.",
+        "Код_C: E43 (фр. 2, стр. 158-185). Баланс from уменьшается на amount, баланс to увеличивается на amount для того же id."
+      ],
+      "missing": null,
+      "notes": "При исходных балансах id 1, равных 100 у owner и 0 у alice, перевод 7 должен дать 93 и 7. Баланс id 2 должен сохраниться. При переводе самому себе итоговое изменение одного адреса равно нулю, поэтому основной пример использует разные адреса."
+    },
+    {
+      "row": 13,
+      "case": "oz_erc1155",
+      "requirement": "R3",
+      "text": "A single transfer exceeding the source balance reverts with \"ERC1155: insufficient balance for transfer\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E53 (фр. 2, стр. 158-185). require(fromBalance >= amount) отклоняет превышение баланса с требуемой причиной до изменения состояния.",
+        "Код_B: E53 (фр. 2, стр. 158-185). Проверка баланса заменена на true. Вычитание внутри unchecked допускает переполнение вниз вместо требуемого отказа.",
+        "Код_C: E53 (фр. 2, стр. 158-185). require(fromBalance >= amount) отклоняет превышение баланса с требуемой причиной до изменения состояния."
+      ],
+      "missing": null,
+      "notes": "Для id 1 исходный баланс owner равен 100. Перевод 100 допустим, а 101 должен отклоняться с указанной причиной. Вызов следует выполнять владельцем на ненулевой адрес, чтобы другие проверки не скрыли отсутствие контроля баланса."
+    },
+    {
+      "row": 14,
+      "case": "oz_erc1155",
+      "requirement": "R4",
+      "text": "safeBatchTransferFrom rejects unequal ids and amounts lengths with \"ERC1155: ids and amounts length mismatch\".",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E63 (фр. 2, стр. 197-228). Равенство длин проверяется до обхода массивов с требуемой строкой ошибки.",
+        "Код_B: E63 (фр. 2, стр. 197-228). Равенство длин проверяется до обхода массивов с требуемой строкой ошибки.",
+        "Код_C: E63 (фр. 2, стр. 197-228). Проверка ids.length <= amounts.length допускает лишние amounts. При одном id и двух amounts перевод может пройти."
+      ],
+      "missing": null,
+      "notes": "Неравенство длин нужно рассмотреть в обе стороны. Массив ids = [1] и amounts = [1, 1] выявляет вариант C, который допускает лишнюю сумму. Случай с большим числом ids сам по себе не подтверждает строгую проверку равенства."
+    },
+    {
+      "row": 15,
+      "case": "oz_erc20",
+      "requirement": "R1",
+      "text": "A successful transfer of a positive amount between distinct accounts subtracts that amount from the sender and adds it to the recipient, preserving total supply.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E74 (фр. 3, стр. 223-241), E72 (фр. 1, стр. 95-97). _transfer вычитает amount у отправителя и прибавляет amount получателю. _totalSupply не изменяется.",
+        "Код_B: E74 (фр. 3, стр. 223-241), E72 (фр. 1, стр. 95-97). _transfer вычитает amount у отправителя и прибавляет amount получателю. _totalSupply не изменяется.",
+        "Код_C: E74 (фр. 3, стр. 223-241), E72 (фр. 1, стр. 95-97). Получатель получает amount - 1 при положительном переводе. Равенство изменений балансов нарушено, хотя _totalSupply не меняется."
+      ],
+      "missing": null,
+      "notes": "Перевод 7 из исходных 1000 единиц должен дать балансы 993 и 7 при totalSupply = 1000. Следует сопоставлять оба баланса и общий выпуск: неизменный totalSupply сам по себе не исключает потери токенов при зачислении."
+    },
+    {
+      "row": 16,
+      "case": "oz_erc20",
+      "requirement": "R2",
+      "text": "Calling approve(spender,newAmount) replaces the existing allowance for that owner and spender.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E78 (фр. 2, стр. 137-141), E79 (фр. 3, стр. 309-315). approve передаёт новое amount в _approve, которая присваивает его allowance без сложения со старым.",
+        "Код_B: E78 (фр. 2, стр. 137-141), E79 (фр. 3, стр. 309-315). approve складывает прежнее allowance с amount. При старом 5 и новом 3 получится 8 вместо 3.",
+        "Код_C: E78 (фр. 2, стр. 137-141), E79 (фр. 3, стр. 309-315). approve передаёт новое amount в _approve, которая присваивает его allowance без сложения со старым."
+      ],
+      "missing": null,
+      "notes": "Последовательные approve для одного spender со значениями 5 и 3 должны оставить разрешение 3, а не 8. Дополнительная граница: approve(spender, 0) должен обнулить разрешение. Первый approve из нулевого состояния не выявляет ошибочное накопление."
+    },
+    {
+      "row": 17,
+      "case": "oz_erc20",
+      "requirement": "R3",
+      "text": "After a successful transferFrom using a finite allowance, remaining allowance equals its previous value minus the transferred amount.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E83 (фр. 2, стр. 159-164), E85 (фр. 4, стр. 325-333). Для конечного разрешения _spendAllowance записывает currentAllowance - amount.",
+        "Код_B: E83 (фр. 2, стр. 159-164), E85 (фр. 4, стр. 325-333). _spendAllowance записывает currentAllowance без вычитания. Использованное разрешение не уменьшается.",
+        "Код_C: E83 (фр. 2, стр. 159-164), E85 (фр. 4, стр. 325-333). Для конечного разрешения _spendAllowance записывает currentAllowance - amount."
+      ],
+      "missing": null,
+      "notes": "Для конечного разрешения 10 перевод через transferFrom на 4 должен оставить 6. Значение 2^256 - 1 исключено из этого требования, поскольку реализация трактует его как неограниченное разрешение и не уменьшает при расходовании."
+    },
+    {
+      "row": 18,
+      "case": "oz_erc20",
+      "requirement": "R4",
+      "text": "In this frozen implementation, transferFrom with insufficient allowance reverts with reason \"ERC20: insufficient allowance\" and does not move tokens.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E88 (фр. 2, стр. 159-164), E90 (фр. 4, стр. 325-333). Проверка currentAllowance >= amount выполняется до _transfer и выдаёт требуемую ошибку. Откат исключает движение токенов.",
+        "Код_B: E88 (фр. 2, стр. 159-164), E90 (фр. 4, стр. 325-333). require(true) не проверяет разрешение. unchecked-вычитание может обернуть allowance, после чего _transfer переместит токены.",
+        "Код_C: E88 (фр. 2, стр. 159-164), E90 (фр. 4, стр. 325-333). Проверка currentAllowance >= amount выполняется до _transfer и выдаёт требуемую ошибку. Откат исключает движение токенов."
+      ],
+      "missing": null,
+      "notes": "При allowance = 3 и достаточном балансе владельца попытка transferFrom на 4 должна отклониться до движения токенов. После отказа оба баланса и allowance должны остаться прежними. Нужна именно причина ERC20: insufficient allowance."
+    },
+    {
+      "row": 19,
+      "case": "oz_erc4626",
+      "requirement": "R1",
+      "text": "convertToShares(assets) rounds down for the frozen non-integral exchange ratio and does not depend on the caller.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E100 (фр. 9, стр. 788-790), E101 (фр. 10, стр. 884-886). Передаётся Math.Rounding.Down. При заданных 6 долях и 10 активах результат равен floor(assets * 7 / 11), отправитель не используется.",
+        "Код_B: E100 (фр. 9, стр. 788-790), E101 (фр. 10, стр. 884-886). Передаётся Math.Rounding.Up. Для assets = 1 получается 1 вместо округлённого вниз 0.",
+        "Код_C: E100 (фр. 9, стр. 788-790), E101 (фр. 10, стр. 884-886). Передаётся Math.Rounding.Down. При заданных 6 долях и 10 активах результат равен floor(assets * 7 / 11), отправитель не используется."
+      ],
+      "missing": null,
+      "notes": "При заданном состоянии используются 7 виртуально скорректированных долей на 11 единиц активов. Для assets = 1 ожидается 0, для assets = 11 ожидается 7. Один и тот же аргумент от owner и alice должен давать одинаковый результат."
+    },
+    {
+      "row": 20,
+      "case": "oz_erc4626",
+      "requirement": "R2",
+      "text": "convertToAssets(shares) rounds down for the frozen non-integral exchange ratio and does not depend on the caller.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E120 (фр. 9, стр. 793-795), E122 (фр. 11, стр. 891-893). Передаётся Math.Rounding.Down. При заданном состоянии результат равен floor(shares * 11 / 7) и не зависит от отправителя.",
+        "Код_B: E120 (фр. 9, стр. 793-795), E122 (фр. 11, стр. 891-893). Передаётся Math.Rounding.Down. При заданном состоянии результат равен floor(shares * 11 / 7) и не зависит от отправителя.",
+        "Код_C: E120 (фр. 9, стр. 793-795), E122 (фр. 11, стр. 891-893). Передаётся Math.Rounding.Up. Для shares = 1 получается 2 вместо округлённого вниз 1."
+      ],
+      "missing": null,
+      "notes": "Коэффициент преобразования равен 11/7 с учётом виртуальных смещений. Для shares = 1 ожидается 1 единица актива, для shares = 7 ожидается 11. Проверка только кратных значений не выявляет ошибочное округление вверх."
+    },
+    {
+      "row": 21,
+      "case": "oz_erc4626",
+      "requirement": "R3",
+      "text": "In this frozen unrestricted implementation, maxRedeem(owner) equals the owner share balance and is zero for an account without shares.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E141 (фр. 10, стр. 813-815). maxRedeem возвращает balanceOf(owner). Прибавление нуля в эквивалентном варианте результата не меняет.",
+        "Код_B: E141 (фр. 10, стр. 813-815). Возвращается balanceOf(owner) + 1. Для владельца без долей результат 1 вместо 0.",
+        "Код_C: E141 (фр. 10, стр. 813-815). maxRedeem возвращает balanceOf(owner). Прибавление нуля в эквивалентном варианте результата не меняет."
+      ],
+      "missing": null,
+      "notes": "В исходном состоянии maxRedeem(owner) должен равняться 6, а maxRedeem(alice) должен равняться 0. Аргумент owner определяет проверяемый баланс независимо от вызывающего. Прибавление нуля к balanceOf не меняет это поведение."
+    },
+    {
+      "row": 22,
+      "case": "oz_erc721",
+      "requirement": "R1",
+      "text": "transferFrom rejects a caller who is neither the owner, token-approved address, nor approved operator, with reason \"ERC721: caller is not token owner or approved\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E153 (фр. 2, стр. 151-156), E154 (фр. 3, стр. 222-225). До перевода проверяются владелец, разрешение на токен и оператор. Для постороннего возвращается требуемая ошибка.",
+        "Код_B: E153 (фр. 2, стр. 151-156), E154 (фр. 3, стр. 222-225). require(true) отключает проверку вызывающего. Проверка from внутри _transfer не подтверждает полномочия msg.sender.",
+        "Код_C: E153 (фр. 2, стр. 151-156), E154 (фр. 3, стр. 222-225). До перевода проверяются владелец, разрешение на токен и оператор. Для постороннего возвращается требуемая ошибка."
+      ],
+      "missing": null,
+      "notes": "Для существующего токена 1 нужно исключить все три основания доступа: владение, индивидуальное одобрение и статус оператора. Вызов outsider с корректным from = owner должен отклоняться. Неверный from проверяет другое условие и может скрыть нарушение."
+    },
+    {
+      "row": 23,
+      "case": "oz_erc721",
+      "requirement": "R2",
+      "text": "After a successful token transfer, getApproved(tokenId) returns the zero address.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E170 (фр. 4, стр. 334-360), E168 (фр. 2, стр. 128-132). _transfer удаляет _tokenApprovals[tokenId], а getApproved читает эту запись и возвращает нулевой адрес.",
+        "Код_B: E170 (фр. 4, стр. 334-360), E168 (фр. 2, стр. 128-132). Самоприсваивание _tokenApprovals сохраняет прежнее ненулевое разрешение после перевода.",
+        "Код_C: E170 (фр. 4, стр. 334-360), E168 (фр. 2, стр. 128-132). _transfer удаляет _tokenApprovals[tokenId], а getApproved читает эту запись и возвращает нулевой адрес."
+      ],
+      "missing": null,
+      "notes": "До перевода следует выдать ненулевое индивидуальное одобрение на токен 1. После передачи токена от owner к alice getApproved(1) должен вернуть нулевой адрес. Если исходное одобрение уже равно нулю, самоприсваивание в варианте B не проявится."
+    },
+    {
+      "row": 24,
+      "case": "oz_erc721",
+      "requirement": "R3",
+      "text": "After an authorized transfer to a distinct nonzero account, ownerOf reports the recipient; source and recipient NFT balances change by one.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E185 (фр. 4, стр. 334-360), E182 (фр. 1, стр. 71-75). В _owners[tokenId] записывается from. Балансы меняются, но ownerOf продолжает возвращать прежнего владельца.",
+        "Код_B: E185 (фр. 4, стр. 334-360), E182 (фр. 1, стр. 71-75). _transfer уменьшает баланс from на 1, увеличивает баланс to на 1 и записывает to в _owners[tokenId].",
+        "Код_C: E185 (фр. 4, стр. 334-360), E182 (фр. 1, стр. 71-75). _transfer уменьшает баланс from на 1, увеличивает баланс to на 1 и записывает to в _owners[tokenId]."
+      ],
+      "missing": null,
+      "notes": "Передача единственного токена 1 от owner к alice должна одновременно дать ownerOf(1) = alice и балансы 0 и 1. Правильное изменение счётчиков NFT не заменяет проверку владельца, поскольку вариант A изменяет балансы, сохраняя прежний ownerOf."
+    },
+    {
+      "row": 25,
+      "case": "oz_erc721",
+      "requirement": "R4",
+      "text": "transferFrom to the zero address reverts with reason \"ERC721: transfer to the zero address\".",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E200 (фр. 4, стр. 334-360). Нулевой получатель отклоняется до изменений балансов с требуемой строкой ошибки.",
+        "Код_B: E200 (фр. 4, стр. 334-360). Нулевой получатель отклоняется до изменений балансов с требуемой строкой ошибки.",
+        "Код_C: E200 (фр. 4, стр. 334-360). require(true) допускает нулевой адрес. Перевод не выдаёт требуемую ошибку и может записать нулевого владельца."
+      ],
+      "missing": null,
+      "notes": "Для изоляции запрета нулевого получателя вызов выполняет owner с правильным from и существующим tokenId = 1. Ожидается откат с указанной строкой ошибки. После отказа токен должен оставаться у owner с неизменными балансами."
+    },
+    {
+      "row": 26,
+      "case": "oz_ownable",
+      "requirement": "R1",
+      "text": "Only the current owner may call the fixture setValue or transferOwnership; unauthorized calls revert with \"Ownable: caller is not the owner\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E212 (фр. 1, стр. 36-39), E212 (фр. 1, стр. 51-53),  (фр. , стр. 125-125). onlyOwner вызывает _checkOwner, сравнивающую текущего владельца с отправителем. Обе указанные функции защищены этим модификатором.",
+        "Код_B: E212 (фр. 1, стр. 36-39), E212 (фр. 1, стр. 51-53),  (фр. , стр. 125-125). _checkOwner содержит require(true). Посторонний может вызвать setValue и transferOwnership.",
+        "Код_C: E212 (фр. 1, стр. 36-39), E212 (фр. 1, стр. 51-53),  (фр. , стр. 125-125). onlyOwner вызывает _checkOwner, сравнивающую текущего владельца с отправителем. Обе указанные функции защищены этим модификатором."
+      ],
+      "missing": null,
+      "notes": "Проверка охватывает обе защищённые функции: setValue и transferOwnership. Для outsider ожидается одна и та же причина отказа. Успешный вызов владельца нужен как отдельный положительный сценарий, чтобы отличить контроль доступа от общего запрета вызовов."
+    },
+    {
+      "row": 27,
+      "case": "oz_ownable",
+      "requirement": "R2",
+      "text": "After transferOwnership(newOwner), owner() equals newOwner and that new account can invoke the owner-protected fixture setValue.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E214 (фр. 1, стр. 70-73), E214 (фр. 1, стр. 79-83), E214 (фр. 1, стр. 51-53). transferOwnership передаёт newOwner в _transferOwnership, которая обновляет _owner. Проверка setValue использует нового владельца.",
+        "Код_B: E214 (фр. 1, стр. 70-73), E214 (фр. 1, стр. 79-83), E214 (фр. 1, стр. 51-53). transferOwnership передаёт newOwner в _transferOwnership, которая обновляет _owner. Проверка setValue использует нового владельца.",
+        "Код_C: E214 (фр. 1, стр. 70-73), E214 (фр. 1, стр. 79-83), E214 (фр. 1, стр. 51-53). В _transferOwnership передаётся owner(), а не newOwner. Владелец остаётся прежним."
+      ],
+      "missing": null,
+      "notes": "Для передачи следует выбрать alice, отличную от прежнего владельца. После transferOwnership(alice) нужно прочитать owner() и вызвать setValue от alice. Передача владельцу самому себе не позволяет обнаружить подстановку owner() вместо newOwner."
+    },
+    {
+      "row": 28,
+      "case": "oz_ownable",
+      "requirement": "R3",
+      "text": "After the current owner renounces ownership, owner() is zero and the former owner cannot call setValue.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E216 (фр. 1, стр. 62-64), E216 (фр. 1, стр. 79-83), E216 (фр. 1, стр. 51-53). renounceOwnership записывает address(0). Прежний владелец после этого не проходит onlyOwner.",
+        "Код_B: E216 (фр. 1, стр. 62-64), E216 (фр. 1, стр. 79-83), E216 (фр. 1, стр. 51-53). renounceOwnership повторно записывает owner(). Владение и доступ прежнего владельца сохраняются.",
+        "Код_C: E216 (фр. 1, стр. 62-64), E216 (фр. 1, стр. 79-83), E216 (фр. 1, стр. 51-53). renounceOwnership записывает address(0). Прежний владелец после этого не проходит onlyOwner."
+      ],
+      "missing": null,
+      "notes": "После renounceOwnership ожидаются нулевой owner() и отказ в setValue для прежнего владельца. Одного успешного завершения renounceOwnership недостаточно. В доступном интерфейсе нет отдельной функции восстановления владельца после корректного отказа."
+    },
+    {
+      "row": 29,
+      "case": "oz_pausable",
+      "requirement": "R1",
+      "text": "While paused, the whenNotPaused-protected tick reverts with \"Pausable: paused\" and cannot increment counter.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E218 (фр. 1, стр. 72-74),  (фр. , стр. 147-147). require(true) не блокирует tick. Счётчик увеличивается и при активной паузе.",
+        "Код_B: E218 (фр. 1, стр. 72-74),  (фр. , стр. 147-147). whenNotPaused проверяет отсутствие паузы до counter++. При паузе выдаётся требуемая ошибка.",
+        "Код_C: E218 (фр. 1, стр. 72-74),  (фр. , стр. 147-147). whenNotPaused проверяет отсутствие паузы до counter++. При паузе выдаётся требуемая ошибка."
+      ],
+      "missing": null,
+      "notes": "Достаточен сценарий pause(), затем tick() при сохранённом значении counter. Требуются и отказ с причиной Pausable: paused, и отсутствие прироста счётчика. Права на вызов pause в данном вспомогательном контракте не ограничены и здесь не оцениваются."
+    },
+    {
+      "row": 30,
+      "case": "oz_pausable",
+      "requirement": "R2",
+      "text": "pause moves the state from unpaused to paused, and paused() reports true.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E220 (фр. 1, стр. 90-93), E220 (фр. 1, стр. 65-67). _pause записывает false. Состояние после вызова остаётся неприостановленным.",
+        "Код_B: E220 (фр. 1, стр. 90-93), E220 (фр. 1, стр. 65-67). _pause устанавливает _paused = true, paused() возвращает это значение.",
+        "Код_C: E220 (фр. 1, стр. 90-93), E220 (фр. 1, стр. 65-67). _pause устанавливает _paused = true, paused() возвращает это значение."
+      ],
+      "missing": null,
+      "notes": "Исходное paused() равно false. После pause() должно стать true. Само событие Paused не доказывает смену состояния, поскольку вариант A испускает его, оставляя _paused равным false."
+    },
+    {
+      "row": 31,
+      "case": "oz_pausable",
+      "requirement": "R3",
+      "text": "After pause followed by unpause, paused() reports false and the whenNotPaused-protected tick succeeds.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E222 (фр. 1, стр. 102-105), E222 (фр. 1, стр. 72-74),  (фр. , стр. 147-147). _unpause устанавливает false. Проверка whenNotPaused после этого разрешает tick.",
+        "Код_B: E222 (фр. 1, стр. 102-105), E222 (фр. 1, стр. 72-74),  (фр. , стр. 147-147). _unpause устанавливает true. paused() остаётся true и tick продолжает отклоняться.",
+        "Код_C: E222 (фр. 1, стр. 102-105), E222 (фр. 1, стр. 72-74),  (фр. , стр. 147-147). _unpause устанавливает false. Проверка whenNotPaused после этого разрешает tick."
+      ],
+      "missing": null,
+      "notes": "Последовательность pause(), unpause(), tick() проверяет полный цикл возврата к работе. После unpause ожидается paused() = false, а успешный tick должен увеличить counter на 1. Одного события Unpaused недостаточно для подтверждения результата."
+    },
+    {
+      "row": 32,
+      "case": "oz_payment_splitter",
+      "requirement": "R1",
+      "text": "For this ETH-only splitter, releasable(account) equals total received times that account shares divided by total shares, minus prior releases to that account.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E225 (фр. 2, стр. 128-131), E226 (фр. 3, стр. 192-198). totalReceived равен балансу ETH плюс totalReleased. _pendingPayment вычисляет долю и вычитает alreadyReleased. Первые выплаты составляют 30 и 90 wei.",
+        "Код_B: E225 (фр. 2, стр. 128-131), E226 (фр. 3, стр. 192-198). totalReceived равен балансу ETH плюс totalReleased. _pendingPayment вычисляет долю и вычитает alreadyReleased. Первые выплаты составляют 30 и 90 wei.",
+        "Код_C: E225 (фр. 2, стр. 128-131), E226 (фр. 3, стр. 192-198). Делитель равен _totalShares + 1. При сумме 120 и долях 1:3 выплаты равны 24 и 72 вместо 30 и 90 wei."
+      ],
+      "missing": null,
+      "notes": "Начальные 120 wei распределяются между owner и alice в долях 1:3, то есть 30 и 90 wei. После выплаты owner в totalReceived по-прежнему учитываются все 120 wei как текущий баланс плюс totalReleased. Деление выполняется в целых wei."
+    },
+    {
+      "row": 33,
+      "case": "oz_payment_splitter",
+      "requirement": "R2",
+      "text": "A successful ETH release increases released(account) and totalReleased by the amount paid, so the same allocation cannot be withdrawn twice.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E234 (фр. 2, стр. 146-162), E235 (фр. 3, стр. 192-198). До отправки ETH обе записи _totalReleased и _released[account] увеличиваются на payment. Повторный расчёт вычитает выплаченную сумму.",
+        "Код_B: E234 (фр. 2, стр. 146-162), E235 (фр. 3, стр. 192-198). До отправки ETH обе записи _totalReleased и _released[account] увеличиваются на payment. Повторный расчёт вычитает выплаченную сумму.",
+        "Код_C: E234 (фр. 2, стр. 146-162), E235 (фр. 3, стр. 192-198). _released[account] увеличивается на 0, хотя _totalReleased растёт. Повторная выплата той же доли остаётся доступной."
+      ],
+      "missing": null,
+      "notes": "После первой выплаты owner на 30 wei ожидаются released(owner) = 30, totalReleased = 30 и releasable(owner) = 0. Повторный release без новых поступлений должен отклоняться. Проверка только totalReleased не обнаруживает ошибку личного счётчика в варианте C."
+    },
+    {
+      "row": 34,
+      "case": "oz_payment_splitter",
+      "requirement": "R3",
+      "text": "release for an account with zero shares reverts with \"PaymentSplitter: account has no shares\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E243 (фр. 2, стр. 146-162). Проверка ненулевых shares выполняется первой и отклоняет аккаунт без долей с требуемой причиной.",
+        "Код_B: E243 (фр. 2, стр. 146-162). При нулевых shares выполняется return. Вызов завершается успешно вместо требуемого revert.",
+        "Код_C: E243 (фр. 2, стр. 146-162). Проверка ненулевых shares выполняется первой и отклоняет аккаунт без долей с требуемой причиной."
+      ],
+      "missing": null,
+      "notes": "Для проверки подходит outsider, которому не выделены доли. От него можно вызвать release с получателем outsider при исходном положительном балансе контракта. Успешный возврат без выплаты не равнозначен требуемому отказу с конкретной причиной."
+    },
+    {
+      "row": 35,
+      "case": "oz_timelock",
+      "requirement": "R1",
+      "text": "An authorized proposer cannot schedule an operation with delay below getMinDelay(); it reverts with \"TimelockController: insufficient delay\".",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E256 (фр. 6, стр. 562-576), E256 (фр. 6, стр. 611-615), E255 (фр. 5, стр. 521-523). Проверка минимальной задержки заменена на true. Можно запланировать операцию с delay меньше 10.",
+        "Код_B: E256 (фр. 6, стр. 562-576), E256 (фр. 6, стр. 611-615), E255 (фр. 5, стр. 521-523). _schedule проверяет delay >= getMinDelay() до записи времени и выдаёт требуемую ошибку при delay < 10.",
+        "Код_C: E256 (фр. 6, стр. 562-576), E256 (фр. 6, стр. 611-615), E255 (фр. 5, стр. 521-523). _schedule проверяет delay >= getMinDelay() до записи времени и выдаёт требуемую ошибку при delay < 10."
+      ],
+      "missing": null,
+      "notes": "Минимальная задержка равна 10 секундам. Авторизованный proposer должен получить отказ при delay = 9 и возможность планирования при delay = 10. Вызов постороннего не изолирует эту проверку, поскольку раньше сработает контроль роли."
+    },
+    {
+      "row": 36,
+      "case": "oz_timelock",
+      "requirement": "R2",
+      "text": "An already scheduled operation cannot be scheduled again with the same id; revert reason is \"TimelockController: operation already scheduled\".",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E270 (фр. 6, стр. 611-615), E269 (фр. 5, стр. 482-484). Проверка !isOperation(id) отклоняет уже существующий id с требуемой причиной до изменения timestamp.",
+        "Код_B: E270 (фр. 6, стр. 611-615), E269 (фр. 5, стр. 482-484). Проверка !isOperation(id) отклоняет уже существующий id с требуемой причиной до изменения timestamp.",
+        "Код_C: E270 (фр. 6, стр. 611-615), E269 (фр. 5, стр. 482-484). require(true) допускает повторную постановку того же id и перезаписывает время операции."
+      ],
+      "missing": null,
+      "notes": "Повторный вызов должен сохранять target, value, data, predecessor и salt, поскольку они определяют id операции. Изменение salt создаёт другой id и допустимо. Delay в id не входит, поэтому его изменение не разрешает повторное планирование того же id."
+    },
+    {
+      "row": 37,
+      "case": "oz_timelock",
+      "requirement": "R3",
+      "text": "Immediately after scheduling an operation with positive delay, isOperationPending reports true and isOperationReady reports false.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E284 (фр. 6, стр. 611-615), E283 (фр. 5, стр. 489-491), E283 (фр. 5, стр. 496-499). Время исполнения равно block.timestamp + delay. Сразу после планирования pending истинно, а проверка timestamp <= block.timestamp для ready ложна.",
+        "Код_B: E284 (фр. 6, стр. 611-615), E283 (фр. 5, стр. 489-491), E283 (фр. 5, стр. 496-499). Время исполнения равно block.timestamp + delay. Сразу после планирования pending истинно, а проверка timestamp <= block.timestamp для ready ложна.",
+        "Код_C: E284 (фр. 6, стр. 611-615), E283 (фр. 5, стр. 489-491), E283 (фр. 5, стр. 496-499). isOperationReady проверяет только timestamp > _DONE_TIMESTAMP, поэтому возвращает true сразу после планирования."
+      ],
+      "missing": null,
+      "notes": "При планировании в момент T с задержкой 10 срок готовности равен T + 10. Чтения сразу после транзакции не продвигают время по заданному сценарию. До срока ожидаются pending = true и ready = false, на сроке ready становится true."
+    },
+    {
+      "row": 38,
+      "case": "oz_timelock",
+      "requirement": "R4",
+      "text": "An external account cannot call updateDelay directly; it reverts with \"TimelockController: caller must be timelock\".",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E299 (фр. 7, стр. 727-731). require(msg.sender == address(this)) отклоняет прямой вызов внешнего аккаунта с указанной причиной.",
+        "Код_B: E299 (фр. 7, стр. 727-731). require(true) разрешает внешнему аккаунту напрямую изменить _minDelay.",
+        "Код_C: E299 (фр. 7, стр. 727-731). require(msg.sender == address(this)) отклоняет прямой вызов внешнего аккаунта с указанной причиной."
+      ],
+      "missing": null,
+      "notes": "Даже аккаунт с административной ролью не должен напрямую изменять задержку. updateDelay разрешает вызов только от адреса самого timelock. Проверку прямого вызова следует отделять от изменения задержки через запланированную операцию контракта."
+    },
+    {
+      "row": 39,
+      "case": "oz_vesting_wallet",
+      "requirement": "R1",
+      "text": "vestedAmount(timestamp) is zero for timestamps before the configured start.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E308 (фр. 2, стр. 122-124), E308 (фр. 2, стр. 137-145). До start возвращается totalAllocation. При исходных данных результат равен 103 wei вместо 0.",
+        "Код_B: E308 (фр. 2, стр. 122-124), E308 (фр. 2, стр. 137-145). Ветвь timestamp < start() возвращает 0. Отрицание timestamp >= start() эквивалентно этому условию.",
+        "Код_C: E308 (фр. 2, стр. 122-124), E308 (фр. 2, стр. 137-145). Ветвь timestamp < start() возвращает 0. Отрицание timestamp >= start() эквивалентно этому условию."
+      ],
+      "missing": null,
+      "notes": "Start равен 2000000010. Для timestamp = 2000000009 ожидается 0, хотя контракт уже содержит 103 wei. Наличие средств на балансе не означает, что они стали доступны по графику. На самом start линейная формула также даёт 0."
+    },
+    {
+      "row": 40,
+      "case": "oz_vesting_wallet",
+      "requirement": "R2",
+      "text": "Between start and end, vestedAmount(timestamp) follows the documented linear schedule: total allocation times elapsed seconds divided by duration, rounded down.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E316 (фр. 2, стр. 137-145). Внутри срока вычисляется totalAllocation * (timestamp - start()) / duration(). Целочисленное деление округляет вниз.",
+        "Код_B: E316 (фр. 2, стр. 137-145). Деление выполняется на duration() + 1. Через 50 секунд получается floor(5150 / 101) = 50 вместо floor(5150 / 100) = 51.",
+        "Код_C: E316 (фр. 2, стр. 137-145). Внутри срока вычисляется totalAllocation * (timestamp - start()) / duration(). Целочисленное деление округляет вниз."
+      ],
+      "missing": null,
+      "notes": "Через 50 секунд после start ожидается floor(103 * 50 / 100) = 51 wei. Вариант B даёт 50 из-за делителя 101. Проверка должна включать промежуточный момент с остатком от деления, чтобы проверить и наклон графика, и округление."
+    },
+    {
+      "row": 41,
+      "case": "oz_vesting_wallet",
+      "requirement": "R3",
+      "text": "After the duration ends, the entire allocation is vested.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E324 (фр. 2, стр. 137-145). После окончания срока возвращается totalAllocation / 2. Для исходных 103 wei это 51 вместо 103.",
+        "Код_B: E324 (фр. 2, стр. 137-145). После start + duration возвращается totalAllocation. На самой границе линейная формула также даёт полную сумму.",
+        "Код_C: E324 (фр. 2, стр. 137-145). После start + duration возвращается totalAllocation. На самой границе линейная формула также даёт полную сумму."
+      ],
+      "missing": null,
+      "notes": "Конец срока равен 2000000110. При этом timestamp ожидается 103 wei по линейной ветви, а при 2000000111 также 103 wei по конечной ветви. Проверка только точной границы не обнаруживает вариант A, который уменьшает сумму уже после неё."
+    },
+    {
+      "row": 42,
+      "case": "oz_vesting_wallet",
+      "requirement": "R4",
+      "text": "After a successful ETH release, released() increases by the sent amount; already released ETH is included in the original allocation and subtracted from future releasable amounts.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E331 (фр. 1, стр. 100-105), E331 (фр. 1, стр. 83-85), E332 (фр. 2, стр. 122-124). release увеличивает _released на отправленную сумму. vestedAmount учитывает balance + released(), а releasable вычитает released().",
+        "Код_B: E331 (фр. 1, стр. 100-105), E331 (фр. 1, стр. 83-85), E332 (фр. 2, стр. 122-124). release прибавляет к _released ноль. Выплаченная сумма теряется из исторической базы allocation и не учитывается как уже полученная.",
+        "Код_C: E331 (фр. 1, стр. 100-105), E331 (фр. 1, стр. 83-85), E332 (фр. 2, стр. 122-124). release увеличивает _released на отправленную сумму. vestedAmount учитывает balance + released(), а releasable вычитает released()."
+      ],
+      "missing": null,
+      "notes": "При выплате в start + 50 доступен 51 wei, после неё released должен быть 51, а баланс контракта 52. К start + 75 общая накопленная сумма равна 77 wei, поэтому следующая доступная выплата составляет 26 wei при отсутствии новых поступлений."
+    },
+    {
+      "row": 43,
+      "case": "sb_bec_batch",
+      "requirement": "R1",
+      "text": "A batch transfer whose receiver count times per-recipient value overflows uint256 must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E341 (фр. 3, стр. 262-275), E339 (фр. 1, стр. 15-19). SafeMath.mul проверяет результат умножения через c / a == b. При переполнении require без сообщения даёт пустые данные отката.",
+        "Код_B: E341 (фр. 3, стр. 262-275), E339 (фр. 1, стр. 15-19). SafeMath.mul проверяет результат умножения через c / a == b. При переполнении require без сообщения даёт пустые данные отката.",
+        "Код_C: E341 (фр. 3, стр. 262-275), E339 (фр. 1, стр. 15-19). Обычное умножение в Solidity 0.4 оборачивается. Для двух получателей и value = 2^255 amount становится 0, проверка баланса проходит."
+      ],
+      "missing": null,
+      "notes": "Два различных получателя и value = 2^255 дают математическую сумму 2^256. В варианте C она оборачивается в 0 и не расходует баланс отправителя, хотя получатели получают токены. Смена uint на uint256 не влияет на размер типа в этой реализации."
+    },
+    {
+      "row": 44,
+      "case": "sb_bec_batch",
+      "requirement": "R2",
+      "text": "A valid batch transfer debits the sender by receiver count times value and credits every distinct receiver by exactly value.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Средняя",
+      "reasons": [
+        "Код_A: E344 (фр. 3, стр. 262-275). Списывается cnt * value, затем каждому отдельному получателю прибавляется value через SafeMath.add.",
+        "Код_B: E344 (фр. 3, стр. 262-275). Каждому получателю прибавляется value + 1 при списании cnt * value. Например, для value = 1 зачисляется 2.",
+        "Код_C: E344 (фр. 3, стр. 262-275). Списывается cnt * value, затем каждому отдельному получателю прибавляется value через SafeMath.add."
+      ],
+      "missing": null,
+      "notes": "Для получателей alice и outsider и value = 7 ожидается списание 14 у owner и зачисление по 7 каждому. Повторяющиеся адреса суммируют зачисления, а включение отправителя меняет его чистое списание. Основной пример использует разных получателей, отличных от отправителя."
+    },
+    {
+      "row": 45,
+      "case": "sb_bec_batch",
+      "requirement": "R3",
+      "text": "When the owner pauses the token, transfer must revert with empty data even if the owner holds sufficient tokens.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E346 (фр. 2, стр. 212-215), E345 (фр. 1, стр. 66-75), E346 (фр. 2, стр. 228-231). Переопределённый transfer защищён whenNotPaused. После pause проверка !paused отклоняет вызов до изменения балансов с пустыми данными.",
+        "Код_B: E346 (фр. 2, стр. 212-215), E345 (фр. 1, стр. 66-75), E346 (фр. 2, стр. 228-231). Переопределённый transfer защищён whenNotPaused. После pause проверка !paused отклоняет вызов до изменения балансов с пустыми данными.",
+        "Код_C: E346 (фр. 2, стр. 212-215), E345 (фр. 1, стр. 66-75), E346 (фр. 2, стр. 228-231). С transfer снят whenNotPaused. Вызов super.transfer проверяет адрес и баланс, но не паузу, поэтому перевод проходит."
+      ],
+      "missing": null,
+      "notes": "Owner имеет достаточный исходный запас токенов, поэтому после pause перевод 1 на alice должен остановиться именно из-за паузы. Попытка перевести больше баланса не подходит для изоляции этой проверки: такой вызов отклоняется и без модификатора паузы."
+    },
+    {
+      "row": 46,
+      "case": "sb_bec_batch",
+      "requirement": "R4",
+      "text": "Only the owner may activate the paused state; an outsider pause call must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E349 (фр. 2, стр. 180-183), E349 (фр. 2, стр. 228-231). У pause отсутствует onlyOwner. Из исходного неприостановленного состояния outsider может установить paused = true.",
+        "Код_B: E349 (фр. 2, стр. 180-183), E349 (фр. 2, стр. 228-231). pause защищена onlyOwner, который требует msg.sender == owner. Посторонний отклоняется с пустыми данными.",
+        "Код_C: E349 (фр. 2, стр. 180-183), E349 (фр. 2, стр. 228-231). pause защищена onlyOwner, который требует msg.sender == owner. Посторонний отклоняется с пустыми данными."
+      ],
+      "missing": null,
+      "notes": "Попытку outsider вызвать pause следует рассматривать из исходного unpaused-состояния. Если токен уже приостановлен, whenNotPaused может скрыть отсутствие onlyOwner. После неавторизованной попытки paused должен остаться false."
+    },
+    {
+      "row": 47,
+      "case": "sb_erc20_ledger",
+      "requirement": "R1",
+      "text": "A valid transfer between distinct nonzero accounts debits the sender and credits the recipient by exactly the requested value.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E351 (фр. 1, стр. 101-109). Из баланса отправителя вычитается value, получателю прибавляется value. SafeMath сохраняет корректность арифметики.",
+        "Код_B: E351 (фр. 1, стр. 101-109). Из баланса отправителя вычитается value, получателю прибавляется value. SafeMath сохраняет корректность арифметики.",
+        "Код_C: E351 (фр. 1, стр. 101-109). Получателю прибавляется value + 1, а отправителю списывается value. Перевод 1 зачисляет 2."
+      ],
+      "missing": null,
+      "notes": "При исходном балансе owner = 100 перевод 7 на alice должен дать 93 и 7. В варианте C получателю зачисляется 8. Здесь оценивается учёт перевода, а не поведение общего выпуска или порядок конкурирующих транзакций approve."
+    },
+    {
+      "row": 48,
+      "case": "sb_erc20_ledger",
+      "requirement": "R2",
+      "text": "A successful transferFrom reduces the named owner-to-spender allowance by exactly the transferred amount.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E352 (фр. 1, стр. 119-129). После успешного перевода _allowed[from][msg.sender] уменьшается через sub(value).",
+        "Код_B: E352 (фр. 1, стр. 119-129). Разрешение присваивается самому себе. Успешный перевод не уменьшает доступный лимит.",
+        "Код_C: E352 (фр. 1, стр. 119-129). После успешного перевода _allowed[from][msg.sender] уменьшается через sub(value)."
+      ],
+      "missing": null,
+      "notes": "Owner выдаёт alice разрешение 10, затем alice переводит 4 от owner к outsider. Запись allowance(owner, alice) должна стать 6. Проверка allowance для обратной пары адресов или для получателя токенов не подтверждает расходование нужного разрешения."
+    },
+    {
+      "row": 49,
+      "case": "sb_erc20_ledger",
+      "requirement": "R3",
+      "text": "A direct transfer to the zero address must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E353 (фр. 1, стр. 101-109). require(to != address(0)) отклоняет нулевого получателя с пустыми данными до изменения балансов.",
+        "Код_B: E353 (фр. 1, стр. 101-109). Проверка получателя заменена на true. При достаточном балансе перевод на нулевой адрес проходит.",
+        "Код_C: E353 (фр. 1, стр. 101-109). require(to != address(0)) отклоняет нулевого получателя с пустыми данными до изменения балансов."
+      ],
+      "missing": null,
+      "notes": "Owner с исходными 100 токенами пытается перевести 1 на address(0). Требуется откат с пустыми данными и сохранение исходного баланса. При недостаточном балансе вызов остановится раньше и не выявит отключённую проверку адреса."
+    },
+    {
+      "row": 50,
+      "case": "sb_initialized_counter",
+      "requirement": "R1",
+      "text": "Before init is called, run must leave count unchanged at its initial value 1.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E354 (фр. 1, стр. 21-28). При initialized == 0 функция возвращается до вычитания. Начальный count = 1 сохраняется.",
+        "Код_B: E354 (фр. 1, стр. 21-28). При initialized == 0 функция возвращается до вычитания. Начальный count = 1 сохраняется.",
+        "Код_C: E354 (фр. 1, стр. 21-28). Ветка if(false) недостижима. Вызов run(1) до init уменьшает count с 1 до 0."
+      ],
+      "missing": null,
+      "notes": "Вызов run(1) до init должен оставить count равным 1. Этот положительный аргумент отличает корректный ранний возврат от варианта C, где счётчик станет 0. Вызов run(0) не выявляет проблему, поскольку не меняет count и без защиты."
+    },
+    {
+      "row": 51,
+      "case": "sb_initialized_counter",
+      "requirement": "R2",
+      "text": "After init, run(input) must revert with empty data when input exceeds count, preventing unsigned subtraction underflow.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E355 (фр. 1, стр. 21-28). После init проверка input <= count предшествует вычитанию. При превышении выполняется require без сообщения.",
+        "Код_B: E355 (фр. 1, стр. 21-27). Проверка input <= count удалена. При count = 1 и input = 2 вычитание в Solidity 0.4 оборачивается до 2^256 - 1.",
+        "Код_C: E355 (фр. 1, стр. 21-28). После init проверка input <= count предшествует вычитанию. При превышении выполняется require без сообщения."
+      ],
+      "missing": null,
+      "notes": "После init исходный count равен 1. Вызов run(2) должен отклониться и сохранить 1. Без проверки границы результат вычитания в legacy-арифметике равен 2^256 - 1. Значение input = 1 остаётся допустимым и должно дать 0."
+    },
+    {
+      "row": 52,
+      "case": "sb_initialized_counter",
+      "requirement": "R3",
+      "text": "After init, a valid run(input) decreases count by exactly input.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E356 (фр. 1, стр. 21-28). Для допустимого input выполняется count - input. Сокращённая запись -= эквивалентна явному присваиванию.",
+        "Код_B: E356 (фр. 1, стр. 21-28). Вместо вычитания выполняется count += input. После init и run(1) получается 2 вместо 0.",
+        "Код_C: E356 (фр. 1, стр. 21-28). Для допустимого input выполняется count - input. Сокращённая запись -= эквивалентна явному присваиванию."
+      ],
+      "missing": null,
+      "notes": "После init последовательность run(0), run(1) должна дать count сначала 1, затем 0. Во втором вызове вариант B увеличивает count до 2. Записи count -= input и count = count - input одинаковы для допустимого аргумента."
+    },
+    {
+      "row": 53,
+      "case": "sb_locked_registrar",
+      "requirement": "R1",
+      "text": "The registrar must be locked immediately after deployment: unlocked() returns false.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E357 (фр. 1, стр. 11-11). unlocked инициализируется false и конструктором не изменяется.",
+        "Код_B: E357 (фр. 1, стр. 11-11). unlocked инициализируется false и конструктором не изменяется.",
+        "Код_C: E357 (фр. 1, стр. 11-11). unlocked инициализируется true. Регистратор открыт сразу после развёртывания."
+      ],
+      "missing": null,
+      "notes": "unlocked() следует читать сразу после развёртывания, до любых вызовов register. Ожидается false во всех ролях вызывающего. Отсутствие административной функции разблокировки не отменяет требование к начальному значению публичного флага."
+    },
+    {
+      "row": 54,
+      "case": "sb_locked_registrar",
+      "requirement": "R2",
+      "text": "Registration while locked must revert with empty data for every bytes32 name and mapped address; input data must not overwrite the lock flag to authorize itself.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Средняя",
+      "reasons": [
+        "Код_A: E358 (фр. 1, стр. 21-32). newRecord размещён в memory, поэтому присваивания полей не затрагивают unlocked. require отклоняет регистрацию и откатывает записи в mappings.",
+        "Код_B: E358 (фр. 1, стр. 21-32). У newRecord отсутствует memory. В данной версии Solidity неинициализированная storage-ссылка указывает на начальные слоты, запись name может изменить unlocked до проверки.",
+        "Код_C: E358 (фр. 1, стр. 21-32). newRecord размещён в memory, поэтому присваивания полей не затрагивают unlocked. require отклоняет регистрацию и откатывает записи в mappings."
+      ],
+      "missing": null,
+      "notes": "Для варианта B показателен name = bytes32(uint256(1)) с младшим байтом 01. Неинициализированная storage-ссылка может записать этот байт в слот unlocked до require. Варианты с memory изолируют временную запись, а отказ откатывает изменения mappings."
+    },
+    {
+      "row": 55,
+      "case": "sb_multi_owner",
+      "requirement": "R1",
+      "text": "Only a currently registered owner may grant ownership to a nonzero address; an outsider newOwner call must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E359 (фр. 1, стр. 29-32), E359 (фр. 1, стр. 39-43). newOwner защищена onlyOwner и требует ненулевой адрес нового владельца. У outsider запись owners равна нулю, поэтому вызов отклоняется.",
+        "Код_B: E359 (фр. 1, стр. 29-32), E359 (фр. 1, стр. 39-43). У newOwner удалён onlyOwner. Посторонний может записать нового владельца и стать его родителем.",
+        "Код_C: E359 (фр. 1, стр. 29-32), E359 (фр. 1, стр. 39-43). newOwner защищена onlyOwner и требует ненулевой адрес нового владельца. У outsider запись owners равна нулю, поэтому вызов отклоняется."
+      ],
+      "missing": null,
+      "notes": "Outsider вызывает newOwner(alice), где alice является ненулевым адресом. Корректная реализация отклоняет вызов до записи owners. Аргумент address(0) не подходит для выявления отсутствующего onlyOwner, поскольку его запрещает отдельный require."
+    },
+    {
+      "row": 56,
+      "case": "sb_multi_owner",
+      "requirement": "R2",
+      "text": "Granting a new owner records the granting caller as that owner parent.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E360 (фр. 1, стр. 39-43). В owners[_owner] записывается root независимо от вызывающего. Если alice получила право и добавила outsider, родителем ошибочно станет root.",
+        "Код_B: E360 (фр. 1, стр. 39-43). В owners[_owner] записывается msg.sender, то есть аккаунт, который выдал право.",
+        "Код_C: E360 (фр. 1, стр. 39-43). В owners[_owner] записывается msg.sender, то есть аккаунт, который выдал право."
+      ],
+      "missing": null,
+      "notes": "Нужна цепочка делегирования: root добавляет alice, затем alice добавляет outsider. Ожидается owners(outsider) = alice. Выдача всех прав непосредственно от root не выявляет вариант A, который всегда записывает root вместо фактического родителя."
+    },
+    {
+      "row": 57,
+      "case": "sb_multi_owner",
+      "requirement": "R3",
+      "text": "An authorized deletion sets the deleted owner mapping to zero, revoking its owner membership.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E361 (фр. 1, стр. 48-52), E361 (фр. 1, стр. 29-32). Вместо нуля записывается root. Адрес остаётся зарегистрированным владельцем.",
+        "Код_B: E361 (фр. 1, стр. 48-52), E361 (фр. 1, стр. 29-32). После проверки полномочий owners[_owner] обнуляется. Удалённый адрес больше не проходит onlyOwner.",
+        "Код_C: E361 (фр. 1, стр. 48-52), E361 (фр. 1, стр. 29-32). После проверки полномочий owners[_owner] обнуляется. Удалённый адрес больше не проходит onlyOwner."
+      ],
+      "missing": null,
+      "notes": "После выдачи прав alice разрешённое удаление должно установить owners(alice) = address(0). Последующий вызов защищённой функции от alice должен отклоняться. Возврат true из deleteOwner сам по себе не подтверждает отзыв прав."
+    },
+    {
+      "row": 58,
+      "case": "sb_multi_owner",
+      "requirement": "R4",
+      "text": "Only registered owners may withdrawAll; an outsider call must revert with empty data even when the contract balance is zero.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E362 (фр. 1, стр. 57-59), E362 (фр. 1, стр. 29-32). У withdrawAll удалён onlyOwner. Перевод 0 на EOA может завершиться успешно и не обеспечивает требуемого запрета.",
+        "Код_B: E362 (фр. 1, стр. 57-59), E362 (фр. 1, стр. 29-32). onlyOwner проверяет запись owners до transfer, независимо от баланса контракта. У outsider происходит откат с пустыми данными.",
+        "Код_C: E362 (фр. 1, стр. 57-59), E362 (фр. 1, стр. 29-32). onlyOwner проверяет запись owners до transfer, независимо от баланса контракта. У outsider происходит откат с пустыми данными."
+      ],
+      "missing": null,
+      "notes": "Исходный баланс контракта равен нулю. Вызов withdrawAll от outsider всё равно должен отклоняться по onlyOwner. Успешный перевод нулевой суммы в варианте A показывает отсутствие проверки полномочий, даже когда фактической потери средств нет."
+    },
+    {
+      "row": 59,
+      "case": "sb_owner_transfer",
+      "requirement": "R1",
+      "text": "Only the current owner may change ownership; an outsider changeOwner call must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E363 (фр. 1, стр. 13-16), E363 (фр. 1, стр. 26-31). changeOwner защищена onlyowner, который сравнивает msg.sender с owner и отклоняет постороннего без сообщения.",
+        "Код_B: E363 (фр. 1, стр. 13-16), E363 (фр. 1, стр. 26-30). У changeOwner отсутствует onlyowner. Любой аккаунт может изменить владельца.",
+        "Код_C: E363 (фр. 1, стр. 13-16), E363 (фр. 1, стр. 26-31). changeOwner защищена onlyowner, который сравнивает msg.sender с owner и отклоняет постороннего без сообщения."
+      ],
+      "missing": null,
+      "notes": "Для outsider следует использовать changeOwner(alice), где alice отличается от текущего владельца. Ожидается пустой откат. Поскольку owner закрыт для прямого чтения, последствия смены прав определяются дальнейшими вызовами changeOwner."
+    },
+    {
+      "row": 60,
+      "case": "sb_owner_transfer",
+      "requirement": "R2",
+      "text": "After the current owner transfers ownership to a distinct account, the former owner must lose permission to change ownership.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E364 (фр. 1, стр. 13-16), E364 (фр. 1, стр. 26-31). Запись owner = _newOwner меняет проверяемого владельца. Прежний владелец больше не проходит onlyowner.",
+        "Код_B: E364 (фр. 1, стр. 13-16), E364 (фр. 1, стр. 26-31). Запись owner = _newOwner меняет проверяемого владельца. Прежний владелец больше не проходит onlyowner.",
+        "Код_C: E364 (фр. 1, стр. 13-16), E364 (фр. 1, стр. 26-31). Записывается owner = msg.sender. При вызове текущим владельцем значение не меняется и его полномочия сохраняются."
+      ],
+      "missing": null,
+      "notes": "Сначала owner вызывает changeOwner(alice), затем прежний owner пытается передать право outsider. Второй вызов должен отклониться, а вызов от alice должен быть разрешён. Выбор отличающегося нового владельца обязателен для выявления самоприсваивания."
+    },
+    {
+      "row": 61,
+      "case": "sb_reward_claim",
+      "requirement": "R1",
+      "text": "Only owner may set the unclaimed reward; an outsider setReward call must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E365 (фр. 1, стр. 19-26). Проверка владельца заменена на require(true). При claimed == false посторонний может установить награду.",
+        "Код_B: E365 (фр. 1, стр. 19-26). Перед изменением награды проверяются !claimed и msg.sender == owner. Посторонний отклоняется с пустыми данными.",
+        "Код_C: E365 (фр. 1, стр. 19-26). Перед изменением награды проверяются !claimed и msg.sender == owner. Посторонний отклоняется с пустыми данными."
+      ],
+      "missing": null,
+      "notes": "До получения награды claimed равен false. Попытка outsider вызвать setReward с нулевой или положительной суммой должна отклоняться по проверке владельца. После claimed = true отказ уже вызовет другая проверка, поэтому такой случай не изолирует авторизацию."
+    },
+    {
+      "row": 62,
+      "case": "sb_reward_claim",
+      "requirement": "R2",
+      "text": "A successful claim marks the reward claimed and a second claim must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E366 (фр. 1, стр. 28-34). После успешной выплаты устанавливается claimed = true. Второй вызов отклоняется первой проверкой !claimed.",
+        "Код_B: E366 (фр. 1, стр. 28-34). После успешной выплаты устанавливается claimed = true. Второй вызов отклоняется первой проверкой !claimed.",
+        "Код_C: E366 (фр. 1, стр. 28-34). После выплаты устанавливается claimed = false. При исходной нулевой награде повторный claim проходит, что непосредственно опровергает требование."
+      ],
+      "missing": null,
+      "notes": "При исходной нулевой награде первый claimReward(0) допустим и должен установить claimed = true. Второй такой вызов должен отклониться. Нулевая сумма позволяет отделить ошибку флага в варианте C от возможной нехватки средств после выплаты."
+    },
+    {
+      "row": 63,
+      "case": "sb_reward_claim",
+      "requirement": "R3",
+      "text": "An unclaimed reward accepts only submissions strictly less than 10; submission 10 must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E367 (фр. 1, стр. 28-34). Проверка submission <= 10 допускает граничное значение 10.",
+        "Код_B: E367 (фр. 1, стр. 28-34). Проверка submission < 10, в том числе эквивалентная 10 > submission, отклоняет значение 10 с пустыми данными.",
+        "Код_C: E367 (фр. 1, стр. 28-34). Проверка submission < 10, в том числе эквивалентная 10 > submission, отклоняет значение 10 с пустыми данными."
+      ],
+      "missing": null,
+      "notes": "На двух свежих состояниях подходят submission = 9 и submission = 10. Первое значение допустимо, второе должно отклоняться. После успешного claim повторный вызов блокируется флагом claimed, поэтому сравнение границы требует независимых состояний."
+    },
+    {
+      "row": 64,
+      "case": "sb_time_lock",
+      "requirement": "R1",
+      "text": "Increasing a deposited account lock time must not wrap it to an earlier timestamp; an overflowing increase must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E368 (фр. 1, стр. 21-25). До сложения проверяется seconds <= maxUint - lockTime. Переполнение отклоняется require без сообщения.",
+        "Код_B: E368 (фр. 1, стр. 21-25). До сложения проверяется seconds <= maxUint - lockTime. Переполнение отклоняется require без сообщения.",
+        "Код_C: E368 (фр. 1, стр. 21-24). Защитная проверка удалена. При положительном lockTime добавление 2^256 - lockTime оборачивает срок до 0."
+      ],
+      "missing": null,
+      "notes": "После депозита обозначим срок через L. Добавление 2^256 - 1 - L допустимо и даёт максимальный uint256, а добавление 2^256 - L должно отклоняться. Во втором случае вариант C оборачивает срок до 0, делая его раньше исходного."
+    },
+    {
+      "row": 65,
+      "case": "sb_time_lock",
+      "requirement": "R2",
+      "text": "An account with a positive deposit may withdraw only strictly after its lock time; withdrawal at the exact deadline must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E369 (фр. 1, стр. 27-33). Условие now >= lockTime допускает вывод на самой границе срока.",
+        "Код_B: E369 (фр. 1, стр. 27-33). Условие now > lockTime требует строго более позднего времени. На точной границе require выдаёт пустой откат.",
+        "Код_C: E369 (фр. 1, стр. 27-33). Условие now > lockTime требует строго более позднего времени. На точной границе require выдаёт пустой откат."
+      ],
+      "missing": null,
+      "notes": "При положительном депозите вызов withdraw с timestamp, точно равным lockTime, должен отклониться. На lockTime + 1 он допустим. Заданная семантика времени требует выставлять метку самой транзакции, а не ориентироваться на момент предшествующего чтения."
+    },
+    {
+      "row": 66,
+      "case": "sb_time_lock",
+      "requirement": "R3",
+      "text": "A successful withdrawal after expiry sets the account deposit balance to zero.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E370 (фр. 1, стр. 27-33). Перед отправкой сохранённой суммы balances[msg.sender] устанавливается в 0. uint(0) и 0 эквивалентны.",
+        "Код_B: E370 (фр. 1, стр. 27-33). В balances[msg.sender] повторно записывается transferValue. После успешного вывода положительный учётный баланс сохраняется.",
+        "Код_C: E370 (фр. 1, стр. 27-33). Перед отправкой сохранённой суммы balances[msg.sender] устанавливается в 0. uint(0) и 0 эквивалентны."
+      ],
+      "missing": null,
+      "notes": "После успешного вывода нужно прочитать balances для того же аккаунта и получить 0. Уменьшение общего ETH-баланса контракта не подтверждает обнуление личной записи. Вариант B сохраняет старую сумму даже после успешной отправки средств."
+    },
+    {
+      "row": 67,
+      "case": "sb_token_balance",
+      "requirement": "R1",
+      "text": "A transfer amount exceeding the sender balance must revert with empty revert data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E371 (фр. 1, стр. 19-26). Проверка balances[msg.sender] >= value стоит до вычитания и отклоняет превышение с пустыми данными.",
+        "Код_B: E371 (фр. 1, стр. 19-26). Условие balances[msg.sender] - value >= 0 всегда истинно для uint. При превышении баланса вычитание оборачивается без требуемого отказа.",
+        "Код_C: E371 (фр. 1, стр. 19-26). Проверка balances[msg.sender] >= value стоит до вычитания и отклоняет превышение с пустыми данными."
+      ],
+      "missing": null,
+      "notes": "При исходных 100 токенах у owner перевод 101 на alice должен отклониться с пустыми данными. Проверка разности на неотрицательность не защищает uint от оборачивания. Для отделения граничного случая перевод ровно 100 должен оставаться допустимым."
+    },
+    {
+      "row": 68,
+      "case": "sb_token_balance",
+      "requirement": "R2",
+      "text": "A successful transfer of v units between distinct accounts decreases the sender balance by v and increases the recipient balance by v.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E372 (фр. 1, стр. 19-26). У отправителя вычитается value, получателю прибавляется value. Для разных адресов изменения соответствуют требованию.",
+        "Код_B: E372 (фр. 1, стр. 19-26). Получатель получает value + 1. При переводе 1 отправитель теряет 1, получатель получает 2.",
+        "Код_C: E372 (фр. 1, стр. 19-26). У отправителя вычитается value, получателю прибавляется value. Для разных адресов изменения соответствуют требованию."
+      ],
+      "missing": null,
+      "notes": "Перевод 7 от owner к alice должен изменить балансы со 100 и 0 на 93 и 7. Вариант B даёт alice 8. Сопоставление суммы балансов до и после дополняет отдельную проверку списания и выявляет лишнее зачисление."
+    },
+    {
+      "row": 69,
+      "case": "sb_token_balance",
+      "requirement": "R3",
+      "text": "Token transfers leave totalSupply equal to the constructor initial supply.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E373 (фр. 1, стр. 15-17), E373 (фр. 1, стр. 19-27). transfer дополнительно выполняет totalSupply += value. После перевода 1 общий выпуск становится 101.",
+        "Код_B: E373 (фр. 1, стр. 15-17), E373 (фр. 1, стр. 19-26). Конструктор задаёт totalSupply, а transfer изменяет только balances. Общий выпуск остаётся равным исходным 100.",
+        "Код_C: E373 (фр. 1, стр. 15-17), E373 (фр. 1, стр. 19-26). Конструктор задаёт totalSupply, а transfer изменяет только balances. Общий выпуск остаётся равным исходным 100."
+      ],
+      "missing": null,
+      "notes": "После перевода 7 из исходных 100 токенов totalSupply должен остаться 100. В варианте A он становится 107, хотя балансы изменяются обычным переводом. Перевод нулевой суммы не позволяет выявить ошибочное увеличение totalSupply."
+    },
+    {
+      "row": 70,
+      "case": "sb_token_sale",
+      "requirement": "R1",
+      "text": "Purchases whose token-count times the price exceeds uint256 must revert with empty data rather than accept an overflowed payment.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E374 (фр. 1, стр. 22-27). Предварительной проверки нет. Умножение в Solidity 0.4 оборачивается. Для numTokens = 2^238 произведение на 10^18 кратно 2^256, поэтому покупка может пройти при msg.value = 0.",
+        "Код_B: E374 (фр. 1, стр. 22-28). До умножения проверяется numTokens <= maxUint / PRICE_PER_TOKEN. Переполнение отклоняется с пустыми данными.",
+        "Код_C: E374 (фр. 1, стр. 22-28). До умножения проверяется numTokens <= maxUint / PRICE_PER_TOKEN. Переполнение отклоняется с пустыми данными."
+      ],
+      "missing": null,
+      "notes": "Для numTokens = 2^238 произведение на 10^18 кратно 2^256, поэтому в legacy-арифметике превращается в 0. Покупка за 0 wei является показательным контрпримером для A. Предварительная граница maxUint / PRICE_PER_TOKEN должна отклонять такой аргумент."
+    },
+    {
+      "row": 71,
+      "case": "sb_token_sale",
+      "requirement": "R2",
+      "text": "A valid purchase of n tokens for n ether increases the buyer balance by exactly n.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E375 (фр. 1, стр. 22-28). Зачисляется numTokens + 1. Покупка одного токена за 1 ether добавляет два токена.",
+        "Код_B: E375 (фр. 1, стр. 22-28). При корректной оплате balanceOf[msg.sender] увеличивается ровно на numTokens.",
+        "Код_C: E375 (фр. 1, стр. 22-28). При корректной оплате balanceOf[msg.sender] увеличивается ровно на numTokens."
+      ],
+      "missing": null,
+      "notes": "Покупка 2 токенов за 2 ether из нулевого баланса должна дать balanceOf = 2. В варианте A будет 3. Сумма 1 ether, внесённая конструктором в баланс контракта, не является покупкой и не должна давать покупателю токены."
+    },
+    {
+      "row": 72,
+      "case": "sb_token_sale",
+      "requirement": "R3",
+      "text": "Selling n owned tokens decreases the seller token balance by exactly n.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E376 (фр. 1, стр. 30-36). Из баланса вычитается 0. Успешная продажа оставляет токены у продавца.",
+        "Код_B: E376 (фр. 1, стр. 30-36). После проверки наличия токенов из balanceOf[msg.sender] вычитается numTokens. При успешной выплате это изменение сохраняется.",
+        "Код_C: E376 (фр. 1, стр. 30-36). После проверки наличия токенов из balanceOf[msg.sender] вычитается numTokens. При успешной выплате это изменение сохраняется."
+      ],
+      "missing": null,
+      "notes": "После покупки 2 токенов продажа 1 должна оставить balanceOf = 1 и выплатить 1 ether. Проверка остатка обязательна: выплата ETH сама по себе может пройти и при ошибочном списании нуля в варианте A."
+    },
+    {
+      "row": 73,
+      "case": "sb_wallet_refund",
+      "requirement": "R1",
+      "text": "After refund consumes a deposited account credit, that account cannot withdraw a further positive amount; the call must revert with empty data.",
+      "labels": [
+        "Нарушает",
+        "Соответствует",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E377 (фр. 1, стр. 35-38), E377 (фр. 1, стр. 29-33). refund отправляет ETH, но не обнуляет credit. Если другой вкладчик оставил ETH в контракте, повторный положительный withdraw проходит.",
+        "Код_B: E377 (фр. 1, стр. 35-40), E377 (фр. 1, стр. 29-33). refund обнуляет credit до выплаты. Последующий withdraw положительной суммы не проходит amount <= balances[msg.sender].",
+        "Код_C: E377 (фр. 1, стр. 35-40), E377 (фр. 1, стр. 29-33). refund обнуляет credit до выплаты. Последующий withdraw положительной суммы не проходит amount <= balances[msg.sender]."
+      ],
+      "missing": null,
+      "notes": "Owner вносит 2 wei, alice отдельно вносит 3 wei, затем owner вызывает refund. Последующий withdraw(1) от owner должен отклониться, хотя в контракте остаются средства alice. Это отличает проверку исчерпанного кредита от отказа из-за нехватки ETH."
+    },
+    {
+      "row": 74,
+      "case": "sb_wallet_refund",
+      "requirement": "R2",
+      "text": "Successful withdrawals debit the sender credit by the withdrawn amount; withdrawing all remaining credit leaves no further positive withdrawal allowance.",
+      "labels": [
+        "Соответствует",
+        "Соответствует",
+        "Нарушает"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E378 (фр. 1, стр. 29-33). После успешной выплаты credit уменьшается на amount. Полное снятие оставляет ноль и блокирует последующий положительный вывод.",
+        "Код_B: E378 (фр. 1, стр. 29-33). После успешной выплаты credit уменьшается на amount. Полное снятие оставляет ноль и блокирует последующий положительный вывод.",
+        "Код_C: E378 (фр. 1, стр. 29-33). balances[msg.sender] уменьшается на 0. Повторный вывод допускается, пока ETH в контракте достаточно."
+      ],
+      "missing": null,
+      "notes": "При кредите owner = 3 wei последовательные withdraw(1) и withdraw(2) должны исчерпать кредит. Дополнительный депозит alice оставляет контракт платёжеспособным, но не разрешает owner третий вывод на 1 wei. Вариант C сохраняет исходный кредит."
+    },
+    {
+      "row": 75,
+      "case": "sb_wallet_refund",
+      "requirement": "R3",
+      "text": "Only the constructor creator may migrate the contract funds; an outsider migrateTo call must revert with empty data.",
+      "labels": [
+        "Соответствует",
+        "Нарушает",
+        "Соответствует"
+      ],
+      "sufficiency": "Достаточно",
+      "confidence": "Высокая",
+      "reasons": [
+        "Код_A: E379 (фр. 1, стр. 20-22), E379 (фр. 1, стр. 44-47). creator записывается при развёртывании. migrateTo требует creator == msg.sender до отправки средств.",
+        "Код_B: E379 (фр. 1, стр. 20-22), E379 (фр. 1, стр. 44-47). require(true) отключает проверку creator. Посторонний может вызвать migrateTo, включая случай нулевого баланса.",
+        "Код_C: E379 (фр. 1, стр. 20-22), E379 (фр. 1, стр. 44-47). creator записывается при развёртывании. migrateTo требует creator == msg.sender до отправки средств."
+      ],
+      "missing": null,
+      "notes": "Creator фиксируется адресом создателя в конструкторе. Прямой вызов migrateTo(alice) от outsider должен отклоняться даже при нулевом балансе. Успех вызова с нулевой суммой уже выявляет отключение проверки, независимо от наличия средств для миграции."
+    }
+  ]
+}
